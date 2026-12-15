@@ -1,0 +1,1855 @@
+export function TransformationsDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 186"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Encoding, Hashing, and Encryption pipelines"
+    >
+      <defs>
+        <marker
+          id="hb-arr-1"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      {/* Encoding */}
+      <text
+        x="10"
+        y="34"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        Encoding
+      </text>
+      <rect
+        x="108"
+        y="12"
+        width="124"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="170"
+        y="33"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        &quot;hello&quot;
+      </text>
+      <line
+        x1="232"
+        y1="29"
+        x2="282"
+        y2="29"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-1)"
+      />
+      <rect
+        x="290"
+        y="12"
+        width="144"
+        height="34"
+        rx="8"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="362"
+        y="33"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        Base64 (No Key)
+      </text>
+      <line
+        x1="434"
+        y1="29"
+        x2="484"
+        y2="29"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-1)"
+      />
+      <rect
+        x="492"
+        y="12"
+        width="376"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="680"
+        y="33"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#2b4156"
+      >
+        &quot;aGVsbG8=&quot; · Publicly reversible, zero secrecy
+      </text>
+
+      {/* Hashing */}
+      <text
+        x="10"
+        y="96"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        Hashing
+      </text>
+      <rect
+        x="108"
+        y="74"
+        width="124"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="170"
+        y="95"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        Any length
+      </text>
+      <line
+        x1="232"
+        y1="91"
+        x2="282"
+        y2="91"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-1)"
+      />
+      <rect
+        x="290"
+        y="74"
+        width="144"
+        height="34"
+        rx="8"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="362"
+        y="95"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        SHA-256 (No Key)
+      </text>
+      <line
+        x1="434"
+        y1="91"
+        x2="484"
+        y2="91"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-1)"
+      />
+      <rect
+        x="492"
+        y="74"
+        width="376"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="680"
+        y="95"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#2b4156"
+      >
+        2cf24dba... · Fixed 256-bit digest, one-way
+      </text>
+
+      {/* Encryption */}
+      <text
+        x="10"
+        y="158"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        Encryption
+      </text>
+      <rect
+        x="108"
+        y="136"
+        width="124"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="170"
+        y="157"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        Plaintext + Key
+      </text>
+      <line
+        x1="232"
+        y1="153"
+        x2="282"
+        y2="153"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-1)"
+      />
+      <rect x="290" y="136" width="144" height="34" rx="8" fill="#006b99" />
+      <text
+        x="362"
+        y="157"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#fcfcf9"
+      >
+        AES-GCM (Keyed)
+      </text>
+      <line
+        x1="434"
+        y1="153"
+        x2="484"
+        y2="153"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-1)"
+      />
+      <rect x="492" y="136" width="174" height="34" rx="8" fill="#101b24" />
+      <text
+        x="579"
+        y="157"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#fbfaf6"
+      >
+        Ciphertext + Tag
+      </text>
+      <line
+        x1="666"
+        y1="153"
+        x2="704"
+        y2="153"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-1)"
+      />
+      <rect
+        x="712"
+        y="136"
+        width="156"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="790"
+        y="157"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        + Key → Plaintext
+      </text>
+    </svg>
+  );
+}
+
+export function AvalancheBirthdayDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 166"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Hash avalanche effect and Birthday Paradox collision bound"
+    >
+      <defs>
+        <marker
+          id="hb-arr-2"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      <rect
+        x="6"
+        y="6"
+        width="424"
+        height="154"
+        rx="12"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="20"
+        y="30"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        A. Avalanche Effect (SHA-256)
+      </text>
+      <rect
+        x="20"
+        y="44"
+        width="76"
+        height="30"
+        rx="7"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="58"
+        y="63"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        &quot;hello&quot;
+      </text>
+      <line
+        x1="96"
+        y1="59"
+        x2="128"
+        y2="59"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-2)"
+      />
+      <rect
+        x="136"
+        y="44"
+        width="278"
+        height="30"
+        rx="7"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="275"
+        y="63"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        2cf24dba5fb0a30e26e83b2ac5b9...
+      </text>
+
+      <rect
+        x="20"
+        y="88"
+        width="76"
+        height="30"
+        rx="7"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="58"
+        y="107"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        &quot;cello&quot;
+      </text>
+      <line
+        x1="96"
+        y1="103"
+        x2="128"
+        y2="103"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-2)"
+      />
+      <rect
+        x="136"
+        y="88"
+        width="278"
+        height="30"
+        rx="7"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="275"
+        y="107"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#2b4156"
+      >
+        8b47126e9f1c3a40e7d21f09a4c1...
+      </text>
+      <text
+        x="20"
+        y="142"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fill="#586c7d"
+      >
+        1 letter changed → ~50% of all 256 bits flip unpredictably.
+      </text>
+
+      <rect
+        x="448"
+        y="6"
+        width="424"
+        height="154"
+        rx="12"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="462"
+        y="30"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        B. Pre-Image (2ⁿ) vs. Collision (2ⁿ/²)
+      </text>
+      <rect
+        x="462"
+        y="44"
+        width="396"
+        height="44"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="476"
+        y="63"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        Pre-Image &amp; 2nd Pre-Image: ~2²⁵⁶ work
+      </text>
+      <text
+        x="476"
+        y="80"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#2b4156"
+      >
+        Given h, find x where H(x) = h
+      </text>
+      <rect
+        x="462"
+        y="98"
+        width="396"
+        height="48"
+        rx="8"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="476"
+        y="117"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        Collision (Birthday Paradox): ~2¹²⁸ work
+      </text>
+      <text
+        x="476"
+        y="135"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#2b4156"
+      >
+        Find ANY x₁ ≠ x₂ where H(x₁) = H(x₂)
+      </text>
+    </svg>
+  );
+}
+
+export function AeadPipelineDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 148"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="AEAD encryption pipeline"
+    >
+      <defs>
+        <marker
+          id="hb-arr-3"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      <rect
+        x="10"
+        y="18"
+        width="136"
+        height="28"
+        rx="7"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="78"
+        y="36"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        Plaintext
+      </text>
+      <rect
+        x="10"
+        y="58"
+        width="136"
+        height="28"
+        rx="7"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="78"
+        y="76"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        Key + Unique Nonce
+      </text>
+      <rect
+        x="10"
+        y="98"
+        width="136"
+        height="28"
+        rx="7"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="78"
+        y="116"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#2b4156"
+      >
+        AAD (Headers)
+      </text>
+
+      <line
+        x1="146"
+        y1="72"
+        x2="220"
+        y2="72"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-3)"
+      />
+      <rect x="228" y="42" width="196" height="60" rx="12" fill="#006b99" />
+      <text
+        x="326"
+        y="69"
+        textAnchor="middle"
+        fontFamily="var(--font-display)"
+        fontSize="13.5"
+        fontWeight="500"
+        fill="#fcfcf9"
+      >
+        AEAD Cipher
+      </text>
+      <text
+        x="326"
+        y="88"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#e1f2f8"
+      >
+        AES-GCM / ChaCha20-Poly1305
+      </text>
+
+      <line
+        x1="424"
+        y1="72"
+        x2="496"
+        y2="72"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-3)"
+      />
+      <rect x="504" y="34" width="170" height="32" rx="8" fill="#101b24" />
+      <text
+        x="589"
+        y="54"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#fbfaf6"
+      >
+        Ciphertext
+      </text>
+      <rect
+        x="504"
+        y="78"
+        width="170"
+        height="32"
+        rx="8"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="589"
+        y="98"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        Authentication Tag
+      </text>
+      <text
+        x="692"
+        y="68"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fill="#2b4156"
+      >
+        1-pass Confidentiality
+      </text>
+      <text
+        x="692"
+        y="86"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fill="#2b4156"
+      >
+        + Integrity + AAD auth
+      </text>
+    </svg>
+  );
+}
+
+export function HmacVerificationDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 116"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="HMAC blocking active MITM tampering"
+    >
+      <defs>
+        <marker
+          id="hb-arr-4"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      <rect
+        x="6"
+        y="10"
+        width="868"
+        height="96"
+        rx="12"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="22"
+        y="34"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        HMAC Verification: Secret Key K Never Touches the Wire
+      </text>
+      <rect
+        x="22"
+        y="48"
+        width="184"
+        height="40"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#006b99"
+      />
+      <text
+        x="114"
+        y="72"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        Msg + HMAC(K, Msg)
+      </text>
+      <line
+        x1="206"
+        y1="68"
+        x2="274"
+        y2="68"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-4)"
+      />
+      <rect x="282" y="48" width="286" height="40" rx="8" fill="#101b24" />
+      <text
+        x="425"
+        y="65"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#fbfaf6"
+      >
+        MITM alters Msg → Msg&apos;
+      </text>
+      <text
+        x="425"
+        y="80"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#8fd3f7"
+      >
+        Lacks Key K → Cannot forge tag
+      </text>
+      <line
+        x1="568"
+        y1="68"
+        x2="636"
+        y2="68"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-4)"
+      />
+      <rect
+        x="644"
+        y="48"
+        width="214"
+        height="40"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#006b99"
+      />
+      <text
+        x="751"
+        y="72"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#006b99"
+      >
+        Receiver: Tag mismatch → Drop
+      </text>
+    </svg>
+  );
+}
+
+export function SignatureFlowsDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 144"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="RSA Signature and DSA Signature flows"
+    >
+      <defs>
+        <marker
+          id="hb-arr-5"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      <rect
+        x="6"
+        y="8"
+        width="868"
+        height="58"
+        rx="10"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="20"
+        y="42"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        RSA Sign
+      </text>
+      <rect
+        x="132"
+        y="20"
+        width="136"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="200"
+        y="41"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        SHA-256(Data)
+      </text>
+      <line
+        x1="268"
+        y1="37"
+        x2="314"
+        y2="37"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-5)"
+      />
+      <rect x="322" y="20" width="144" height="34" rx="8" fill="#006b99" />
+      <text
+        x="394"
+        y="41"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#fcfcf9"
+      >
+        Sign (PrivKey)
+      </text>
+      <line
+        x1="466"
+        y1="37"
+        x2="512"
+        y2="37"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-5)"
+      />
+      <rect
+        x="520"
+        y="20"
+        width="164"
+        height="34"
+        rx="8"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="602"
+        y="41"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        Verify (PubKey)
+      </text>
+      <line
+        x1="684"
+        y1="37"
+        x2="724"
+        y2="37"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-5)"
+      />
+      <rect
+        x="732"
+        y="20"
+        width="128"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#006b99"
+      />
+      <text
+        x="796"
+        y="41"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#006b99"
+      >
+        Digests Match
+      </text>
+
+      <rect
+        x="6"
+        y="78"
+        width="868"
+        height="58"
+        rx="10"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="20"
+        y="112"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        DSA / ECDSA
+      </text>
+      <rect
+        x="132"
+        y="90"
+        width="182"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="223"
+        y="111"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        Sign(Data, PrivKey)
+      </text>
+      <line
+        x1="314"
+        y1="107"
+        x2="360"
+        y2="107"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-5)"
+      />
+      <rect x="368" y="90" width="112" height="34" rx="8" fill="#101b24" />
+      <text
+        x="424"
+        y="111"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#fbfaf6"
+      >
+        Sig (r, s)
+      </text>
+      <line
+        x1="480"
+        y1="107"
+        x2="520"
+        y2="107"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-5)"
+      />
+      <rect
+        x="528"
+        y="90"
+        width="194"
+        height="34"
+        rx="8"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="625"
+        y="111"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#0f2133"
+      >
+        Verify(Data, r, s, Pub)
+      </text>
+      <line
+        x1="722"
+        y1="107"
+        x2="758"
+        y2="107"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-5)"
+      />
+      <rect
+        x="766"
+        y="90"
+        width="94"
+        height="34"
+        rx="8"
+        fill="#fbfefe"
+        stroke="#006b99"
+      />
+      <text
+        x="813"
+        y="111"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#006b99"
+      >
+        1 / 0
+      </text>
+    </svg>
+  );
+}
+
+export function DiffieHellmanDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 250"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Alice and Bob Diffie-Hellman exchange"
+    >
+      <defs>
+        <marker
+          id="hb-arr-6"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      <rect
+        x="260"
+        y="6"
+        width="360"
+        height="30"
+        rx="15"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="440"
+        y="25"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11.5"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        Public Parameters: p = 13, g = 6
+      </text>
+
+      <rect
+        x="16"
+        y="48"
+        width="236"
+        height="192"
+        rx="12"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="134"
+        y="72"
+        textAnchor="middle"
+        fontFamily="var(--font-display)"
+        fontSize="14.5"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        Alice
+      </text>
+      <text
+        x="32"
+        y="96"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#006b99"
+      >
+        1. Ephemeral a = 5
+      </text>
+      <text
+        x="32"
+        y="120"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        2. A = 6⁵ mod 13 = 2
+      </text>
+      <text
+        x="32"
+        y="166"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        4. S = 9⁵ mod 13 = 3
+      </text>
+      <rect x="30" y="184" width="208" height="42" rx="8" fill="#101b24" />
+      <text
+        x="134"
+        y="202"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#fbfaf6"
+      >
+        Shared Secret S = 3
+      </text>
+      <text
+        x="134"
+        y="218"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10"
+        fill="#8fd3f7"
+      >
+        Purge a from RAM → PFS
+      </text>
+
+      <rect
+        x="628"
+        y="48"
+        width="236"
+        height="192"
+        rx="12"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="746"
+        y="72"
+        textAnchor="middle"
+        fontFamily="var(--font-display)"
+        fontSize="14.5"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        Bob
+      </text>
+      <text
+        x="644"
+        y="96"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#006b99"
+      >
+        1. Ephemeral b = 4
+      </text>
+      <text
+        x="644"
+        y="120"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        2. B = 6⁴ mod 13 = 9
+      </text>
+      <text
+        x="644"
+        y="166"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        4. S = 2⁴ mod 13 = 3
+      </text>
+      <rect x="642" y="184" width="208" height="42" rx="8" fill="#101b24" />
+      <text
+        x="746"
+        y="202"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#fbfaf6"
+      >
+        Shared Secret S = 3
+      </text>
+      <text
+        x="746"
+        y="218"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10"
+        fill="#8fd3f7"
+      >
+        Purge b from RAM → PFS
+      </text>
+
+      <line
+        x1="252"
+        y1="112"
+        x2="620"
+        y2="112"
+        stroke="#006b99"
+        strokeWidth="1.6"
+        markerEnd="url(#hb-arr-6)"
+      />
+      <text
+        x="440"
+        y="104"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        Sends Public A = 2 →
+      </text>
+      <line
+        x1="628"
+        y1="142"
+        x2="260"
+        y2="142"
+        stroke="#006b99"
+        strokeWidth="1.6"
+        markerEnd="url(#hb-arr-6)"
+      />
+      <text
+        x="440"
+        y="134"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        ← Sends Public B = 9
+      </text>
+
+      <rect
+        x="302"
+        y="168"
+        width="276"
+        height="64"
+        rx="10"
+        fill="#fdf2ef"
+        stroke="#dfa294"
+        strokeDasharray="4 3"
+      />
+      <text
+        x="440"
+        y="188"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#8f2d1b"
+      >
+        Eavesdropper (Eve)
+      </text>
+      <text
+        x="440"
+        y="206"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10.5"
+        fill="#2b4156"
+      >
+        Sees only (13, 6, 2, 9)
+      </text>
+      <text
+        x="440"
+        y="222"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10.5"
+        fill="#8f2d1b"
+      >
+        Blocked by Discrete Log Problem
+      </text>
+    </svg>
+  );
+}
+
+export function EllipticCurveDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 176"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Elliptic curve point addition and key size comparison"
+    >
+      <rect
+        x="6"
+        y="6"
+        width="424"
+        height="164"
+        rx="12"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="20"
+        y="28"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        A. Point Addition (P + Q = R)
+      </text>
+      <line x1="30" y1="104" x2="404" y2="104" stroke="#bfc8d1" strokeWidth="1" />
+      <line x1="150" y1="40" x2="150" y2="162" stroke="#bfc8d1" strokeWidth="1" />
+      <path
+        d="M 372 48 C 284 56, 224 84, 176 86 C 130 88, 114 70, 114 104 C 114 138, 130 120, 176 122 C 224 124, 284 152, 372 160"
+        fill="none"
+        stroke="#0f2133"
+        strokeWidth="2"
+      />
+      <line
+        x1="92"
+        y1="126"
+        x2="344"
+        y2="56"
+        stroke="#006b99"
+        strokeWidth="1.4"
+        strokeDasharray="4 3"
+      />
+      <line
+        x1="308"
+        y1="66"
+        x2="308"
+        y2="142"
+        stroke="#006b99"
+        strokeWidth="1.2"
+        strokeDasharray="3 3"
+      />
+      <circle cx="118" cy="119" r="4.5" fill="#006b99" />
+      <text
+        x="104"
+        y="135"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        P
+      </text>
+      <circle cx="206" cy="94" r="4.5" fill="#006b99" />
+      <text
+        x="200"
+        y="84"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        Q
+      </text>
+      <circle cx="308" cy="142" r="5" fill="#0f2133" />
+      <text
+        x="318"
+        y="148"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fontWeight="700"
+        fill="#0f2133"
+      >
+        R = P+Q
+      </text>
+
+      <rect
+        x="448"
+        y="6"
+        width="424"
+        height="164"
+        rx="12"
+        fill="#fbfaf6"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="462"
+        y="28"
+        fontFamily="var(--font-display)"
+        fontSize="13"
+        fontWeight="500"
+        fill="#0f2133"
+      >
+        B. 128-Bit Equivalent Key Sizes
+      </text>
+      <text
+        x="462"
+        y="66"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        AES-128
+      </text>
+      <rect x="556" y="54" width="24" height="16" rx="4" fill="#006b99" />
+      <text
+        x="588"
+        y="66"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#2b4156"
+      >
+        128 bits
+      </text>
+      <text
+        x="462"
+        y="100"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        ECC
+      </text>
+      <rect x="556" y="88" width="48" height="16" rx="4" fill="#006b99" />
+      <text
+        x="612"
+        y="100"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#2b4156"
+      >
+        256 bits (12× smaller)
+      </text>
+      <text
+        x="462"
+        y="134"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#0f2133"
+      >
+        RSA / DH
+      </text>
+      <rect x="556" y="122" width="236" height="16" rx="4" fill="#0f2133" />
+      <text
+        x="800"
+        y="134"
+        fontFamily="var(--font-mono)"
+        fontSize="11"
+        fill="#2b4156"
+      >
+        3072 bits
+      </text>
+    </svg>
+  );
+}
+
+export function TrustChainDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 72"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="X.509 Trust Chain"
+    >
+      <defs>
+        <marker
+          id="hb-arr-7"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      <rect x="8" y="12" width="234" height="48" rx="10" fill="#101b24" />
+      <text
+        x="125"
+        y="33"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="12"
+        fontWeight="600"
+        fill="#fbfaf6"
+      >
+        Root CA (Offline)
+      </text>
+      <text
+        x="125"
+        y="49"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#8fd3f7"
+      >
+        Pre-installed in OS / Browser
+      </text>
+      <line
+        x1="242"
+        y1="36"
+        x2="314"
+        y2="36"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-7)"
+      />
+      <text
+        x="278"
+        y="28"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10.5"
+        fill="#586c7d"
+      >
+        signs
+      </text>
+      <rect
+        x="322"
+        y="12"
+        width="234"
+        height="48"
+        rx="10"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="439"
+        y="33"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="12"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        Intermediate CA
+      </text>
+      <text
+        x="439"
+        y="49"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#2b4156"
+      >
+        Isolates Root Key risk
+      </text>
+      <line
+        x1="556"
+        y1="36"
+        x2="628"
+        y2="36"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-7)"
+      />
+      <text
+        x="592"
+        y="28"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10.5"
+        fill="#586c7d"
+      >
+        signs
+      </text>
+      <rect
+        x="636"
+        y="12"
+        width="234"
+        height="48"
+        rx="10"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="753"
+        y="33"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="12"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        Leaf Server Cert
+      </text>
+      <text
+        x="753"
+        y="49"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#2b4156"
+      >
+        SAN Domain + Server PubKey
+      </text>
+    </svg>
+  );
+}
+
+export function TlsHandshakeDiagram() {
+  return (
+    <svg
+      viewBox="0 0 880 86"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="TLS 1.3 4-stage pipeline"
+    >
+      <defs>
+        <marker
+          id="hb-arr-8"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
+        </marker>
+      </defs>
+      <rect
+        x="8"
+        y="8"
+        width="194"
+        height="68"
+        rx="10"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="105"
+        y="29"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="12"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        1. Key Share
+      </text>
+      <text
+        x="105"
+        y="47"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#006b99"
+      >
+        X25519 / ML-KEM
+      </text>
+      <text
+        x="105"
+        y="64"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10"
+        fill="#586c7d"
+      >
+        Forward-secret seed
+      </text>
+
+      <line
+        x1="202"
+        y1="42"
+        x2="226"
+        y2="42"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-8)"
+      />
+
+      <rect
+        x="234"
+        y="8"
+        width="194"
+        height="68"
+        rx="10"
+        fill="#fbfefe"
+        stroke="#d9e0e5"
+      />
+      <text
+        x="331"
+        y="29"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="12"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        2. Authenticate
+      </text>
+      <text
+        x="331"
+        y="47"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#2b4156"
+      >
+        Cert + ECDSA/Ed25519
+      </text>
+      <text
+        x="331"
+        y="64"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10"
+        fill="#586c7d"
+      >
+        Signs SHA-256 hash
+      </text>
+
+      <line
+        x1="428"
+        y1="42"
+        x2="452"
+        y2="42"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-8)"
+      />
+
+      <rect
+        x="460"
+        y="8"
+        width="184"
+        height="68"
+        rx="10"
+        fill="#e1f2f8"
+        stroke="#006b99"
+      />
+      <text
+        x="552"
+        y="29"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="12"
+        fontWeight="600"
+        fill="#0f2133"
+      >
+        3. Derive Keys
+      </text>
+      <text
+        x="552"
+        y="47"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#0f2133"
+      >
+        HKDF + HMAC
+      </text>
+      <text
+        x="552"
+        y="64"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10"
+        fill="#2b4156"
+      >
+        Traffic keys &amp; IVs
+      </text>
+
+      <line
+        x1="644"
+        y1="42"
+        x2="668"
+        y2="42"
+        stroke="#006b99"
+        strokeWidth="1.5"
+        markerEnd="url(#hb-arr-8)"
+      />
+
+      <rect x="676" y="8" width="194" height="68" rx="10" fill="#006b99" />
+      <text
+        x="773"
+        y="29"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="12"
+        fontWeight="600"
+        fill="#fcfcf9"
+      >
+        4. Bulk AEAD
+      </text>
+      <text
+        x="773"
+        y="47"
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+        fontSize="10"
+        fill="#e1f2f8"
+      >
+        AES-GCM / ChaCha20
+      </text>
+      <text
+        x="773"
+        y="64"
+        textAnchor="middle"
+        fontFamily="var(--font-body)"
+        fontSize="10"
+        fill="#e1f2f8"
+      >
+        Wire-speed records
+      </text>
+    </svg>
+  );
+}
