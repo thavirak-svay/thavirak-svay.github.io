@@ -1,18 +1,19 @@
+import Link from "next/link";
 import {
-  shortCompany,
-  profile,
+  LogoField,
+  PrintButton,
+  Resume,
+  SectionNav,
+  Years,
   contact,
+  education,
   experienceYears,
   experiences,
-  education,
+  profile,
   projects,
+  shortCompany,
   stack,
-} from "@/components/portfolio/content";
-import { SectionNav } from "@/components/portfolio/SectionNav";
-import { LogoField } from "@/components/portfolio/LogoField";
-import { Resume } from "@/components/portfolio/Resume";
-import { Years } from "@/components/portfolio/Years";
-import { PrintButton } from "@/components/portfolio/PrintButton";
+} from "@/features/portfolio";
 import {
   siOpenjdk,
   siSpringboot,
@@ -116,6 +117,14 @@ export default function Home() {
                   Get in touch
                 </a>
                 <PrintButton className="key px-6 text-sm" />
+                <span className="lg:hidden">
+                  <Link
+                    href="/handbooks/cryptography/"
+                    className="key px-6 text-sm"
+                  >
+                    Handbooks
+                  </Link>
+                </span>
               </div>
               <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 mt-5 max-w-[24rem] text-sm">
                 {[

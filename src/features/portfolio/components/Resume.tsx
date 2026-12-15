@@ -7,7 +7,7 @@ import {
   education,
   stack,
   shortCompany,
-} from "./content";
+} from "../data/content";
 
 // Print-only A4 layout. Shown instead of the site when printing / saving as PDF.
 

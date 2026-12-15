@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import { experienceYears, profile } from "@/components/portfolio/content";
+import { experienceYears, profile } from "@/features/portfolio";
 
 const display = Familjen_Grotesk({
   subsets: ["latin"],

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export const SectionNav = ({
   sections,
@@ -66,6 +67,24 @@ export const SectionNav = ({
             </li>
           );
         })}
+        <li className="pt-2 mt-2 border-t border-(--border) max-w-[11rem]">
+          <Link
+            href="/handbooks/cryptography/"
+            className="group flex items-center gap-3 py-1 font-display text-sm font-medium text-(--muted) hover:text-(--text) transition-colors"
+          >
+            <span
+              aria-hidden
+              className="h-px w-6 bg-(--border-dark) transition-[width,background-color] duration-300 ease-(--ease-out) group-hover:w-12 group-hover:bg-(--accent)"
+            />
+            Handbooks
+            <span
+              aria-hidden
+              className="text-xs text-(--accent) opacity-70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            >
+              ↗
+            </span>
+          </Link>
+        </li>
       </ul>
     </nav>
   );
