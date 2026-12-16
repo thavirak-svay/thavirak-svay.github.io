@@ -12,6 +12,7 @@ export interface HandbookMeta {
   title: string;
   shortTitle: string;
   category: string;
+  readingTimeMinutes: number;
   tags: string[];
   description: string;
   toc: TocItem[];

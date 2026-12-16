@@ -82,10 +82,7 @@ export function SmartFloatingToc({
     if (itemTop < viewTop + 24 || itemBottom > viewBottom - 24) {
       const target =
         itemTop - container.clientHeight / 2 + activeLink.offsetHeight / 2;
-      container.scrollTo({
-        top: Math.max(0, target),
-        behavior: "smooth",
-      });
+      container.scrollTo({ top: Math.max(0, target) });
     }
   }, [isOpen, activeId]);
 
@@ -97,11 +94,11 @@ export function SmartFloatingToc({
     onSelect(id);
 
     if (id === "top") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
     } else {
       const target = document.getElementById(id);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ block: "start" });
       }
     }
 

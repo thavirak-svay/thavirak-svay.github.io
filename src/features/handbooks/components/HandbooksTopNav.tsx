@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { BookOpenIcon, DownloadIcon, SearchIcon } from "./Icons";
 import { HANDBOOKS } from "../registry";
 import type { HandbookMeta } from "../types";
@@ -13,6 +12,15 @@ interface HandbooksTopNavProps {
   onSelectHeading: (id: string) => void;
 }
 
+const subscribeNoop = () => () => {};
+const getIsMacSnapshot = () => {
+  const platform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } })
+      .userAgentData?.platform ?? navigator.platform ?? "";
+  return /mac|iphone|ipad|ipod/i.test(platform);
+};
+const getIsMacServerSnapshot = () => true;
+
 export function HandbooksTopNav({
   activeHandbook,
   activeHeadingId,
@@ -20,7 +28,21 @@ export function HandbooksTopNav({
 }: HandbooksTopNavProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const isMac = useSyncExternalStore(
+    subscribeNoop,
+    getIsMacSnapshot,
+    getIsMacServerSnapshot
+  );
   const navRef = useRef<HTMLElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const majorSections = activeHandbook.toc.filter(
     (item) => item.level === 2 && item.number
@@ -107,12 +129,17 @@ export function HandbooksTopNav({
 
   return (
     <>
-      <nav className="nav" ref={navRef} aria-label="Handbooks navigation">
+      <nav
+        className={`nav${scrolled || drawerOpen ? " is-scrolled" : ""}`}
+        ref={navRef}
+        aria-label="Handbooks navigation"
+      >
         <div className="nav__inner">
-          <Link href="/handbooks" className="wordmark">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/handbooks/" className="wordmark">
             <span className="wordmark__ring" aria-hidden="true" />
-            Handbooks
-          </Link>
+            <span className="wordmark__label">Handbooks</span>
+          </a>
 
           {/* Direct 1-click list of all handbooks */}
           <div
@@ -123,20 +150,21 @@ export function HandbooksTopNav({
             {HANDBOOKS.map((book) => {
               const isActive = book.slug === activeHandbook.slug;
               return (
-                <Link
+                <a
                   key={book.slug}
-                  href={`/handbooks/${book.slug}`}
+                  href={`/handbooks/${book.slug}/`}
                   className={isActive ? "is-active" : undefined}
                   aria-current={isActive ? "page" : undefined}
                 >
                   {book.shortTitle}
-                </Link>
+                </a>
               );
             })}
           </div>
 
           <div className="nav__actions">
             <button
+              ref={searchBtnRef}
               type="button"
               className="nav__search-btn"
               aria-label="Search handbooks and topics"
@@ -144,12 +172,12 @@ export function HandbooksTopNav({
               onClick={openSearch}
             >
               <SearchIcon
-                size={14}
+                size={12}
                 className="nav__search-icon"
                 aria-hidden="true"
               />
               <span className="nav__search-label">Search</span>
-              <kbd className="nav__search-kbd">⌘K</kbd>
+              <kbd className="nav__search-kbd">{isMac ? "⌘K" : "Ctrl K"}</kbd>
             </button>
 
             <button
@@ -172,7 +200,7 @@ export function HandbooksTopNav({
               title="Print / Save PDF"
               onClick={handlePrint}
             >
-              <DownloadIcon size={16} aria-hidden="true" />
+              <DownloadIcon size={13} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -201,9 +229,9 @@ export function HandbooksTopNav({
               {HANDBOOKS.map((book) => {
                 const isActive = book.slug === activeHandbook.slug;
                 return (
-                  <Link
+                  <a
                     key={book.slug}
-                    href={`/handbooks/${book.slug}`}
+                    href={`/handbooks/${book.slug}/`}
                     className={isActive ? "is-active" : undefined}
                     onClick={() => setDrawerOpen(false)}
                   >
@@ -213,7 +241,7 @@ export function HandbooksTopNav({
                       aria-hidden="true"
                     />
                     {book.title}
-                  </Link>
+                  </a>
                 );
               })}
             </div>
@@ -242,7 +270,10 @@ export function HandbooksTopNav({
 
       <HandbooksSearchPalette
         isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
+        onClose={() => {
+          setSearchOpen(false);
+          requestAnimationFrame(() => searchBtnRef.current?.focus());
+        }}
         activeHandbook={activeHandbook}
         onSelectLocalHeading={onSelectHeading}
       />

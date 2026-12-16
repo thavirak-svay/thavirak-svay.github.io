@@ -1,3 +1,7 @@
+import { ClockIcon } from "../../components/Icons";
+import { HeroGlyphs } from "../../components/HeroGlyphs";
+import { TopicOverview } from "../../components/TopicOverview";
+import { getHandbookBySlug } from "../../registry";
 import {
   AeadPipelineDiagram,
   AvalancheBirthdayDiagram,
@@ -14,8 +18,7 @@ export function CryptographyHandbook() {
   return (
     <>
       {/* HERO HEADER */}
-      <header id="top" className="hero">
-        <div className="hero__pool" aria-hidden="true" />
+      <header id="top" className="hero wash">
         <div className="container hero__grid">
           <div className="hero__text">
             <h1>Cryptography Handbook</h1>
@@ -25,37 +28,27 @@ export function CryptographyHandbook() {
               and modes, RSA and DSA math, Diffie-Hellman forward secrecy,
               elliptic curves, post-quantum standards, PKI, and TLS 1.3.
             </p>
-            <div className="jump-pills">
-              <a className="jump-pill" href="#sec-1">
-                <span>01</span> Core
-              </a>
-              <a className="jump-pill" href="#sec-2">
-                <span>02</span> Hashing
-              </a>
-              <a className="jump-pill" href="#sec-3">
-                <span>03</span> Symmetric
-              </a>
-              <a className="jump-pill" href="#sec-4">
-                <span>04</span> RSA / DSA
-              </a>
-              <a className="jump-pill" href="#sec-5">
-                <span>05</span> Diffie-Hellman
-              </a>
-              <a className="jump-pill" href="#sec-7">
-                <span>07</span> PKI &amp; TLS 1.3
-              </a>
-              <a className="jump-pill" href="#sec-8">
-                <span>08</span> Defaults
-              </a>
+            <div className="hero__meta" aria-label="Handbook overview">
+              <span className="hero__meta-time num">
+                <ClockIcon size={13} aria-hidden="true" />
+                ~{getHandbookBySlug("cryptography")?.readingTimeMinutes} min read
+              </span>
+              <span className="hero__meta-dot" aria-hidden="true">
+                ·
+              </span>
+              <span className="hero__meta-item num">9 chapters</span>
             </div>
           </div>
+
+          <HeroGlyphs handbook="cryptography" />
 
           <div className="hero__card">
             <h3>Contents</h3>
             <ul className="hero__toc">
               <li>
                 <a href="#sec-1">
-                  <span>01</span> Core Concepts
+                  <span>01</span> Core Concepts &amp; Encoding vs. Hashing vs.
+                  Encryption
                 </a>
               </li>
               <li>
@@ -65,37 +58,38 @@ export function CryptographyHandbook() {
               </li>
               <li>
                 <a href="#sec-3">
-                  <span>03</span> Symmetric Crypto
+                  <span>03</span> Symmetric Cryptography
                 </a>
               </li>
               <li>
                 <a href="#sec-4">
-                  <span>04</span> Asymmetric &amp; Signatures
+                  <span>04</span> Asymmetric Cryptography &amp; Digital
+                  Signatures
                 </a>
               </li>
               <li>
                 <a href="#sec-5">
-                  <span>05</span> Key Exchange &amp; PFS
+                  <span>05</span> Key Exchange &amp; Forward Secrecy
                 </a>
               </li>
               <li>
                 <a href="#sec-6">
-                  <span>06</span> ECC &amp; Post-Quantum
+                  <span>06</span> Elliptic Curve &amp; Post-Quantum Cryptography
                 </a>
               </li>
               <li>
                 <a href="#sec-7">
-                  <span>07</span> PKI &amp; TLS 1.3
+                  <span>07</span> PKI, Certificates &amp; TLS 1.3
                 </a>
               </li>
               <li>
                 <a href="#sec-8">
-                  <span>08</span> Production Defaults
+                  <span>08</span> Production Quick-Pick Defaults
                 </a>
               </li>
               <li>
                 <a href="#sec-9">
-                  <span>09</span> Security Checklist
+                  <span>09</span> Production Security Checklist
                 </a>
               </li>
             </ul>
@@ -103,85 +97,330 @@ export function CryptographyHandbook() {
         </div>
       </header>
 
-      <main className="container">
-        {/* OVERVIEW MENTAL MODE */}
-        <section
-          id="sec-overview"
-          className="section"
-          aria-label="Overview mental mode"
-        >
-          <div className="mental-card">
-            <div className="mm-title">
-              Mental mode: The Cryptography Toolbox
-            </div>
-            <div className="mm-tree">
-              <div className="mm-tree-head">
-                Cryptography{" "}
-                <span>· four building blocks behind TLS, IPsec, and SSH</span>
-              </div>
-              <div className="mm-root">
-                <div className="mm-node-term">Cryptography</div>
-                <div className="mm-node-desc">
-                  public math + secret keys + verified identities
-                </div>
-              </div>
-              <div className="mm-children">
-                <div className="mm-node">
-                  <div className="mm-node-term">Hashing</div>
-                  <div className="mm-node-desc">
-                    fixed-length digital fingerprint (one-way integrity)
-                  </div>
-                </div>
-                <div className="mm-node">
-                  <div className="mm-node-term">Symmetric</div>
-                  <div className="mm-node-desc">
-                    same key on both sides — fast bulk encryption, MAC/HMAC,
-                    PRF/KDF
-                  </div>
-                </div>
-                <div className="mm-node">
-                  <div className="mm-node-term">Asymmetric</div>
-                  <div className="mm-node-desc">
-                    linked public/private key pairs — encryption, signatures,
-                    key exchange
-                  </div>
-                </div>
-                <div className="mm-node">
-                  <div className="mm-node-term">Protocols (PKI + TLS 1.3)</div>
-                  <div className="mm-node-desc">
-                    chains all primitives together into an authenticated,
-                    forward-secret tunnel
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="mm-rows">
-              <div className="mm-row">
-                <div className="mm-row-label">Shared rule</div>
-                <div className="mm-row-strong">
-                  Asymmetric crypto handles identity and key agreement;
-                  symmetric crypto protects bulk data at wire speed.
-                </div>
-              </div>
-              <div className="mm-row">
-                <div className="mm-row-label">Memory hook</div>
-                <div className="mm-row-strong">
-                  &quot;Verify identity, agree on a secret, derive keys, encrypt
-                  at wire speed.&quot;
-                </div>
-              </div>
-              <div className="mm-row">
-                <div className="mm-row-label">Plain talk</div>
-                <div className="mm-row-plain">
-                  No single algorithm solves every security problem. Real
-                  protocols combine certificates, ephemeral key exchange, key
-                  derivation, and authenticated symmetric encryption so secrecy,
-                  integrity, and identity all hold together.
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <main>
+        {/* TOPIC OVERVIEW */}
+        <TopicOverview
+          topic="Cryptography"
+          lead="Two computers that have never met need to talk while someone else reads every byte. Cryptography is how they keep it secret and know who is on the other side."
+          basics={{
+            goalsTitle: "What it protects",
+            goals: [
+              ["Confidentiality", "Only the right people can read it."],
+              ["Integrity", "Nobody can change it without being noticed."],
+              ["Authenticity", "You know who it came from."],
+              ["Non-repudiation", "The sender can't deny it later."],
+            ],
+            ideasTitle: "The ideas behind it",
+            ideas: [
+              {
+                icon: "fingerprint",
+                name: "Hash",
+                text: "Turns any data into a short, fixed-size fingerprint. There is no way back to the data.",
+                but: "anyone can make one, so it doesn't prove who did.",
+              },
+              {
+                icon: "key",
+                name: "Shared key",
+                text: "One key locks and unlocks. Fast enough for any amount of data.",
+                but: "how do both sides get the same key?",
+              },
+              {
+                icon: "halves",
+                name: "Key pair",
+                text: "A public key to give away, a private key to keep. Strangers can now agree on a shared key.",
+                but: "whose public key is it, really?",
+              },
+              {
+                icon: "certificate",
+                name: "Certificate",
+                text: "An authority you already trust signs “this key belongs to this name”.",
+                but: "it only helps if your side really checks it.",
+              },
+            ],
+          }}
+          parts={[
+            {
+              name: "A shared secret",
+              text: "Each side makes a throwaway key pair, sends the public half and keeps the private half. Combining the two gives both sides the same secret.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "both",
+              sent: ["halves", "public halves"],
+              practice: {
+                idea: "Turn on TLS 1.3 with X25519MLKEM768",
+                why: "A stolen server key can't open recorded traffic, and neither can a future quantum computer.",
+                names: "nginx: ssl_ecdh_curve X25519MLKEM768:X25519",
+              },
+              pitfall: {
+                idea: "Keeping RSA key exchange on for old clients",
+                why: "Someone can record traffic today and decrypt all of it on the day your server key leaks.",
+                names: "TLS_RSA_WITH_* cipher suites",
+              },
+              real: {
+                title: "Inside the first message",
+                lines: [
+                  {
+                    code: ["group        ", "X25519MLKEM768"],
+                    means: "Two key exchanges combined: X25519 and ML-KEM-768.",
+                  },
+                  {
+                    code: ["public half  ", "ZVKVGOiukJ+oaK96GbyOH+n+p0XspIi8ilii+NbqvSc="],
+                    means: "The X25519 part, 32 bytes. Safe for anyone to see.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Separate keys",
+              text: "The secret is not used directly. Each side turns it into separate keys, one for each direction.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "none",
+              sent: ["keys", "nothing is sent"],
+              practice: {
+                idea: "Give every derived key its own label",
+                why: "The same secret with another label gives an unrelated key, so one leaked key doesn't expose the rest.",
+                names: "HKDF(secret, info = \"orders:encrypt:v1\")",
+              },
+              pitfall: {
+                idea: "Using a password or raw secret as the AES key",
+                why: "Passwords can be guessed, and a raw shared secret isn't evenly random. Derive the key first.",
+                names: "Argon2id for passwords, HKDF for shared secrets",
+              },
+              real: {
+                title: "The two keys both sides end up with",
+                lines: [
+                  {
+                    code: ["\"c ap traffic\"  ", "J/PZByPYntbIvnmkrazyfvf9r/7HlbkUn+ww63zFp6s="],
+                    means: "Label for what you send.",
+                  },
+                  {
+                    code: ["\"s ap traffic\"  ", "q/yyMU2HPo6soNXxu1NaUFy8mbqd945D9myRP4meoHI="],
+                    means: "Label for what the server sends.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Proof of identity",
+              text: "The server sends a certificate that ties its name to its public key. It then signs the conversation so far to prove it holds the private key.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "back",
+              sent: ["certificate", "certificate + signature"],
+              practice: {
+                idea: "Renew certificates automatically",
+                why: "A stolen key is only useful until its certificate expires, and nobody has to remember the date.",
+                names: "ACME (certbot, cert-manager), 90 days or less",
+              },
+              pitfall: {
+                idea: "Turning off verification to fix an error",
+                why: "Now anyone on the network can pose as the server. Add your internal CA to the trust store instead.",
+                names: "verify=False, rejectUnauthorized: false, curl -k",
+              },
+              real: {
+                title: "Inside the server's reply",
+                lines: [
+                  {
+                    code: ["issued to  ", "api.northbank.test"],
+                    means: "Must match the address you asked for.",
+                  },
+                  {
+                    code: ["issued by  ", "Let's Encrypt"],
+                    means: "Must lead to an authority your device already trusts.",
+                  },
+                  {
+                    code: ["signature  ", "ecdsa_secp256r1_sha256"],
+                    means: "Signs this conversation, so a copied certificate is no use.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Protected data",
+              text: "Each message is encrypted with a shared key and gets a tag. Change one bit and the tag no longer matches, so the message is rejected.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "both",
+              sent: ["lock", "encrypted + tag"],
+              practice: {
+                idea: "Use AES-GCM with a new nonce per message",
+                why: "One call hides the message and detects any change.",
+                names: "nonce = randomBytes(12), stored with the ciphertext",
+              },
+              pitfall: {
+                idea: "Using the same nonce twice with one key",
+                why: "An attacker can compare the two messages and forge new ones.",
+                names: "Hard-coded IV, counter that resets on restart",
+              },
+              real: {
+                title: "Inside one protected message",
+                lines: [
+                  {
+                    code: ["message     ", "{\"pay\":50,\"to\":\"Dara\"}"],
+                    means: "What you send. It never travels like this.",
+                  },
+                  {
+                    code: ["nonce       ", "eL2nMJZrgW3DuEam"],
+                    means: "12 bytes, never used again with this key.",
+                  },
+                  {
+                    code: ["ciphertext  ", "k3LWZ2NzHXCAwvNmfO124pgSB0unjQ=="],
+                    means: "The message, encrypted with your sending key.",
+                  },
+                  {
+                    code: ["tag         ", "T+U9RSFQ/cgS3cT18HR6TQ=="],
+                    means: "Change one bit above and this no longer matches.",
+                  },
+                ],
+              },
+            },
+          ]}
+          changes={[
+            {
+              job: "Agreeing on a key",
+              before: "RSA key transport",
+              now: "X25519 + ML-KEM-768",
+              why: "A leaked server key no longer opens old traffic.",
+            },
+            {
+              job: "Encrypting",
+              before: "RC4, 3DES, AES-CBC",
+              now: "AES-GCM, ChaCha20-Poly1305",
+              why: "Hiding data wasn't enough. Changes must be caught too.",
+            },
+            {
+              job: "Hashing",
+              before: "MD5, SHA-1",
+              now: "SHA-256, SHA-3, BLAKE3",
+              why: "Two files with the same old hash can be made on purpose.",
+            },
+            {
+              job: "Signing",
+              before: "RSA PKCS#1 v1.5, DSA",
+              now: "Ed25519, ECDSA, RSA-PSS",
+              why: "Smaller keys, and fewer ways to check them wrongly.",
+            },
+            {
+              job: "Storing passwords",
+              before: "MD5 or SHA-256 + salt",
+              now: "Argon2id",
+              why: "Graphics cards guess billions of fast hashes a second.",
+            },
+            {
+              job: "Connecting",
+              before: "TLS 1.2",
+              now: "TLS 1.3",
+              why: "Weak options are gone, and it starts one round trip sooner.",
+            },
+          ]}
+          compare={{
+            title: "What each tool gives you",
+            head: [
+              "Tool",
+              "In plain words",
+              "Key",
+              "Confidentiality",
+              "Integrity",
+              "Authenticity",
+              "Examples",
+            ],
+            rows: [
+              [
+                "Encoding",
+                "Changes the format",
+                "None",
+                "No",
+                "No",
+                "No",
+                "Base64, UTF-8, hex",
+              ],
+              [
+                "Hash",
+                "A fingerprint you can't reverse",
+                "None",
+                "No",
+                "Only accidents",
+                "No",
+                "SHA-256, SHA-3, BLAKE3",
+              ],
+              [
+                "MAC",
+                "A fingerprint made with a key",
+                "Shared",
+                "No",
+                "Yes",
+                "To key holders",
+                "HMAC-SHA256, Poly1305",
+              ],
+              [
+                "AEAD",
+                "Encryption with a tag built in",
+                "Shared",
+                "Yes",
+                "Yes",
+                "To key holders",
+                "AES-256-GCM, ChaCha20-Poly1305",
+              ],
+              [
+                "Signature",
+                "Signed by one, checked by anyone",
+                "Key pair",
+                "No",
+                "Yes",
+                "Yes, to anyone",
+                "Ed25519, ECDSA, RSA-PSS",
+              ],
+            ],
+          }}
+          lists={[
+            {
+              title: "Which key goes first",
+              rows: [
+                ["To encrypt", "The public key locks, the private key opens."],
+                ["To sign", "The private key signs, the public key checks."],
+                [
+                  "To agree",
+                  "Both sides use their own private key and the other's public key.",
+                ],
+                [
+                  "Shared key",
+                  "One key does both jobs. Fast, so it carries the data.",
+                ],
+              ],
+            },
+            {
+              title: "Easy to mix up",
+              rows: [
+                [
+                  "Salt",
+                  "Public, one per user. Equal passwords get different hashes.",
+                ],
+                ["Nonce / IV", "Public, new for every message."],
+                ["Pepper", "Secret, kept outside the database."],
+                ["Password hash", "Slow on purpose: Argon2id, scrypt, bcrypt."],
+              ],
+            },
+            {
+              title: "How strong is it",
+              rows: [
+                ["128-bit", "AES-128 = P-256 = RSA 3072"],
+                ["256-bit", "AES-256 = P-521 = RSA 15360"],
+                ["Collisions", "SHA-256 gives 128 bits, half its size."],
+                ["Quantum", "Breaks RSA and ECC. Only halves AES, so use 256-bit."],
+              ],
+            },
+          ]}
+          never={[
+            "Store passwords as plain SHA-256",
+            "Treat Base64 or a signed JWT as encrypted",
+            "Encrypt with ECB, or with CBC and no MAC",
+            "Write your own crypto (use libsodium)",
+          ]}
+          takeaway="Key pairs let strangers agree on a secret and prove who they are. A fast shared key does the rest. When it fails, look for a missing check or a reused value before blaming the math."
+        />
+
+        <div className="container">
 
         {/* SECTION 1: CORE CONCEPTS & ENCODING VS. HASHING VS. ENCRYPTION */}
         <section id="sec-1" className="section">
@@ -1861,13 +2100,12 @@ export function CryptographyHandbook() {
             </div>
           </div>
 
-          <div className="card">
-            <div className="scroll-hint">← Swipe to scroll →</div>
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Task</th>
+          <div className="scroll-hint">← Swipe to scroll →</div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
                     <th>Modern Default</th>
                     <th>Legacy / Deprecated</th>
                     <th>Key Notes</th>
@@ -1970,12 +2208,11 @@ export function CryptographyHandbook() {
                     <td>
                       <code>X25519+ML-KEM-768</code>, <code>ML-DSA</code>
                     </td>
-                    <td>Unvetted schemes</td>
-                    <td>Defends against Harvest Now, Decrypt Later.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                  <td>Unvetted schemes</td>
+                  <td>Defends against Harvest Now, Decrypt Later.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -2046,11 +2283,7 @@ export function CryptographyHandbook() {
             </ul>
           </div>
         </section>
-
-        <footer>
-          <span>Cryptography Handbook · Standalone Technical Reference</span>
-          <span>Print / Save PDF (Ctrl/Cmd + P) for A4 export</span>
-        </footer>
+        </div>
       </main>
     </>
   );

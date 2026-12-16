@@ -18,7 +18,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   {
     id: "sec-1",
     number: "01",
-    label: "Core Concepts & Encoding vs. Hashing",
+    label: "Core Concepts & Encoding vs. Hashing vs. Encryption",
     shortLabel: "Core Concepts",
     level: 2,
     keywords: ["confidentiality", "integrity", "authentication", "non-repudiation", "pfs"],
@@ -108,7 +108,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   {
     id: "sec-4",
     number: "04",
-    label: "Asymmetric Crypto & Digital Signatures",
+    label: "Asymmetric Cryptography & Digital Signatures",
     shortLabel: "Asymmetric & Signatures",
     level: 2,
     keywords: ["public key", "private key", "rsa", "dsa", "ecdsa", "ed25519", "signature"],
@@ -154,7 +154,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   {
     id: "sec-6",
     number: "06",
-    label: "Elliptic Curve & Post-Quantum Crypto",
+    label: "Elliptic Curve & Post-Quantum Cryptography",
     shortLabel: "ECC & Post-Quantum",
     level: 2,
     keywords: ["ecc", "pqc", "curve25519", "x25519", "p-256", "shor", "grover", "ml-kem", "ml-dsa"],

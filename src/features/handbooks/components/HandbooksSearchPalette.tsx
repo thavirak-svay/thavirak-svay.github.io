@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   BookOpenIcon,
   CheckIcon,
+  ClockIcon,
   CornerDownLeftIcon,
   HashIcon,
   SearchIcon,
@@ -30,7 +30,6 @@ export function HandbooksSearchPalette({
   activeHandbook,
   onSelectLocalHeading,
 }: HandbooksSearchPaletteProps) {
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -82,11 +81,11 @@ export function HandbooksSearchPalette({
 
       if (hit.type === "handbook") {
         if (hit.handbook.slug === activeHandbook.slug) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.scrollTo({ top: 0 });
           window.history.replaceState(null, "", `#top`);
           onSelectLocalHeading("top");
         } else {
-          router.push(`/handbooks/${hit.handbook.slug}`);
+          window.location.assign(`/handbooks/${hit.handbook.slug}/`);
         }
         return;
       }
@@ -95,14 +94,16 @@ export function HandbooksSearchPalette({
         onSelectLocalHeading(hit.section.id);
         const target = document.getElementById(hit.section.id);
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ block: "start" });
         }
         window.history.replaceState(null, "", `#${hit.section.id}`);
       } else {
-        router.push(`/handbooks/${hit.handbook.slug}#${hit.section.id}`);
+        window.location.assign(
+          `/handbooks/${hit.handbook.slug}/#${hit.section.id}`
+        );
       }
     },
-    [activeHandbook.slug, onClose, onSelectLocalHeading, router]
+    [activeHandbook.slug, onClose, onSelectLocalHeading]
   );
 
   // Focus input on open and lock background scroll
@@ -275,9 +276,6 @@ export function HandbooksSearchPalette({
                       const isSelected = idx === activeIndex;
                       const isCurrent =
                         hit.handbook.slug === activeHandbook.slug;
-                      const sectionCount = hit.handbook.toc.filter(
-                        (t) => t.level === 2 && t.number
-                      ).length;
 
                       return (
                         <button
@@ -315,8 +313,12 @@ export function HandbooksSearchPalette({
                               {hit.handbook.description}
                             </span>
                           </span>
-                          <span className="hb-palette__item-meta num">
-                            {sectionCount} sections
+                          <span
+                            className="hb-palette__item-meta num"
+                            title={`Approximately ${hit.handbook.readingTimeMinutes} min read`}
+                          >
+                            <ClockIcon size={13} aria-hidden="true" />
+                            <span>~{hit.handbook.readingTimeMinutes} min</span>
                           </span>
                         </button>
                       );

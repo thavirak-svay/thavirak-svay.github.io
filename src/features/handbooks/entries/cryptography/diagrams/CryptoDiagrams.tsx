@@ -36,7 +36,7 @@ export function TransformationsDiagram() {
         width="124"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -93,7 +93,7 @@ export function TransformationsDiagram() {
         width="376"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -124,7 +124,7 @@ export function TransformationsDiagram() {
         width="124"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -181,7 +181,7 @@ export function TransformationsDiagram() {
         width="376"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -212,7 +212,7 @@ export function TransformationsDiagram() {
         width="124"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -281,7 +281,7 @@ export function TransformationsDiagram() {
         width="156"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -344,7 +344,7 @@ export function AvalancheBirthdayDiagram() {
         width="76"
         height="30"
         rx="7"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -392,7 +392,7 @@ export function AvalancheBirthdayDiagram() {
         width="76"
         height="30"
         rx="7"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -420,7 +420,7 @@ export function AvalancheBirthdayDiagram() {
         width="278"
         height="30"
         rx="7"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -468,7 +468,7 @@ export function AvalancheBirthdayDiagram() {
         width="396"
         height="44"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -549,7 +549,7 @@ export function AeadPipelineDiagram() {
         width="136"
         height="28"
         rx="7"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -587,7 +587,7 @@ export function AeadPipelineDiagram() {
         width="136"
         height="28"
         rx="7"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -740,7 +740,7 @@ export function HmacVerificationDiagram() {
         width="184"
         height="40"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#006b99"
       />
       <text
@@ -799,7 +799,7 @@ export function HmacVerificationDiagram() {
         width="214"
         height="40"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#006b99"
       />
       <text
@@ -862,7 +862,7 @@ export function SignatureFlowsDiagram() {
         width="136"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -938,7 +938,7 @@ export function SignatureFlowsDiagram() {
         width="128"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#006b99"
       />
       <text
@@ -977,7 +977,7 @@ export function SignatureFlowsDiagram() {
         width="182"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -1053,7 +1053,7 @@ export function SignatureFlowsDiagram() {
         width="94"
         height="34"
         rx="8"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#006b99"
       />
       <text
@@ -1616,7 +1616,7 @@ export function TrustChainDiagram() {
         width="234"
         height="48"
         rx="10"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -1671,7 +1671,7 @@ export function TlsHandshakeDiagram() {
         width="194"
         height="68"
         rx="10"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
@@ -1722,7 +1722,7 @@ export function TlsHandshakeDiagram() {
         width="194"
         height="68"
         rx="10"
-        fill="#fbfefe"
+        fill="#fffefc"
         stroke="#d9e0e5"
       />
       <text
