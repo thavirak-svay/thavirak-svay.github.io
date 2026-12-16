@@ -1,51 +1,95 @@
 @import "tailwindcss";
 
-/* tokens */
-:root {
-  /* Ink */
-  --text: oklch(21% 0.028 262);
-  --text-body: oklch(36% 0.022 260);
-  --muted: oklch(50% 0.018 258);
+/* laptop heights: tighten the profile text so the logo band keeps its size */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 930px));
+/* tall enough to pin the whole panel; below this it scrolls with the page */
+@custom-variant pin (@media ((min-width: 1280px) and (min-height: 720px)) or ((min-width: 1024px) and (min-height: 780px)));
 
-  /* Paper */
-  --bg: oklch(98.6% 0.005 250);
-  --white: oklch(99.4% 0.003 250);
+/* Refract Design System Tokens (unified across portfolio & handbooks) */
+:root {
+  --font-display: var(--font-farro), "Farro", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-funnel-sans), "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-mono), "Fira Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Ink */
+  --text: #0f2133;
+  --text-body: #2b4156;
+  --muted: #586c7d;
+
+  /* Paper & Luminous White (exact Refract Handbook tokens) */
+  --bg: #fbfaf6;
+  --paper-2: #f4f2ec;
+  --white: #fbfefe;
+  --card: #fffefc; /* shares the paper's warm hue; --white leans cyan */
+  /* signature blue: sweeps over white on small boxes, over the bare page in .wash */
+  --sweep-blue: #d6eaf2;
+  --slate-dark: #101b24;
 
   /* Rules */
-  --border: oklch(90% 0.009 252);
-  --border-dark: oklch(83% 0.012 252);
+  --border: #d9e0e5;
+  --border-dark: #c5d1da;
 
   /* Accent */
-  --accent: oklch(52% 0.19 258);
-  --accent-edge: oklch(39% 0.16 260);
-  --accent-ink: oklch(98.6% 0.005 250);
+  --accent: #006b99;
+  --accent-hi: #005880;
+  --accent-ink: #fcfcf9;
+  --accent-soft: #e1f2f8;
 
-  /* Logo field, light to dark */
-  --glyph-1: oklch(89% 0.025 254);
-  --glyph-2: oklch(81% 0.045 255);
-  --glyph-3: oklch(70% 0.085 256);
-  --glyph-4: oklch(60% 0.13 257);
+  /* Logo field, light to dark (Refract cyan scale) */
+  --glyph-1: #d4ebf4;
+  --glyph-2: #a9d9ea;
+  --glyph-3: #5fb4d4;
+  --glyph-4: #1d87b2;
 
-  /* Keycaps */
-  --key-edge: oklch(80% 0.016 254);
-  --shadow-key:
-    0 3px 0 0 var(--key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.28),
-    inset 0 1px 0 oklch(100% 0 0 / 0.9);
-  --shadow-key-accent:
-    0 3px 0 0 var(--accent-edge), 0 6px 8px -4px oklch(30% 0.12 260 / 0.45),
-    inset 0 1px 0 oklch(100% 0 0 / 0.22);
-  --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
+  /* Surfaces & Shadows */
+  --radius-card: 18px;
+  --radius-inner: 12px;
+  --radius-pill: 999px;
+  --edge-light: inset 0 1px 0 rgba(251, 254, 254, 0.85);
+  --shadow-card: 0 14px 34px -24px rgba(15, 33, 51, 0.22);
+  --shadow-btn:
+    inset 0 1px 0 rgba(251, 254, 254, 0.3),
+    0 10px 22px -14px rgba(0, 107, 153, 0.55);
 
-  /* Shape and motion */
-  --cut: 8px;
-  --dur-micro: 120ms;
+  /* Motion, shared by portfolio & handbooks: micro = colour and press feedback, move = anything that travels or opens */
+  --dur-micro: 160ms;
+  --dur-move: 320ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (color: oklch(0.5 0.1 230)) {
+  :root {
+    --text: oklch(0.23 0.035 245);
+    --text-body: oklch(0.36 0.035 245);
+    --muted: oklch(0.5 0.025 240);
+
+    --bg: oklch(0.982 0.006 95);
+    --paper-2: oklch(0.964 0.006 95);
+    --white: oklch(0.996 0.005 210);
+
+    --border: oklch(0.895 0.008 230);
+    --border-dark: oklch(0.83 0.012 230);
+
+    --accent: oklch(0.5 0.12 234);
+    --accent-hi: oklch(0.45 0.12 234);
+    --accent-ink: oklch(0.99 0.003 95);
+    --accent-soft: oklch(0.94 0.025 220);
+
+    --glyph-1: oklch(0.9 0.03 220);
+    --glyph-2: oklch(0.82 0.055 224);
+    --glyph-3: oklch(0.7 0.085 229);
+    --glyph-4: oklch(0.56 0.115 234);
+  }
 }
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-display), system-ui, sans-serif;
-    letter-spacing: -0.028em;
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
@@ -54,11 +98,12 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 @media (min-width: 768px) {
   html {
-    font-size: clamp(16px, 1.25vw, 18px);
+    font-size: clamp(16px, 1.15vw, 17px);
   }
 }
 
@@ -70,26 +115,45 @@ body {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: rgba(0, 107, 153, 0.22);
+  color: inherit;
+}
+
+.handbook-bar ::selection {
+  background: rgba(143, 211, 247, 0.32);
+  color: #fbfaf6;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 section[id] {
-  scroll-margin-top: 2rem;
+  scroll-margin-top: 2.25rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* crossfade between portfolio and handbooks; the glyph field glides to its new place */
+  @view-transition {
+    navigation: auto;
+  }
+  .logo-field {
+    view-transition-name: glyphs;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--dur-move);
+    animation-timing-function: var(--ease-out);
   }
 }
 
@@ -98,79 +162,241 @@ section[id] {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
-/* Buttons */
+/* Seamless sweep behind the profile and the handbook heroes: no edge, it dissolves back into the page */
+.wash {
+  --muted: #4a6072;
+  --wash-fade: linear-gradient(#000 55%, transparent);
+  position: relative;
+  isolation: isolate;
+}
+.wash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 25%, var(--sweep-blue) 80%);
+  -webkit-mask: var(--wash-fade);
+  mask: var(--wash-fade);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* beside the sections: cover the column's padding and settle around the logo, clear of the text on the right */
+@media (min-width: 1024px) {
+  .wash--side {
+    --wash-fade:
+      linear-gradient(to right, transparent, #000 45%, #000 62%, transparent),
+      linear-gradient(transparent, #000 45%, #000 65%, transparent);
+  }
+  .wash--side::before {
+    inset: -1rem -2rem -1rem -1rem;
+  }
+}
+
+/* Where the logo plays; its glyphs are the only texture on the wash */
+.glyph-band {
+  --accent: var(--accent-hi);
+  --border-dark: #9fbccb;
+  --glyph-1: #c6dfe9;
+  --glyph-2: #a6cddd;
+  --glyph-3: #3c93b7;
+  --glyph-4: #006b99;
+}
+
+/* Refract Pill Buttons */
 .key {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
   border: 1px solid var(--border-dark);
-  border-radius: 6px;
-  background: var(--white);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
   color: var(--text);
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
-  box-shadow: var(--shadow-key);
+  line-height: 1;
+  box-shadow:
+    var(--edge-light),
+    0 6px 16px -14px rgba(15, 33, 51, 0.22);
+  cursor: pointer;
   transition:
     transform var(--dur-micro) var(--ease-out),
-    box-shadow var(--dur-micro) var(--ease-out);
+    background-color var(--dur-micro) ease,
+    border-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
 }
+
 @media (hover: hover) {
   .key:hover {
-    transform: translateY(-1px);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 }
+
 .key:active {
-  transform: translateY(3px);
-  box-shadow: var(--shadow-key-press);
+  transform: scale(0.96);
 }
+
 .key-primary {
   background: var(--accent);
-  border-color: var(--accent-edge);
+  border-color: transparent;
   color: var(--accent-ink);
-  box-shadow: var(--shadow-key-accent);
+  box-shadow: var(--shadow-btn);
 }
 
-/* Tags */
+@media (hover: hover) {
+  .key-primary:hover {
+    background: var(--accent-hi);
+    border-color: transparent;
+    color: var(--accent-ink);
+  }
+}
+
+/* Minimal Refract Dark-Slate Handbooks Bar (Ocean Cyan Fill Wipe on hover) */
+.handbook-bar {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px 7px 13px;
+  border-radius: 12px;
+  background: var(--slate-dark);
+  border: 1px solid rgba(251, 250, 246, 0.12);
+  color: var(--accent-ink);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(251, 254, 254, 0.08),
+    0 8px 18px -14px rgba(15, 33, 51, 0.48);
+  transition:
+    transform var(--dur-move) var(--ease-out),
+    border-color var(--dur-move) ease,
+    box-shadow var(--dur-move) var(--ease-out);
+}
+
+.handbook-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(110deg, var(--accent-hi) 0%, var(--accent) 100%);
+  transform: translateX(-101%);
+  transition: transform var(--dur-move) var(--ease-out);
+  pointer-events: none;
+}
+
+.handbook-bar > * {
+  position: relative;
+  z-index: 1;
+}
+
+.handbook-bar__icon {
+  color: rgba(251, 250, 246, 0.78);
+  transition: color var(--dur-move) ease;
+}
+
+.handbook-bar__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  line-height: 1;
+  color: rgba(251, 250, 246, 0.8);
+  background: rgba(251, 254, 254, 0.08);
+  transition:
+    transform var(--dur-move) var(--ease-out),
+    color var(--dur-move) ease,
+    background-color var(--dur-move) ease;
+}
+
+@media (hover: hover) {
+  .handbook-bar:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-btn);
+  }
+  .handbook-bar:hover::before {
+    transform: translateX(0);
+  }
+  .handbook-bar:hover .handbook-bar__icon {
+    color: var(--accent-ink);
+  }
+  .handbook-bar:hover .handbook-bar__arrow {
+    background: var(--white);
+    color: var(--accent);
+    transform: translate(1.5px, -1.5px);
+  }
+}
+
+.handbook-bar:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Refract Luminous White Pill Tags */
 .tech-tag {
   display: inline-flex;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.8125rem;
-  color: var(--muted);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--cut) 2px;
-  background: var(--white);
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  height: fit-content;
+  min-height: 24px;
+  padding: 4px 10px;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  transition:
+    border-color var(--dur-micro) ease,
+    background-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
 }
 
-/* Logo field: fades in and out vertically on mobile, from the left on desktop */
+@media (hover: hover) {
+  .tech-tag:hover {
+    border-color: rgba(0, 107, 153, 0.35);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+/* Logo field: fills its band, with every edge faded so the glyphs never stop on a line */
 .logo-field {
-  --fade: linear-gradient(
-    to bottom,
-    transparent 12%,
-    var(--text) 55%,
-    var(--text) 85%,
-    transparent
-  );
+  --fade-x: transparent, #000 25%, #000 75%, transparent;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  -webkit-mask-image: var(--fade);
-  mask-image: var(--fade);
+  --fade:
+    linear-gradient(to right, var(--fade-x)),
+    linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask: var(--fade);
+  mask: var(--fade);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
+/* on desktop the section nav sits on the left, so start later */
 @media (min-width: 1024px) {
-  .logo-field {
-    right: -2.5rem;
-    width: calc(100% + 2.5rem);
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 4%,
-      var(--text) 50%
-    );
-    mask-image: linear-gradient(to right, transparent 4%, var(--text) 50%);
+  .logo-field:has(+ nav) {
+    --fade-x: transparent 12%, #000 46%, #000 88%, transparent;
   }
 }
 
@@ -185,13 +411,31 @@ section[id] {
   }
   html,
   body {
+    margin: 0;
+    padding: 0;
     background: var(--bg);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  html:has(.resume),
+  body:has(.resume) {
+    width: 210mm;
+    height: 296mm;
+    max-height: 100vh;
+    overflow: hidden !important;
+  }
+  next-route-announcer {
+    display: none !important;
+  }
   .resume {
     width: 210mm;
-    min-height: 297mm;
+    height: 296mm;
+    max-height: 100vh;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
   }
   /* negative tracking makes PDF text extract without spaces (bad for ATS) */
   .resume .font-display,

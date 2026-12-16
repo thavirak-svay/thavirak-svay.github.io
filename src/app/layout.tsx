@@ -1,17 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk, IBM_Plex_Sans } from "next/font/google";
+import { Farro, Fira_Mono, Funnel_Sans } from "next/font/google";
 import "./globals.css";
 import { experienceYears, profile } from "@/features/portfolio";
 
-const display = Familjen_Grotesk({
+const farro = Farro({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-display",
+  weight: ["400", "500", "700"],
+  variable: "--font-farro",
 });
-const body = IBM_Plex_Sans({
+
+const funnelSans = Funnel_Sans({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-body",
+  variable: "--font-funnel-sans",
+});
+
+const firaMono = Fira_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-fira-mono",
 });
 
 const title = "Thavirak Svay, Backend Developer";
@@ -32,7 +38,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#f9fafc" };
+export const viewport: Viewport = { themeColor: "#fbfaf6" };
 
 export default function RootLayout({
   children,
@@ -41,7 +47,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable}`}
+      className={`${farro.variable} ${funnelSans.variable} ${firaMono.variable}`}
     >
       <body>{children}</body>
     </html>

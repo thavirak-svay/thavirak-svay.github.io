@@ -6,13 +6,17 @@ export type Logo = { title: string; path: string };
 
 // ASCII background: sine noise everywhere, denser characters inside the current logo.
 const RAMP = " .:-=+*#%@";
-const FPS = 30;
+const FPS = 60;
 const HOLD = 4200; // ms
-const MORPH = 1400; // ms
+const MORPH = 1600; // ms
+const INTRO = 1400; // ms
 const LENS = 110; // px
 const TONES = ["--glyph-1", "--glyph-2", "--glyph-3", "--glyph-4", "--accent"];
 
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => x * x * (3 - 2 * x);
+// 0-1 progress as a wave crossing the field along the wash's diagonal; `at` is the cell's place on it
+const wave = (p: number, at: number) => ease(clamp(p * 1.7 - at * 0.7));
 const crisp = (m: number) =>
   m <= 0.15 ? 0 : m >= 0.55 ? 1 : ease((m - 0.15) / 0.4);
 
@@ -24,8 +28,9 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx || logos.length === 0) return;
 
-    const root = getComputedStyle(document.documentElement);
-    const tones = TONES.map((v) => root.getPropertyValue(v).trim());
+    // read from the canvas so the panel it sits in can re-tone the glyphs
+    const css = getComputedStyle(canvas);
+    const tones = TONES.map((v) => css.getPropertyValue(v).trim());
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -38,8 +43,13 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
     let cols = 0;
     let rows = 0;
     let masks: Float32Array[] = [];
-    let px = -1e4;
-    let py = -1e4;
+    // the lens trails the pointer and fades in and out instead of snapping
+    let px = 0;
+    let py = 0;
+    let tx = 0;
+    let ty = 0;
+    let over = false;
+    let lens = 0;
     let raf = 0;
     let last = 0;
     let onScreen = true;
@@ -92,22 +102,17 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       const o = off.getContext("2d", { willReadFrequently: true })!;
 
       const c = canvas.getBoundingClientRect();
-      const above = canvas.parentElement
-        ?.querySelector("[data-field-above]")
+      // keep the logo clear of the section nav when it sits in the same band
+      const nav = canvas.parentElement
+        ?.querySelector("nav")
         ?.getBoundingClientRect();
-      const below = canvas.parentElement
-        ?.querySelector("[data-field-below]")
-        ?.getBoundingClientRect();
-      const bandTop = above ? above.bottom - c.top + 24 : h * 0.4;
-      const bandBottom = below ? below.top - c.top - 24 : h * 0.85;
-      const narrow = w < 640;
-      const size = Math.max(
-        80,
-        Math.min(bandBottom - bandTop, w * (narrow ? 0.55 : 0.42), 220)
-      );
-      const cy = (bandTop + bandBottom) / 2;
-      const maxW = w * (narrow ? 0.9 : 0.8);
-      const maxH = Math.max(80, bandBottom - bandTop);
+      const left = nav?.width ? nav.right - c.left + 20 : 0;
+      const room = w - left;
+      const maxH = Math.max(80, h - 24);
+      const size = Math.min(maxH, room * (left ? 0.85 : 0.6), 340);
+      const cx = left + room / 2;
+      const cy = h / 2;
+      const maxW = room * 0.95;
 
       masks = logos.map((logo, n) => {
         const b = bounds[n];
@@ -115,8 +120,6 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
         // 0.8: leave breathing room around the logo
         const s =
           0.8 * Math.min(size / Math.sqrt(b.w * b.h), maxW / b.w, maxH / b.h);
-        const half = (b.w * s) / 2;
-        const cx = narrow ? w / 2 : Math.max(half + 16, Math.min(w * 0.7, w - half - 16));
         const ox = cx - (b.x + b.w / 2) * s;
         const oy = cy - (b.y + b.h / 2) * s;
         o.setTransform(1, 0, 0, 1, 0, 0);
@@ -154,13 +157,22 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
     };
 
     const draw = (now: number) => {
-      const ms = now - t0;
+      const dt = Math.min(64, now - last);
+      last = now;
+      const follow = 1 - Math.exp(-dt / 90);
+      px += (tx - px) * follow;
+      py += (ty - py) * follow;
+      lens += ((over ? 1 : 0) - lens) * (1 - Math.exp(-dt / 160));
+
+      // a frame can be stamped just before t0
+      const ms = Math.max(0, now - t0);
       const t = ms / 1000;
       const k = Math.floor(ms / (HOLD + MORPH));
       const phase = ms % (HOLD + MORPH);
       const a = masks[order[k % order.length]];
       const b = masks[order[(k + 1) % order.length]];
-      const mix = phase < HOLD ? 0 : ease((phase - HOLD) / MORPH);
+      const morph = phase < HOLD ? 0 : (phase - HOLD) / MORPH;
+      const intro = still ? 1 : ms / INTRO;
       const buckets: number[][] = TONES.map(() => []);
 
       for (let y = 0; y < rows; y++) {
@@ -172,13 +184,18 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
               Math.sin((x + y) * 0.11 + t * 0.4)) /
             3;
           let d = 0.15 + noise * 0.13;
+          const at = (x / cols) * 0.7 + (y / rows) * 0.3;
+          const mix = morph && wave(morph, at);
           const m = a[i] * (1 - mix) + b[i] * mix;
           if (m > 0)
             d += m * (0.8 + 0.07 * Math.sin(t * 2 + x * 0.3 + y * 0.2));
-          const dx = x * cw + cw / 2 - px;
-          const dy = y * ch + ch / 2 - py;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < LENS) d += (1 - dist / LENS) ** 2 * 0.55;
+          if (lens > 0.01) {
+            const dx = x * cw + cw / 2 - px;
+            const dy = y * ch + ch / 2 - py;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < LENS) d += (1 - dist / LENS) ** 2 * 0.55 * lens;
+          }
+          if (intro < 1) d *= wave(intro, at);
           const c = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
           if (c <= 0) continue;
           const tone =
@@ -199,8 +216,8 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / FPS) return;
-      last = now;
+      // 2ms of slack: frames land a hair early, and skipping those would stutter
+      if (now - last < 1000 / FPS - 2) return;
       draw(now);
     };
     const play = () => {
@@ -214,17 +231,24 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
 
     const onPointer = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      px = e.clientX - r.left;
-      py = e.clientY - r.top;
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      over =
+        tx > -LENS && ty > -LENS && tx < r.width + LENS && ty < r.height + LENS;
+      // appear where the pointer is, not from wherever it was last seen
+      if (over && lens < 0.02) {
+        px = tx;
+        py = ty;
+      }
     };
     const onLeave = () => {
-      px = py = -1e4;
+      over = false;
     };
     const onVisibility = () => (document.hidden ? pause() : play());
 
     const ro = new ResizeObserver(() => {
       if (resize()) {
-        draw(t0);
+        draw(still ? t0 : performance.now());
         play();
       } else pause();
     });
