@@ -109,9 +109,6 @@ export function SmartFloatingToc({
     }
   };
 
-  const activeItem = toc.find((item) => item.id === activeId);
-  const mobileBadgeLabel = activeItem?.number ?? "TOC";
-
   return (
     <aside
       ref={containerRef}
@@ -158,7 +155,6 @@ export function SmartFloatingToc({
           <span style={{ width: 10 }} />
           <span style={{ width: 12 }} />
         </span>
-        <span className="num">{mobileBadgeLabel}</span>
       </button>
 
       {/* Expanded scrollable floating TOC panel */}

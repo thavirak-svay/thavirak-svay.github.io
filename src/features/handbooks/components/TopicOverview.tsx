@@ -29,7 +29,6 @@ export interface OverviewPart {
 }
 
 export interface TopicOverviewProps {
-  topic: string;
   lead: string;
   /** What the topic is about, before any product or protocol name. */
   basics: {
@@ -82,7 +81,6 @@ function answer(cell: string) {
 }
 
 export function TopicOverview({
-  topic,
   lead,
   basics,
   parts,
@@ -97,7 +95,7 @@ export function TopicOverview({
       <div className="sheet">
         <div className="sheet__head">
           <h2>
-            <mark>{topic}</mark> summary
+            <mark>Summary</mark>
           </h2>
           <p>{lead}</p>
         </div>

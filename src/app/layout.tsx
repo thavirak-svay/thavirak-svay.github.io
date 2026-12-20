@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Farro, Fira_Mono, Funnel_Sans } from "next/font/google";
+import { Farro, Funnel_Sans, Google_Sans_Code } from "next/font/google";
 import "./globals.css";
 import { experienceYears, profile } from "@/features/portfolio";
 
@@ -14,10 +14,9 @@ const funnelSans = Funnel_Sans({
   variable: "--font-funnel-sans",
 });
 
-const firaMono = Fira_Mono({
+const googleSansCode = Google_Sans_Code({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-fira-mono",
+  variable: "--font-google-sans-code",
 });
 
 const title = "Thavirak Svay, Backend Developer";
@@ -47,7 +46,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${farro.variable} ${funnelSans.variable} ${firaMono.variable}`}
+      className={`${farro.variable} ${funnelSans.variable} ${googleSansCode.variable}`}
     >
       <body>{children}</body>
     </html>

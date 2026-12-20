@@ -11,7 +11,7 @@ export const HANDBOOKS: HandbookMeta[] = [
     readingTimeMinutes: 21,
     tags: ["Hashing", "AES-GCM", "RSA", "ECC", "Post-Quantum", "PKI", "TLS 1.3"],
     description:
-      "A practical technical reference covering security properties, encoding vs. hashing vs. encryption, key spaces, symmetric ciphers and modes, RSA and DSA math, Diffie-Hellman forward secrecy, elliptic curves, post-quantum standards, PKI, and TLS 1.3.",
+      "Security properties, encoding vs. hashing vs. encryption, key spaces, symmetric ciphers and modes, RSA and DSA math, Diffie-Hellman forward secrecy, elliptic curves, post-quantum standards, PKI and TLS 1.3, explained with worked examples.",
     toc: CRYPTOGRAPHY_TOC,
   },
   {
@@ -31,7 +31,7 @@ export const HANDBOOKS: HandbookMeta[] = [
       "PKCE",
     ],
     description:
-      "A practical engineering reference covering identity boundaries, OAuth 2.0 grant flows, OpenID Connect and SSO lifecycles, JWT / JWS / JWE token architecture, WSO2 Identity Server, WSO2 API Manager, end-to-end gateway-to-microservice enforcement, and production defaults.",
+      "Identity boundaries, OAuth 2.0 grant flows, OpenID Connect and SSO lifecycles, JWT / JWS / JWE token architecture, WSO2 Identity Server, WSO2 API Manager, end-to-end gateway-to-microservice enforcement and production defaults, with request flows and config examples.",
     toc: IDENTITY_API_TOC,
   },
 ];

@@ -37,6 +37,18 @@ export function DownloadIcon({ size = 16, ...props }: IconProps) {
   );
 }
 
+export function ChevronIcon({
+  size = 16,
+  direction,
+  ...props
+}: IconProps & { direction: "left" | "right" }) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <path d={direction === "left" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
+    </svg>
+  );
+}
+
 export function BookOpenIcon({ size = 16, ...props }: IconProps) {
   return (
     <svg {...baseProps(size, props)}>

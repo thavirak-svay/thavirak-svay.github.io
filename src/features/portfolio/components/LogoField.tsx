@@ -20,7 +20,14 @@ const wave = (p: number, at: number) => ease(clamp(p * 1.7 - at * 0.7));
 const crisp = (m: number) =>
   m <= 0.15 ? 0 : m >= 0.55 ? 1 : ease((m - 0.15) / 0.4);
 
-export const LogoField = ({ logos }: { logos: Logo[] }) => {
+export const LogoField = ({
+  logos,
+  fine = false,
+}: {
+  logos: Logo[];
+  /** Smaller characters for a small canvas, so the logo has enough cells to keep its shape */
+  fine?: boolean;
+}) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -144,9 +151,10 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       h = r.height;
       if (!w || !h) return false;
       const narrow = w < 640;
-      cw = narrow ? 5 : 6;
-      ch = narrow ? 10 : 12;
-      glyphFont = `600 ${narrow ? 8.5 : 10}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      cw = (narrow ? 5 : 6) - (fine ? 1 : 0);
+      ch = cw * 2;
+      const size = fine ? (narrow ? 7 : 8.5) : narrow ? 8.5 : 10;
+      glyphFont = `600 ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       cols = Math.ceil(w / cw);
       rows = Math.ceil(h / ch);
       canvas.width = Math.round(w * dpr);
@@ -273,7 +281,7 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       window.removeEventListener("pointermove", onPointer);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [logos]);
+  }, [logos, fine]);
 
   return <canvas ref={ref} aria-hidden className="logo-field" />;
 };

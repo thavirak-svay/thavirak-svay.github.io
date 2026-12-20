@@ -16,7 +16,7 @@ export const experienceYears = () =>
   );
 
 const intro =
-  "specialising in secure, scalable and maintainable systems. Currently part of Wing Bank’s platform team, improving and maintaining the in-house framework that forms the backbone of the bank’s microservices, building security services for user accounts and devices, and streaming real-time updates to the app.";
+  "Currently part of Wing Bank’s platform team, improving and maintaining the in-house framework the bank’s microservices are built on, building security services for user accounts and devices, and streaming real-time updates to the app.";
 const path =
   "Started out in frontend, moved through full-stack and grew into backend.";
 const ai =
@@ -31,8 +31,8 @@ export const profile = {
   // which its work history already covers, to stay on one A4 page.
   summary: (years?: number) =>
     years
-      ? `Backend developer with ${years}+ years of experience, ${intro} ${ai}`
-      : `Backend developer ${intro} ${path} ${ai}`,
+      ? `Backend developer with ${years}+ years of experience. ${intro} ${ai}`
+      : `Backend developer. ${intro} ${path} ${ai}`,
 };
 
 export const shortCompany = (name: string) =>

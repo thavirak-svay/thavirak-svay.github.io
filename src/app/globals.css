@@ -9,7 +9,7 @@
 :root {
   --font-display: var(--font-farro), "Farro", ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-funnel-sans), "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-fira-mono), "Fira Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--font-google-sans-code), "Google Sans Code", ui-monospace, SFMono-Regular, monospace;
 
   /* Ink */
   --text: #0f2133;
@@ -280,7 +280,6 @@ section[id] {
     inset 0 1px 0 rgba(251, 254, 254, 0.08),
     0 8px 18px -14px rgba(15, 33, 51, 0.48);
   transition:
-    transform var(--dur-move) var(--ease-out),
     border-color var(--dur-move) ease,
     box-shadow var(--dur-move) var(--ease-out);
 }
@@ -318,14 +317,12 @@ section[id] {
   color: rgba(251, 250, 246, 0.8);
   background: rgba(251, 254, 254, 0.08);
   transition:
-    transform var(--dur-move) var(--ease-out),
     color var(--dur-move) ease,
     background-color var(--dur-move) ease;
 }
 
 @media (hover: hover) {
   .handbook-bar:hover {
-    transform: translateY(-2px);
     border-color: var(--accent);
     box-shadow: var(--shadow-btn);
   }
@@ -338,12 +335,11 @@ section[id] {
   .handbook-bar:hover .handbook-bar__arrow {
     background: var(--white);
     color: var(--accent);
-    transform: translate(1.5px, -1.5px);
   }
 }
 
 .handbook-bar:active {
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.985);
 }
 
 /* Refract Luminous White Pill Tags */

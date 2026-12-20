@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { BookOpenIcon, DownloadIcon, SearchIcon } from "./Icons";
+import { BookOpenIcon, ChevronIcon, DownloadIcon, SearchIcon } from "./Icons";
 import { HANDBOOKS } from "../registry";
 import type { HandbookMeta } from "../types";
 import { HandbooksSearchPalette } from "./HandbooksSearchPalette";
@@ -43,6 +43,10 @@ export function HandbooksTopNav({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const bookIndex = HANDBOOKS.findIndex((b) => b.slug === activeHandbook.slug);
+  const prevBook = HANDBOOKS.at(bookIndex - 1) ?? activeHandbook;
+  const nextBook = HANDBOOKS[(bookIndex + 1) % HANDBOOKS.length] ?? activeHandbook;
 
   const majorSections = activeHandbook.toc.filter(
     (item) => item.level === 2 && item.number
@@ -160,6 +164,27 @@ export function HandbooksTopNav({
                 </a>
               );
             })}
+          </div>
+
+          {/* Phones: step through handbooks, wrapping around */}
+          <div
+            className="nav__book-switch"
+            role="group"
+            aria-label="Switch handbook"
+          >
+            <a
+              href={`/handbooks/${prevBook.slug}/`}
+              aria-label={`Previous handbook: ${prevBook.title}`}
+            >
+              <ChevronIcon direction="left" size={16} aria-hidden="true" />
+            </a>
+            <span aria-current="page">{activeHandbook.shortTitle}</span>
+            <a
+              href={`/handbooks/${nextBook.slug}/`}
+              aria-label={`Next handbook: ${nextBook.title}`}
+            >
+              <ChevronIcon direction="right" size={16} aria-hidden="true" />
+            </a>
           </div>
 
           <div className="nav__actions">

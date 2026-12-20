@@ -21,7 +21,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-roadmap",
-    label: "Roadmap: What to Learn, in Order",
+    label: "Roadmap",
     shortLabel: "Roadmap",
     level: 2,
     keywords: ["roadmap", "learning path", "learn", "order", "beginner"],
@@ -111,7 +111,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-2-2",
-    label: "2.2 Grant Selection Matrix & Legacy Retirement",
+    label: "2.2 Choosing a Grant & Retiring Old Ones",
     level: 3,
     keywords: [
       "client credentials",
@@ -246,7 +246,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-5-1",
-    label: "5.1 Core Building Blocks: Apps, IdPs, User Stores & Claims",
+    label: "5.1 Apps, IdPs, User Stores & Claims",
     level: 3,
     keywords: [
       "resident idp",
@@ -375,7 +375,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-8",
     number: "08",
-    label: "Production Quick-Pick Defaults",
+    label: "Production Defaults",
     shortLabel: "Production Defaults",
     level: 2,
     keywords: [
@@ -410,7 +410,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-summary",
-    label: "Summary: The Identity & API Stack",
+    label: "Summary",
     shortLabel: "Summary",
     level: 2,
     keywords: [

@@ -10,7 +10,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   },
   {
     id: "sec-roadmap",
-    label: "Roadmap: What to Learn, in Order",
+    label: "Roadmap",
     shortLabel: "Roadmap",
     level: 2,
     keywords: ["roadmap", "learning path", "learn", "order", "beginner"],
@@ -37,7 +37,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   },
   {
     id: "sec-1-3",
-    label: "1.3 Security Models & Foundations",
+    label: "1.3 Security Models",
     level: 3,
     keywords: ["kerckhoffs", "computational security", "one-time pad", "ind-cpa", "ind-cca2", "aead"],
   },
@@ -115,7 +115,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   },
   {
     id: "sec-4-1",
-    label: "4.1 Master Asymmetric Capability Matrix",
+    label: "4.1 Asymmetric Capability Matrix",
     level: 3,
     keywords: ["rsa", "oaep", "pss", "dsa", "ecdsa", "ed25519", "diffie-hellman", "dh", "ecdh"],
   },
@@ -194,7 +194,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   {
     id: "sec-8",
     number: "08",
-    label: "Production Quick-Pick Defaults",
+    label: "Production Defaults",
     shortLabel: "Production Defaults",
     level: 2,
     keywords: ["defaults", "cheat sheet", "sha-256", "blake3", "aes-256-gcm", "argon2id", "hkdf", "ed25519", "x25519", "ml-kem-768"],
@@ -209,7 +209,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   },
   {
     id: "sec-summary",
-    label: "Summary: The Toolbox",
+    label: "Summary",
     shortLabel: "Summary",
     level: 2,
     keywords: ["summary", "recap", "takeaways", "mental model", "toolbox", "tls", "ipsec", "ssh"],

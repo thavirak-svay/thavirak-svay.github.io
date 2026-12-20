@@ -22,7 +22,6 @@ export interface RoadmapStop {
 }
 
 export interface TopicRoadmapProps {
-  topic: string;
   lead: string;
   stages: { name: string; stops: RoadmapStop[]; checkpoint: string }[];
 }
@@ -37,7 +36,6 @@ function Topic({ topic: [label, at, kind = "core"] }: { topic: RoadmapTopic }) {
   return (
     <li>
       <a href={`#${at}`} className={`roadmap__topic roadmap__topic--${kind}`}>
-        <i aria-hidden="true" />
         {label}
         {kind !== "core" && (
           <span className="sr-only">
@@ -92,13 +90,13 @@ function Branch({
   );
 }
 
-export function TopicRoadmap({ topic, lead, stages }: TopicRoadmapProps) {
+export function TopicRoadmap({ lead, stages }: TopicRoadmapProps) {
   return (
     <section id="sec-roadmap" className="overview container">
       <div className="sheet roadmap">
         <div className="sheet__head">
           <h2>
-            <mark>{topic}</mark> roadmap
+            <mark>Roadmap</mark>
           </h2>
           <p>{lead}</p>
           <ul className="roadmap__legend">
@@ -126,7 +124,9 @@ export function TopicRoadmap({ topic, lead, stages }: TopicRoadmapProps) {
                   </li>
                 ))}
               </ol>
-              <p className="roadmap__checkpoint">{stage.checkpoint}</p>
+              <p className="roadmap__checkpoint">
+                <strong>Checkpoint:</strong> {stage.checkpoint}
+              </p>
             </li>
           ))}
         </ol>

@@ -13,11 +13,7 @@ export function IdentityApiSecurityHandbook() {
           <div className="hero__text">
             <h1>Identity &amp; API Security Handbook</h1>
             <p className="hero__lead">
-              A practical engineering reference covering identity boundaries,
-              OAuth 2.0 grant flows, OpenID Connect and SSO lifecycles, JWT /
-              JWS / JWE token architecture, WSO2 Identity Server, WSO2 API
-              Manager, end-to-end gateway-to-microservice enforcement, and
-              production defaults.
+              Identity boundaries, OAuth 2.0 grant flows, OpenID Connect and SSO lifecycles, JWT / JWS / JWE token architecture, WSO2 Identity Server, WSO2 API Manager, end-to-end gateway-to-microservice enforcement and production defaults, with request flows and config examples.
             </p>
             <div className="hero__meta" aria-label="Handbook overview">
               <span className="hero__meta-time num">
@@ -75,7 +71,7 @@ export function IdentityApiSecurityHandbook() {
               </li>
               <li>
                 <a href="#sec-8">
-                  <span>08</span> Production Quick-Pick Defaults
+                  <span>08</span> Production Defaults
                 </a>
               </li>
               <li>
@@ -90,8 +86,7 @@ export function IdentityApiSecurityHandbook() {
 
       <main>
         <TopicRoadmap
-          topic="Identity & API security"
-          lead="What to learn, and in what order. Follow the line down. Every box opens the part of this handbook that explains it."
+          lead="Topics run top to bottom in the order to learn them. Each box links to the section that explains it."
           stages={[
             {
               name: "The basics",
@@ -131,7 +126,7 @@ export function IdentityApiSecurityHandbook() {
                 },
               ],
               checkpoint:
-                "At this point you can tell signing a user in apart from letting an app call an API for them.",
+                "tell signing a user in apart from letting an app call an API on their behalf.",
             },
             {
               name: "Signing in",
@@ -197,7 +192,7 @@ export function IdentityApiSecurityHandbook() {
                 },
               ],
               checkpoint:
-                "At this point you can add sign-in to an app without the app ever seeing a password.",
+                "add sign-in to an app without the app ever seeing a password.",
             },
             {
               name: "Tokens",
@@ -248,7 +243,7 @@ export function IdentityApiSecurityHandbook() {
                 },
               ],
               checkpoint:
-                "At this point you can check a token properly, not just decode it.",
+                "validate a token fully, not just decode it.",
             },
             {
               name: "Running it with WSO2",
@@ -321,14 +316,14 @@ export function IdentityApiSecurityHandbook() {
                   at: "sec-8",
                   right: {
                     topics: [
-                      ["Quick-pick defaults", "sec-8"],
+                      ["Production defaults", "sec-8"],
                       ["Security checklist", "sec-9"],
                     ],
                   },
                 },
               ],
               checkpoint:
-                "At this point you can trace one request from sign-in to the database, and say who checks what.",
+                "trace one request from sign-in to the database, and say who checks what.",
             },
           ]}
         />
@@ -421,8 +416,7 @@ export function IdentityApiSecurityHandbook() {
             <div id="sec-1-1" className="card">
               <h3>1.1 Authentication vs. Authorization vs. Delegation</h3>
               <p>
-                Enterprise breaches frequently stem from treating a valid login
-                token as blanket permission. Separating these three concepts
+                A common mistake is treating a valid login token as permission to do anything. Separating these three concepts
                 clarifies which system owns each decision.
               </p>
               <div className="scroll-hint">← Swipe to scroll →</div>
@@ -762,7 +756,7 @@ export function IdentityApiSecurityHandbook() {
                     x="137"
                     y="81"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10"
                     fill="#0f2133"
                   >
@@ -783,7 +777,7 @@ export function IdentityApiSecurityHandbook() {
                     x="440"
                     y="107"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10.5"
                     fill="#0f2133"
                   >
@@ -825,7 +819,7 @@ export function IdentityApiSecurityHandbook() {
                     x="440"
                     y="169"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10.5"
                     fill="#2b4156"
                   >
@@ -846,7 +840,7 @@ export function IdentityApiSecurityHandbook() {
                     x="440"
                     y="203"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10.5"
                     fill="#0f2133"
                   >
@@ -867,7 +861,7 @@ export function IdentityApiSecurityHandbook() {
                     x="440"
                     y="235"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10.5"
                     fill="#006b99"
                   >
@@ -876,14 +870,13 @@ export function IdentityApiSecurityHandbook() {
                 </svg>
               </div>
               <div className="diagram-caption">
-                Figure 2.1 — Authorization Code + PKCE keeps tokens completely
-                off browser history and redirect URLs.
+                Figure 2.1 — Authorization Code + PKCE keeps tokens off browser history and redirect URLs.
               </div>
             </div>
 
             {/* 2.2 Grant Selection Matrix */}
             <div id="sec-2-2" className="card">
-              <h3>2.2 Grant Selection Matrix &amp; Legacy Retirement</h3>
+              <h3>2.2 Choosing a Grant &amp; Retiring Old Ones</h3>
               <div className="scroll-hint">← Swipe to scroll →</div>
               <div className="table-wrap">
                 <table>
@@ -927,7 +920,7 @@ export function IdentityApiSecurityHandbook() {
                       <td>
                         <strong>Refresh Token Rotation</strong>
                       </td>
-                      <td>Renewing short-lived access tokens seamlessly</td>
+                      <td>Getting a new access token without signing in again</td>
                       <td>
                         <span className="tag tag--good">Recommended</span>
                       </td>
@@ -972,8 +965,7 @@ export function IdentityApiSecurityHandbook() {
                         <span className="tag tag--bad">Deprecated</span>
                       </td>
                       <td>
-                        Removed in OAuth 2.1—exposes tokens in URL fragments or
-                        bypasses MFA/SSO completely.
+                        Removed in OAuth 2.1. It exposes tokens in URL fragments or bypasses MFA and SSO.
                       </td>
                     </tr>
                   </tbody>
@@ -992,8 +984,7 @@ export function IdentityApiSecurityHandbook() {
             <div>
               <h2>OpenID Connect (OIDC) &amp; Single Sign-On (SSO)</h2>
               <p className="section__sub">
-                ID Token vs. Access Token, discovery metadata, how multi-app SSO
-                sessions actually work, and coordinated logout.
+                ID Token vs. Access Token, discovery metadata, how one sign-in covers several apps, and coordinated logout.
               </p>
             </div>
           </div>
@@ -1128,11 +1119,11 @@ export function IdentityApiSecurityHandbook() {
                 <p>
                   For browser-based SPAs, the{" "}
                   <strong>Backend-for-Frontend (BFF)</strong> pattern keeps
-                  OAuth 2.0 tokens completely out of browser{" "}
+                  OAuth 2.0 tokens out of browser{" "}
                   <code>localStorage</code>. The BFF performs the PKCE exchange
                   server-side, stores tokens securely, and issues an{" "}
                   <code>HttpOnly; Secure; SameSite=Lax</code> session cookie to
-                  the browser—eliminating token theft via XSS.
+                  the browser, so an injected script cannot read the tokens.
                 </p>
               </div>
               <div className="callout">
@@ -1151,8 +1142,7 @@ export function IdentityApiSecurityHandbook() {
                   </li>
                   <li>
                     <strong>Front-Channel Logout:</strong> IdP renders hidden
-                    browser iframes to clear cookies—fragile under modern
-                    third-party cookie blocking.
+                    browser iframes to clear cookies, which often breaks now that browsers block third-party cookies.
                   </li>
                 </ul>
               </div>
@@ -1251,8 +1241,7 @@ export function IdentityApiSecurityHandbook() {
                 A standard signed JWT (<code>JWS</code>) has three{" "}
                 <code>Base64Url</code> segments:{" "}
                 <code>header.payload.signature</code>. Because header and
-                payload are encoded—not encrypted—avoid placing PII, secrets, or
-                internal account numbers inside public client tokens.
+                payload are encoded, not encrypted, keep PII, secrets and internal account numbers out of tokens that clients can see.
               </p>
 
               <div className="grid-2" style={{ marginTop: 12, marginBottom: 14 }}>
@@ -1275,7 +1264,7 @@ export function IdentityApiSecurityHandbook() {
                   </pre>
                 </div>
                 <div>
-                  <h4>Mandatory 6-Step Verification Order</h4>
+                  <h4>Verify in This Order</h4>
                   <ol>
                     <li>
                       <strong>Allowlist <code>alg</code>:</strong> Enforce{" "}
@@ -1333,7 +1322,7 @@ export function IdentityApiSecurityHandbook() {
                     x="91"
                     y="48"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10.5"
                     fill="#0f2133"
                   >
@@ -1343,7 +1332,7 @@ export function IdentityApiSecurityHandbook() {
                     x="91"
                     y="66"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#586c7d"
                   >
@@ -1383,7 +1372,7 @@ export function IdentityApiSecurityHandbook() {
                     x="329"
                     y="59"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#2b4156"
                   >
@@ -1432,7 +1421,7 @@ export function IdentityApiSecurityHandbook() {
                     x="578"
                     y="66"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#e1f2f8"
                   >
@@ -1471,7 +1460,7 @@ export function IdentityApiSecurityHandbook() {
                     x="796"
                     y="66"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#8fd3f7"
                   >
@@ -1649,7 +1638,7 @@ export function IdentityApiSecurityHandbook() {
             {/* 5.1 Core Building Blocks */}
             <div id="sec-5-1" className="card">
               <h3>
-                5.1 Core Building Blocks: Apps, IdPs, User Stores &amp; Claims
+                5.1 Apps, IdPs, User Stores &amp; Claims
               </h3>
               <div className="scroll-hint">← Swipe to scroll →</div>
               <div className="table-wrap">
@@ -1667,12 +1656,12 @@ export function IdentityApiSecurityHandbook() {
                         <strong>Resident IdP</strong>
                       </td>
                       <td>
-                        IS itself—defines issuer URL, signing keystore, session
+                        IS itself. Defines issuer URL, signing keystore, session
                         idle timeout, and password/lockout policies.
                       </td>
                       <td>
                         Pin an explicit external hostname for <code>iss</code>{" "}
-                        and rotate signing keys cleanly via JWKS.
+                        and rotate signing keys through JWKS without breaking clients.
                       </td>
                     </tr>
                     <tr>
@@ -1741,8 +1730,7 @@ export function IdentityApiSecurityHandbook() {
                 <h3>5.2 Multi-Step &amp; Adaptive Authentication</h3>
                 <p>
                   WSO2 IS supports chained authentication steps and JavaScript
-                  conditional scripts so step-up MFA triggers dynamically based
-                  on risk context:
+                  conditional scripts so step-up MFA kicks in when the risk is higher:
                 </p>
                 <ul>
                   <li>
@@ -1971,7 +1959,7 @@ export function IdentityApiSecurityHandbook() {
                     x="70"
                     y="69"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#586c7d"
                   >
@@ -2011,7 +1999,7 @@ export function IdentityApiSecurityHandbook() {
                     x="239"
                     y="69"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#2b4156"
                   >
@@ -2051,7 +2039,7 @@ export function IdentityApiSecurityHandbook() {
                     x="414"
                     y="69"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#586c7d"
                   >
@@ -2090,7 +2078,7 @@ export function IdentityApiSecurityHandbook() {
                     x="590"
                     y="69"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#e1f2f8"
                   >
@@ -2129,7 +2117,7 @@ export function IdentityApiSecurityHandbook() {
                     x="784"
                     y="69"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fill="#8fd3f7"
                   >
@@ -2184,8 +2172,8 @@ export function IdentityApiSecurityHandbook() {
             <div id="sec-7-1" className="card">
               <h3>7.1 WSO2 IS as Key Manager &amp; Full Request Sequence</h3>
               <p>
-                In enterprise deployments, <strong>WSO2 IS</strong> acts as the
-                dedicated <strong>Key Manager</strong> registered inside the
+                In this setup, <strong>WSO2 IS</strong> is the{" "}
+                <strong>Key Manager</strong> registered inside the
                 WSO2 APIM Admin Portal (configuring <code>/oauth2/token</code>,{" "}
                 <code>/oauth2/revoke</code>, <code>/oauth2/introspect</code>,{" "}
                 <code>/api/identity/oauth2/dcr/v1.1/register</code>, and{" "}
@@ -2329,7 +2317,7 @@ export function IdentityApiSecurityHandbook() {
                     x="206"
                     y="71"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10"
                     fill="#0f2133"
                   >
@@ -2350,7 +2338,7 @@ export function IdentityApiSecurityHandbook() {
                     x="206"
                     y="101"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10"
                     fill="#006b99"
                   >
@@ -2371,7 +2359,7 @@ export function IdentityApiSecurityHandbook() {
                     x="328"
                     y="139"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10"
                     fill="#0f2133"
                   >
@@ -2413,7 +2401,7 @@ export function IdentityApiSecurityHandbook() {
                     x="680"
                     y="207"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="9.8"
                     fill="#0f2133"
                   >
@@ -2454,7 +2442,7 @@ export function IdentityApiSecurityHandbook() {
                     x="440"
                     y="279"
                     textAnchor="middle"
-                    fontFamily="Fira Mono, monospace"
+                    fontFamily="var(--font-mono)"
                     fontSize="10"
                     fill="#006b99"
                   >
@@ -2482,14 +2470,13 @@ export function IdentityApiSecurityHandbook() {
                   <li>
                     <strong>OAuth 2.0 mTLS (RFC 8705):</strong> Binds the access
                     token to the client&apos;s X.509 certificate thumbprint (
-                    <code>cnf.x5t#S256</code>)—ideal for open banking and B2B
-                    partners.
+                    <code>cnf.x5t#S256</code>). Suits open banking and B2B partners.
                   </li>
                   <li>
                     <strong>DPoP (RFC 9449):</strong> Client generates an
                     ephemeral key pair and signs a per-request proof JWT (
                     <code>DPoP</code> header) tied to HTTP method, URL, and
-                    token hash—ideal for mobile apps and SPAs.
+                    token hash. Suits mobile apps and SPAs.
                   </li>
                 </ul>
               </div>
@@ -2519,10 +2506,9 @@ export function IdentityApiSecurityHandbook() {
           <div className="section__head">
             <div className="section__num">08</div>
             <div>
-              <h2>Production Quick-Pick Defaults</h2>
+              <h2>Production Defaults</h2>
               <p className="section__sub">
-                Battle-tested baseline settings for OAuth 2.0, OIDC, JWTs, WSO2
-                IS, and WSO2 APIM.
+                Recommended defaults for OAuth 2.0, OIDC, JWTs, WSO2 IS and WSO2 APIM.
               </p>
             </div>
           </div>
@@ -2548,8 +2534,7 @@ export function IdentityApiSecurityHandbook() {
                     </td>
                     <td>Implicit, ROPC</td>
                     <td>
-                      Keeps tokens off browser URLs and supports MFA / SSO /
-                      passkeys cleanly.
+                      Keeps tokens off browser URLs and supports MFA, SSO and passkeys.
                     </td>
                   </tr>
                   <tr>
@@ -2637,7 +2622,7 @@ export function IdentityApiSecurityHandbook() {
                     </td>
                   <td>Plain unsigned user-ID headers</td>
                   <td>
-                    Enforces defense-in-depth inside the service mesh or VPC.
+                    Adds a second check inside the service mesh or VPC.
                   </td>
                 </tr>
               </tbody>
@@ -2654,14 +2639,13 @@ export function IdentityApiSecurityHandbook() {
             <div>
               <h2>Production Security Checklist</h2>
               <p className="section__sub">
-                Key engineering guardrails that keep identity and API gateway
-                architectures resilient in production.
+                Checks to run before an identity or API gateway setup goes live.
               </p>
             </div>
           </div>
 
           <div className="checklist-panel">
-            <h3>Essential Implementation Guardrails</h3>
+            <h3>What to Check</h3>
             <ul className="checklist-panel__grid">
               <li>
                 <strong>
@@ -2707,8 +2691,7 @@ export function IdentityApiSecurityHandbook() {
                 <strong>
                   6. Separate TLS keystores from JWT signing keystores
                 </strong>
-                Isolating keystores in WSO2 IS and APIM ensures routine TLS
-                renewals never disrupt active tokens or JWKS caches.
+                With separate keystores in WSO2 IS and APIM, routine TLS renewals never disrupt active tokens or JWKS caches.
               </li>
               <li>
                 <strong>
@@ -2722,8 +2705,7 @@ export function IdentityApiSecurityHandbook() {
                 <strong>
                   8. Use granular scopes and environment-isolated Key Managers
                 </strong>
-                Keep dev, UAT, and production issuers and signing keys strictly
-                separate, and scope tokens narrowly (e.g.,{" "}
+                Keep dev, UAT, and production issuers and signing keys separate, and scope tokens narrowly (e.g.,{" "}
                 <code>accounts:read</code> vs. <code>transfers:write</code>).
               </li>
             </ul>
@@ -2733,8 +2715,7 @@ export function IdentityApiSecurityHandbook() {
 
         {/* SUMMARY */}
         <TopicOverview
-          topic="Identity & API security"
-          lead="An API has to know who is calling, what the app may do, and whether the data is theirs. Each question needs its own answer."
+          lead="An API has to answer three separate questions: who is calling, what the app may do, and whether the data belongs to the caller."
           basics={{
             goalsTitle: "The questions it answers",
             goals: [

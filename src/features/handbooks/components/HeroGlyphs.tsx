@@ -41,7 +41,7 @@ const GLYPHS = {
 export function HeroGlyphs({ handbook }: { handbook: keyof typeof GLYPHS }) {
   return (
     <div className="glyph-band hero__glyphs">
-      <LogoField logos={GLYPHS[handbook]} />
+      <LogoField logos={GLYPHS[handbook]} fine />
     </div>
   );
 }

@@ -24,10 +24,7 @@ export function CryptographyHandbook() {
           <div className="hero__text">
             <h1>Cryptography Handbook</h1>
             <p className="hero__lead">
-              A practical technical reference covering security properties,
-              encoding vs. hashing vs. encryption, key spaces, symmetric ciphers
-              and modes, RSA and DSA math, Diffie-Hellman forward secrecy,
-              elliptic curves, post-quantum standards, PKI, and TLS 1.3.
+              Security properties, encoding vs. hashing vs. encryption, key spaces, symmetric ciphers and modes, RSA and DSA math, Diffie-Hellman forward secrecy, elliptic curves, post-quantum standards, PKI and TLS 1.3, explained with worked examples.
             </p>
             <div className="hero__meta" aria-label="Handbook overview">
               <span className="hero__meta-time num">
@@ -85,7 +82,7 @@ export function CryptographyHandbook() {
               </li>
               <li>
                 <a href="#sec-8">
-                  <span>08</span> Production Quick-Pick Defaults
+                  <span>08</span> Production Defaults
                 </a>
               </li>
               <li>
@@ -100,8 +97,7 @@ export function CryptographyHandbook() {
 
       <main>
         <TopicRoadmap
-          topic="Cryptography"
-          lead="What to learn, and in what order. Follow the line down. Every box opens the part of this handbook that explains it."
+          lead="Topics run top to bottom in the order to learn them. Each box links to the section that explains it."
           stages={[
             {
               name: "The basics",
@@ -163,7 +159,7 @@ export function CryptographyHandbook() {
                 },
               ],
               checkpoint:
-                "At this point you can pick the right tool for a job, and explain why Base64 protects nothing.",
+                "pick the right tool for a job, and explain why Base64 protects nothing.",
             },
             {
               name: "One shared key",
@@ -236,7 +232,7 @@ export function CryptographyHandbook() {
                 },
               ],
               checkpoint:
-                "At this point you can encrypt data so changes are caught, and store passwords safely.",
+                "encrypt data so any change is caught, and store passwords safely.",
             },
             {
               name: "Key pairs",
@@ -306,7 +302,7 @@ export function CryptographyHandbook() {
                 },
               ],
               checkpoint:
-                "At this point you can explain how two strangers agree on a secret and prove who signed something.",
+                "explain how two strangers agree on a secret and prove who signed something.",
             },
             {
               name: "In production",
@@ -366,14 +362,14 @@ export function CryptographyHandbook() {
                   at: "sec-8",
                   left: {
                     topics: [
-                      ["Quick-pick defaults", "sec-8"],
+                      ["Production defaults", "sec-8"],
                       ["Security checklist", "sec-9"],
                     ],
                   },
                 },
               ],
               checkpoint:
-                "At this point you can review a real system: compare it with the defaults, then go through the checklist.",
+                "review a real system against the defaults, then go through the checklist.",
             },
           ]}
         />
@@ -388,7 +384,7 @@ export function CryptographyHandbook() {
               <h2>Core Concepts &amp; Encoding vs. Hashing vs. Encryption</h2>
               <p className="section__sub">
                 Five core security properties, data transformation pipelines,
-                JWT anatomy, and foundational security models.
+                JWT anatomy, and basic security models.
               </p>
             </div>
           </div>
@@ -406,7 +402,7 @@ export function CryptographyHandbook() {
                 <div className="mm-root">
                   <div className="mm-node-term">Original Data (Plaintext)</div>
                   <div className="mm-node-desc">
-                    choose the operation that matches your actual security goal
+                    choose the operation that matches your security goal
                   </div>
                 </div>
                 <div className="mm-children">
@@ -464,8 +460,7 @@ export function CryptographyHandbook() {
               <h3>1.1 The Five Core Security Properties</h3>
               <p>
                 Every cryptographic mechanism exists to guarantee one or more of
-                five concrete properties. Confusing them is the root cause of
-                most protocol bugs.
+                five concrete properties. Mixing them up causes real bugs, such as treating Base64 as if it hid data.
               </p>
               <div className="scroll-hint">← Swipe to scroll →</div>
               <div className="table-wrap">
@@ -484,8 +479,7 @@ export function CryptographyHandbook() {
                       </td>
                       <td>
                         Only authorized key-holders can read the original
-                        plaintext—both in transit across a network and at rest
-                        on disk (sending encrypted files to your future self).
+                        plaintext, whether it is crossing a network or stored on disk.
                       </td>
                       <td>Symmetric &amp; Asymmetric Encryption</td>
                     </tr>
@@ -505,7 +499,7 @@ export function CryptographyHandbook() {
                         <strong>Authentication</strong>
                       </td>
                       <td>
-                        Proves who created the message or tag—either a peer
+                        Proves who created the message or tag: either a peer
                         holding the shared secret key (MAC) or the sole holder
                         of a Private Key (Signature).
                       </td>
@@ -607,14 +601,13 @@ export function CryptographyHandbook() {
                   Practical Note · JWT Anatomy
                 </div>
                 <h3>
-                  Standard JWTs (JWS) Are Encoded &amp; Signed — NOT Encrypted
+                  Standard JWTs (JWS) are encoded and signed, not encrypted
                 </h3>
                 <p>
                   A standard JWT has three dot-separated segments:{" "}
                   <code>header.payload.signature</code>. Both the header and
                   payload are plain JSON converted with <code>Base64Url</code>{" "}
-                  encoding—anyone who intercepts the token can decode and read
-                  the payload immediately. The signature (
+                  encoding, so anyone who intercepts the token can read the payload. The signature (
                   <code>HMAC-SHA256</code> or <code>ECDSA</code>) only prevents
                   tampering. If you need confidentiality, use{" "}
                   <strong>JWE</strong> or store sensitive claims server-side.
@@ -631,9 +624,9 @@ export function CryptographyHandbook() {
               </div>
             </div>
 
-            {/* 1.3 Security Models & Foundations */}
+            {/* 1.3 Security Models */}
             <div id="sec-1-3" className="card">
-              <h3>1.3 Security Models &amp; Foundations</h3>
+              <h3>1.3 Security Models</h3>
               <ul>
                 <li>
                   <strong>Kerckhoffs&apos;s Principle:</strong> A
@@ -642,10 +635,7 @@ export function CryptographyHandbook() {
                   &quot;security through obscurity.&quot;
                 </li>
                 <li>
-                  <strong>Computational Security:</strong> Practical ciphers do
-                  not claim infinite-compute perfection (unlike an impractical
-                  One-Time Pad); instead they ensure breaking the cipher
-                  requires infeasible work (e.g., 2<sup>128</sup> operations).
+                  <strong>Computational Security:</strong> Practical ciphers are not unbreakable in theory (only the impractical One-Time Pad is). Breaking them just takes infeasible work (e.g., 2<sup>128</sup> operations).
                 </li>
                 <li>
                   <strong>IND-CPA &amp; IND-CCA2:</strong> Under{" "}
@@ -689,8 +679,7 @@ export function CryptographyHandbook() {
                 <div className="mm-root">
                   <div className="mm-node-term">Hashing + Secret Keys</div>
                   <div className="mm-node-desc">
-                    the two foundational primitives behind every higher-level
-                    protocol
+                    the two building blocks under every higher-level protocol
                   </div>
                 </div>
                 <div className="mm-children">
@@ -761,14 +750,13 @@ export function CryptographyHandbook() {
               </div>
 
               <div className="card">
-                <h3>Determinism, Avalanche &amp; CLI Note</h3>
+                <h3>Determinism &amp; the Avalanche Effect</h3>
                 <p>
-                  Real cryptographic hashes like <code>SHA-256</code> exhibit
-                  the <strong>avalanche effect</strong>: flipping 1 input bit
+                  Real cryptographic hashes like <code>SHA-256</code> show the <strong>avalanche effect</strong>: flipping 1 input bit
                   scrambles ~50% of all 256 output bits.
                 </p>
                 <p>
-                  <strong>CLI Note:</strong> <code>echo</code> appends a
+                  <strong>Note:</strong> <code>echo</code> appends a
                   hidden trailing newline (<code>\n</code>) that changes the
                   digest. Always pass <code>-n</code>:
                 </p>
@@ -1010,7 +998,7 @@ export function CryptographyHandbook() {
                       Symmetric Encryption (AES, ChaCha20)
                     </div>
                     <div className="mm-node-desc">
-                      bulk Confidentiality — always use an AEAD mode like GCM
+                      bulk Confidentiality; always use an AEAD mode like GCM
                     </div>
                   </div>
                   <div className="mm-node">
@@ -1044,8 +1032,7 @@ export function CryptographyHandbook() {
                 <div className="mm-row">
                   <div className="mm-row-label">Memory hook</div>
                   <div className="mm-row-strong">
-                    &quot;ECB leaks patterns, CBC needs a MAC, GCM does
-                    both—never reuse a nonce.&quot;
+                    &quot;ECB leaks patterns, CBC needs a MAC, GCM does both. Never reuse a nonce.&quot;
                   </div>
                 </div>
                 <div className="mm-row">
@@ -1082,8 +1069,7 @@ export function CryptographyHandbook() {
                 <p>
                   Quantum computers using{" "}
                   <strong>Grover&apos;s algorithm</strong> only achieve a
-                  quadratic search speedup, effectively halving symmetric key
-                  strength. <code>AES-256</code> and <code>ChaCha20</code>{" "}
+                  quadratic search speedup, which halves symmetric key strength. <code>AES-256</code> and <code>ChaCha20</code>{" "}
                   retain <strong>128-bit post-quantum security</strong> and
                   remain quantum-safe.
                 </p>
@@ -1174,7 +1160,7 @@ export function CryptographyHandbook() {
                 className="callout callout--warn"
                 style={{ marginBottom: 14 }}
               >
-                <strong>Strict Nonce / IV Rule:</strong> A Nonce/IV is{" "}
+                <strong>Nonce / IV rule:</strong> A Nonce/IV is{" "}
                 <strong>public</strong> (sent with ciphertext), never secret,
                 and <strong>must never be reused with the same key</strong>.
                 Nonce reuse in CTR, AES-GCM, or ChaCha20-Poly1305 leaks
@@ -1204,8 +1190,7 @@ export function CryptographyHandbook() {
                     can intercept <code>Msg + H(Msg)</code>, swap{" "}
                     <code>Msg → Msg&apos;</code>, recompute{" "}
                     <code>H(Msg&apos;)</code>, and forward both undetected.
-                    Encryption alone does not fix this—attackers can still flip
-                    ciphertext bits.
+                    Encryption alone does not fix this, because attackers can still flip ciphertext bits.
                   </p>
                 </div>
                 <div>
@@ -1238,11 +1223,7 @@ export function CryptographyHandbook() {
             <div id="sec-3-4" className="card">
               <h3>3.4 PRFs, KDFs &amp; Auxiliary Values</h3>
               <p>
-                A <strong>PRF</strong> takes 3 inputs—(1) a{" "}
-                <strong>Secret</strong>, (2) a{" "}
-                <strong>Desired Bit Length</strong>, and (3) a non-secret{" "}
-                <strong>Label/Seed</strong>—to expand one key-exchange secret
-                into multiple directional session keys (<code>HKDF</code>). A{" "}
+                A <strong>PRF</strong> takes three inputs, a{" "} <strong>Secret</strong>, a{" "} <strong>Desired Bit Length</strong> and a non-secret{" "} <strong>Label/Seed</strong>, and expands one key-exchange secret into multiple directional session keys (<code>HKDF</code>). A{" "}
                 <strong>Password KDF</strong> (<code>Argon2id</code>,{" "}
                 <code>scrypt</code>, <code>bcrypt</code>) adds a random{" "}
                 <strong>Salt</strong> plus{" "}
@@ -1392,8 +1373,7 @@ export function CryptographyHandbook() {
                 <div className="mm-root">
                   <div className="mm-node-term">Public / Private Key Pair</div>
                   <div className="mm-node-desc">
-                    multi-value linked structures — slow, used for handshakes
-                    &amp; identity
+                    two linked keys; slow, so used for handshakes &amp; identity
                   </div>
                 </div>
                 <div className="mm-children">
@@ -1443,16 +1423,15 @@ export function CryptographyHandbook() {
                   <div className="mm-row-label">Plain talk</div>
                   <div className="mm-row-plain">
                     Asymmetric math is far slower than symmetric ciphers. Never
-                    encrypt bulk files with RSA—hash files before signing, and
-                    wrap symmetric keys for bulk data.
+                    encrypt bulk files with RSA. Hash files before signing, and wrap symmetric keys for bulk data.
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* 4.1 Master Asymmetric Capability Matrix */}
+            {/* 4.1 Asymmetric Capability Matrix */}
             <div id="sec-4-1" className="card">
-              <h3>4.1 Master Asymmetric Capability Matrix</h3>
+              <h3>4.1 Asymmetric Capability Matrix</h3>
               <div className="scroll-hint">← Swipe to scroll →</div>
               <div className="table-wrap">
                 <table>
@@ -1539,11 +1518,11 @@ export function CryptographyHandbook() {
                 </li>
               </ol>
               <p style={{ marginTop: 8 }}>
-                <strong>Production Rule:</strong> Always use{" "}
+                <strong>Rule:</strong> Always use{" "}
                 <code>RSA-OAEP</code> padding for encryption and{" "}
                 <code>RSA-PSS</code> for signatures. Because RSA is commutative,
                 applying the Private Key first and reversing with the Public Key
-                gives zero secrecy—but enables RSA Signatures. For large
+                gives no secrecy, but it is how RSA signatures work. For large
                 payloads, use <em>hybrid encryption</em> (wrap a random AES key
                 with RSA).
               </p>
@@ -1573,9 +1552,9 @@ export function CryptographyHandbook() {
                     DSA / ECDSA &amp; Nonce <code>k</code> Uniqueness
                   </h4>
                   <p>
-                    No encryption happens—dedicated <code>Sign()</code> and{" "}
+                    No encryption happens: dedicated <code>Sign()</code> and{" "}
                     <code>Verify()</code> formulas output <code>(r, s)</code>{" "}
-                    and <code>1/0</code>. <strong>Critical:</strong> Reusing the
+                    and <code>1/0</code>. <strong>Watch out:</strong> reusing the
                     per-signature nonce <code>k</code> across two signatures
                     leaks the Private Key algebraically. Use deterministic RFC
                     6979 or <code>Ed25519</code>.
@@ -1617,7 +1596,7 @@ export function CryptographyHandbook() {
                 <div className="mm-tree-head">
                   Key Exchange{" "}
                   <span>
-                    · unlocking fast symmetric crypto without shipping keys
+                    · so both sides can use fast symmetric crypto without sending a key
                   </span>
                 </div>
                 <div className="mm-root">
@@ -1751,8 +1730,7 @@ export function CryptographyHandbook() {
                 <div className="mm-root">
                   <div className="mm-node-term">Underlying Hard Problem</div>
                   <div className="mm-node-desc">
-                    replace large integers with curve points today and lattices
-                    for tomorrow
+                    curve points replace large integers today; lattices are next
                   </div>
                 </div>
                 <div className="mm-children">
@@ -1889,7 +1867,7 @@ export function CryptographyHandbook() {
                   <strong>Shor&apos;s algorithm</strong> breaks RSA, DH, DSA,
                   ECDSA, and ECDH in polynomial time.{" "}
                   <strong>Grover&apos;s algorithm</strong> only halves
-                  symmetric/hash bits—so <code>AES-256</code> and{" "}
+                  symmetric/hash bits, so <code>AES-256</code> and{" "}
                   <code>SHA-256/384</code> remain safe.
                 </li>
                 <li>
@@ -2050,10 +2028,9 @@ export function CryptographyHandbook() {
           <div className="section__head">
             <div className="section__num">08</div>
             <div>
-              <h2>Production Quick-Pick Defaults</h2>
+              <h2>Production Defaults</h2>
               <p className="section__sub">
-                Standardized, misuse-resistant algorithm choices for real
-                systems.
+                Which algorithm and settings to use for each job.
               </p>
             </div>
           </div>
@@ -2181,14 +2158,13 @@ export function CryptographyHandbook() {
             <div>
               <h2>Production Security Checklist</h2>
               <p className="section__sub">
-                Key implementation practices that keep sound algorithms secure
-                in production.
+                Checks to run before shipping code that uses cryptography.
               </p>
             </div>
           </div>
 
           <div className="checklist-panel">
-            <h3>Essential Implementation Guardrails</h3>
+            <h3>What to Check</h3>
             <ul className="checklist-panel__grid">
               <li>
                 <strong>1. Use dedicated password KDFs instead of SHA-256</strong>
@@ -2201,7 +2177,7 @@ export function CryptographyHandbook() {
                   2. Treat Base64 and standard JWTs as encoded, not encrypted
                 </strong>
                 Encoding is publicly reversible. Standard JWTs (JWS) only prove
-                integrity—use <code>JWE</code> or server-side sessions for
+                integrity. Use <code>JWE</code> or server-side sessions for
                 secrets.
               </li>
               <li>
@@ -2222,7 +2198,7 @@ export function CryptographyHandbook() {
               </li>
               <li>
                 <strong>6. Prefer ephemeral key exchange over static RSA</strong>
-                Static RSA lacks Forward Secrecy—if the server&apos;s Private
+                Static RSA lacks Forward Secrecy: if the server&apos;s Private
                 Key leaks later, previously recorded sessions can be decrypted.
               </li>
               <li>
@@ -2245,8 +2221,7 @@ export function CryptographyHandbook() {
 
         {/* SUMMARY */}
         <TopicOverview
-          topic="Cryptography"
-          lead="Two computers that have never met need to talk while someone else reads every byte. Cryptography is how they keep it secret and know who is on the other side."
+          lead="Cryptography keeps data private on networks anyone can read, and proves who sent it."
           basics={{
             goalsTitle: "What it protects",
             goals: [
@@ -2562,7 +2537,7 @@ export function CryptographyHandbook() {
             "Encrypt with ECB, or with CBC and no MAC",
             "Write your own crypto (use libsodium)",
           ]}
-          takeaway="Key pairs let strangers agree on a secret and prove who they are. A fast shared key does the rest. When it fails, look for a missing check or a reused value before blaming the math."
+          takeaway="Key pairs let strangers agree on a secret and prove who they are. A fast shared key does the rest. Real failures usually come from a missing check or a reused value, not from a broken algorithm."
         />
       </main>
     </>
