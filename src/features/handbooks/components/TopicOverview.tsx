@@ -1,33 +1,5 @@
 import { OverviewIcon, type OverviewIconName } from "./OverviewIcon";
 
-export interface OverviewNote {
-  /** What to do, or what people get wrong. */
-  idea: string;
-  why: string;
-  /** The setting, code or name to look for. */
-  names: string;
-}
-
-export interface OverviewPart {
-  name: string;
-  text: string;
-  from: [icon: OverviewIconName, label: string];
-  to: [icon: OverviewIconName, label: string];
-  /** Which way the message goes; "none" when nothing is sent. */
-  way: "to" | "back" | "both" | "none";
-  sent: [icon: OverviewIconName, label: string];
-  practice: OverviewNote;
-  pitfall: OverviewNote;
-  /** This part as it really looks, with the meaning beside every line. */
-  real: {
-    title: string;
-    lines: {
-      code: [name: string, value: string];
-      means: string;
-    }[];
-  };
-}
-
 export interface TopicOverviewProps {
   lead: string;
   /** What the topic is about, before any product or protocol name. */
@@ -43,7 +15,13 @@ export interface TopicOverviewProps {
       but: string;
     }[];
   };
-  parts: OverviewPart[];
+  /** Standalone summary grouped by topic area, independent of handbook chapters. */
+  topicsTitle: string;
+  topics: {
+    title: string;
+    summary: string;
+    points: string[];
+  }[];
   changes: { job: string; before: string; now: string; why: string }[];
   /** In a column with a "No", every answer is marked yes, no or partly. */
   compare: { title: string; head: string[]; rows: string[][] };
@@ -56,25 +34,6 @@ export interface TopicOverviewProps {
   takeaway: string;
 }
 
-function Party({ icon, label }: { icon: OverviewIconName; label: string }) {
-  return (
-    <span className="part__party">
-      <OverviewIcon name={icon} />
-      {label}
-    </span>
-  );
-}
-
-function Note({ idea, why, names }: OverviewNote) {
-  return (
-    <dd>
-      <b>{idea}</b>
-      <p>{why}</p>
-      <small>{names}</small>
-    </dd>
-  );
-}
-
 function answer(cell: string) {
   if (cell.startsWith("Yes")) return "yes";
   return cell === "No" ? "no" : "partly";
@@ -83,7 +42,8 @@ function answer(cell: string) {
 export function TopicOverview({
   lead,
   basics,
-  parts,
+  topicsTitle,
+  topics,
   changes,
   compare,
   lists,
@@ -126,55 +86,32 @@ export function TopicOverview({
           </ul>
         </div>
 
-        <h3 className="sheet__title">How they work together</h3>
-        <ol className="parts">
-          {parts.map((part, i) => (
-            <li key={part.name} className={`part tone-${i}`}>
-              <h3>{part.name}</h3>
-              <div className="part__story">
-                <div className="part__scene">
-                  <Party icon={part.from[0]} label={part.from[1]} />
-                  <span className={`part__wire part__wire--${part.way}`}>
-                    <OverviewIcon name={part.sent[0]} />
-                    <span>{part.sent[1]}</span>
-                  </span>
-                  <Party icon={part.to[0]} label={part.to[1]} />
-                </div>
-                <p>{part.text}</p>
-              </div>
-              <dl className="part__notes">
-                <dt>Best Practice</dt>
-                <Note {...part.practice} />
-                <dt>Common Pitfall</dt>
-                <Note {...part.pitfall} />
-              </dl>
-              <div className="part__real">
-                <h4>{part.real.title}</h4>
+        <div className="sheet__section">
+          <h3>{topicsTitle}</h3>
+          <ul className="topic-grid">
+            {topics.map(({ title, summary, points }) => (
+              <li key={title}>
+                <h4>{title}</h4>
+                <p className="topic-grid__summary">{summary}</p>
                 <ul>
-                  {part.real.lines.map(({ code: [name, value], means }) => (
-                    <li key={name + value}>
-                      <code>
-                        {name}
-                        <mark>{value}</mark>
-                      </code>
-                      <span>{means}</span>
-                    </li>
+                  {points.map((point) => (
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="sheet__section">
-          <h3>Old and new</h3>
+          <h3>Legacy and modern</h3>
           <div className="sheet__scroll">
             <table className="changes">
               <thead>
                 <tr>
                   <th scope="col">Job</th>
-                  <th scope="col">Old</th>
-                  <th scope="col">New</th>
+                  <th scope="col">Legacy</th>
+                  <th scope="col">Modern</th>
                   <th scope="col">Why it changed</th>
                 </tr>
               </thead>
@@ -192,43 +129,43 @@ export function TopicOverview({
           </div>
         </div>
 
-        <div className="sheet__more">
-          <div className="sheet__wide">
-            <h3>{compare.title}</h3>
-            <div className="sheet__scroll">
-              <table>
-                <thead>
-                  <tr>
-                    {compare.head.map((name) => (
-                      <th key={name} scope="col">
-                        {name}
-                      </th>
+        <div className="sheet__section">
+          <h3>{compare.title}</h3>
+          <div className="sheet__scroll">
+            <table>
+              <thead>
+                <tr>
+                  {compare.head.map((name) => (
+                    <th key={name} scope="col">
+                      {name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {compare.rows.map(([name, ...cells]) => (
+                  <tr key={name}>
+                    <th scope="row">{name}</th>
+                    {cells.map((cell, i) => (
+                      <td
+                        key={compare.head[i + 1]}
+                        data-answer={
+                          compare.rows.some((row) => row[i + 1] === "No")
+                            ? answer(cell)
+                            : undefined
+                        }
+                      >
+                        {cell}
+                      </td>
                     ))}
                   </tr>
-                </thead>
-                <tbody>
-                  {compare.rows.map(([name, ...cells]) => (
-                    <tr key={name}>
-                      <th scope="row">{name}</th>
-                      {cells.map((cell, i) => (
-                        <td
-                          key={compare.head[i + 1]}
-                          data-answer={
-                            compare.rows.some((row) => row[i + 1] === "No")
-                              ? answer(cell)
-                              : undefined
-                          }
-                        >
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
+        </div>
 
+        <div className="sheet__more">
           {lists.map((list) => {
             const List = list.ordered ? "ol" : "ul";
             return (

@@ -11,6 +11,7 @@ export type RoadmapTopic = [
 /** With a title, the topics sit in one framed group; without, each gets its own line. */
 export interface RoadmapBranch {
   title?: string;
+  ordered?: boolean;
   topics: RoadmapTopic[];
 }
 
@@ -23,7 +24,7 @@ export interface RoadmapStop {
 
 export interface TopicRoadmapProps {
   lead: string;
-  stages: { name: string; stops: RoadmapStop[]; checkpoint: string }[];
+  stages: { name: string; stops: RoadmapStop[] }[];
 }
 
 const KINDS: [RoadmapKind, string][] = [
@@ -72,12 +73,20 @@ function Branch({
       </svg>
       {branch.title ? (
         <div className="roadmap__group">
-          <h5>{branch.title}</h5>
-          <ul>
-            {branch.topics.map((topic) => (
-              <Topic key={topic[0]} topic={topic} />
-            ))}
-          </ul>
+          <h4>{branch.title}</h4>
+          {branch.ordered ? (
+            <ol>
+              {branch.topics.map((topic) => (
+                <Topic key={topic[0]} topic={topic} />
+              ))}
+            </ol>
+          ) : (
+            <ul>
+              {branch.topics.map((topic) => (
+                <Topic key={topic[0]} topic={topic} />
+              ))}
+            </ul>
+          )}
         </div>
       ) : (
         <ul className="roadmap__fan">
@@ -124,9 +133,6 @@ export function TopicRoadmap({ lead, stages }: TopicRoadmapProps) {
                   </li>
                 ))}
               </ol>
-              <p className="roadmap__checkpoint">
-                <strong>Checkpoint:</strong> {stage.checkpoint}
-              </p>
             </li>
           ))}
         </ol>

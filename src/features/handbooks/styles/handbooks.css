@@ -39,9 +39,13 @@ body:has(.handbook-root) {
    1. DESIGN TOKENS (REFRACT OKLCH + HEX FALLBACKS)
    ========================================================================== */
 .handbook-root {
-  --font-display: var(--font-farro), "Farro", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-funnel-sans), "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-google-sans-code), "Google Sans Code", ui-monospace, SFMono-Regular, monospace;
+  --font-display:
+    var(--font-farro), "Farro", ui-sans-serif, system-ui, sans-serif;
+  --font-body:
+    var(--font-funnel-sans), "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-google-sans-code), "Google Sans Code", ui-monospace,
+    SFMono-Regular, monospace;
 
   --paper: #fbfaf6;
   --paper-2: #f4f2ec;
@@ -68,7 +72,9 @@ body:has(.handbook-root) {
 
   --edge-light: inset 0 1px 0 rgba(255, 254, 252, 0.85);
   --shadow-card: 0 14px 34px -24px rgba(15, 33, 51, 0.22);
-  --shadow-btn: inset 0 1px 0 rgba(255, 254, 252, 0.3), 0 10px 22px -14px rgba(0, 107, 153, 0.55);
+  --shadow-btn:
+    inset 0 1px 0 rgba(255, 254, 252, 0.3),
+    0 10px 22px -14px rgba(0, 107, 153, 0.55);
 
   --nav-h: 40px;
   --container-max: 1060px;
@@ -396,7 +402,11 @@ body:has(.handbook-root) {
   padding: 0 10px 3px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  transition: color var(--dur-micro) ease, background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, transform var(--dur-micro) var(--ease-out);
+  transition:
+    color var(--dur-micro) ease,
+    background-color var(--dur-micro) ease,
+    border-color var(--dur-micro) ease,
+    transform var(--dur-micro) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -434,7 +444,11 @@ body:has(.handbook-root) {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, color var(--dur-micro) ease, transform var(--dur-micro) var(--ease-out);
+  transition:
+    border-color var(--dur-micro) ease,
+    background-color var(--dur-micro) ease,
+    color var(--dur-micro) ease,
+    transform var(--dur-micro) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -497,7 +511,9 @@ body:has(.handbook-root) {
   font-family: var(--font-body);
   font-size: 0.85rem;
   cursor: pointer;
-  transition: border-color var(--dur-micro) ease, color var(--dur-micro) ease;
+  transition:
+    border-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
 }
 
 @media (hover: hover) {
@@ -597,7 +613,10 @@ body:has(.handbook-root) {
   background: var(--paper-2);
   color: var(--muted);
   cursor: pointer;
-  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, transform var(--dur-micro) var(--ease-out);
+  transition:
+    background-color var(--dur-micro) ease,
+    color var(--dur-micro) ease,
+    transform var(--dur-micro) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -627,7 +646,9 @@ body:has(.handbook-root) {
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
-  transition: border-color var(--dur-micro) ease, color var(--dur-micro) ease;
+  transition:
+    border-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
 }
 
 @media (hover: hover) {
@@ -664,7 +685,10 @@ body:has(.handbook-root) {
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+  transition:
+    border-color var(--dur-micro) ease,
+    background-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
 }
 
 .handbook-root .hb-palette__cat.is-active {
@@ -721,7 +745,9 @@ body:has(.handbook-root) {
   background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+  transition:
+    background-color var(--dur-micro) ease,
+    border-color var(--dur-micro) ease;
 }
 
 .handbook-root .hb-palette__item.is-selected {
@@ -920,7 +946,11 @@ body:has(.handbook-root) {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, color var(--dur-micro) ease;
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) ease,
+    border-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
 }
 
 .handbook-root .btn:active {
@@ -1043,7 +1073,10 @@ body:has(.handbook-root) {
   line-height: 1.3;
   background: var(--paper);
   border: 1px solid var(--rule);
-  transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease, color var(--dur-micro) ease;
+  transition:
+    border-color var(--dur-micro) ease,
+    background-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
 }
 
 .handbook-root .nav__drawer-grid a span {
@@ -1112,7 +1145,10 @@ body:has(.handbook-root) {
   height: 2.5px;
   border-radius: 999px;
   background: rgba(15, 33, 51, 0.22);
-  transition: background-color var(--dur-micro) ease, width var(--dur-move) var(--ease-out), box-shadow var(--dur-move) ease;
+  transition:
+    background-color var(--dur-micro) ease,
+    width var(--dur-move) var(--ease-out),
+    box-shadow var(--dur-move) ease;
 }
 
 .handbook-root .hb-toc__tick--l1 {
@@ -1230,7 +1266,9 @@ body:has(.handbook-root) {
   font-size: 0.81rem;
   font-weight: 500;
   color: var(--ink-2);
-  transition: color var(--dur-micro) ease, background-color var(--dur-micro) ease;
+  transition:
+    color var(--dur-micro) ease,
+    background-color var(--dur-micro) ease;
 }
 
 .handbook-root .hb-toc__link--l1 {
@@ -1466,6 +1504,11 @@ body:has(.handbook-root) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+/* Chapter sections stack full width, one after another; grids inside a card stay */
+.handbook-root .stack > .grid-2 {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .handbook-root .grid-3 {
@@ -1723,27 +1766,6 @@ body:has(.handbook-root) {
   scroll-margin-top: 48px;
 }
 
-/* one colour per part, used in its panel and again in the real example */
-.handbook-root .tone-0 {
-  --tone: var(--accent);
-  --tint: #e3f1f8;
-}
-
-.handbook-root .tone-1 {
-  --tone: #0b7265;
-  --tint: #e0f3ee;
-}
-
-.handbook-root .tone-2 {
-  --tone: #95530a;
-  --tint: #fbeeda;
-}
-
-.handbook-root .tone-3 {
-  --tone: #5a4bb0;
-  --tint: #ecebfa;
-}
-
 .handbook-root .sheet {
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -1795,9 +1817,9 @@ body:has(.handbook-root) {
 .handbook-root .overview-icon {
   display: block;
   flex: none;
-  width: 46px;
-  height: 46px;
-  margin-inline: auto;
+  width: 38px;
+  height: 38px;
+  margin: 0 0 8px;
   fill: none;
   stroke: var(--tone);
   stroke-width: 2.2;
@@ -1811,29 +1833,27 @@ body:has(.handbook-root) {
 
 /* --- sections --- */
 .handbook-root .sheet__section {
-  padding: 22px 28px 4px;
+  padding: 22px 28px;
 }
 
-.handbook-root .parts + .sheet__section {
-  padding: 20px 28px 24px;
+.handbook-root .sheet__section + .sheet__section {
   border-top: 1px solid var(--rule);
 }
 
-.handbook-root .sheet__section > h3,
-.handbook-root .sheet .sheet__title {
-  margin: 0;
+.handbook-root .sheet__section > h3 {
+  margin: 0 0 12px;
   font-size: 1.28rem;
   color: var(--ink);
 }
 
-.handbook-root .sheet .sheet__title {
-  padding: 24px 28px 0;
+.handbook-root .sheet__section > h4 {
+  margin: 14px 0 8px;
+  font-size: 0.96rem;
+  color: var(--accent);
 }
 
-.handbook-root .sheet__section h4 {
-  margin: 12px 0 8px;
-  font-size: 0.98rem;
-  color: var(--accent);
+.handbook-root .sheet__section > h3 + h4 {
+  margin-top: 0;
 }
 
 /* --- the fundamentals --- */
@@ -1865,19 +1885,13 @@ body:has(.handbook-root) {
   border-radius: 12px;
 }
 
-.handbook-root .ideas .overview-icon {
-  width: 38px;
-  height: 38px;
-  margin: 0 0 8px;
-}
-
 .handbook-root .ideas b {
   font-weight: 600;
   color: var(--ink);
 }
 
 .handbook-root .ideas > li > b {
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .handbook-root .ideas p {
@@ -1893,186 +1907,55 @@ body:has(.handbook-root) {
   color: var(--partly);
 }
 
-/* --- the four parts --- */
-.handbook-root .sheet .parts {
+/* --- topic summary cards --- */
+.handbook-root .sheet .topic-grid {
   display: grid;
-  gap: 30px;
-  padding: 34px 28px 26px;
-}
-
-.handbook-root .sheet .part {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
-  gap: 14px 32px;
-  align-items: start;
-  padding: 26px 20px 16px;
-  border: 2px solid var(--tone);
-  border-radius: 16px;
-  background: color-mix(in oklab, var(--tint) 45%, var(--light));
-}
-
-.handbook-root .part h3 {
-  position: absolute;
-  top: -17px;
-  left: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
   margin: 0;
-  padding: 5px 15px;
-  border-radius: var(--radius-pill);
-  background: var(--tone);
-  color: var(--accent-ink);
-}
-
-.handbook-root .part__scene {
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr) 84px;
-  align-items: center;
-  font-size: 0.82rem;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.handbook-root .part__party {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.handbook-root .part__wire {
-  position: relative;
-  padding: 0 8px;
-}
-
-.handbook-root .part__wire .overview-icon {
-  width: 36px;
-  height: 36px;
-}
-
-.handbook-root .part__wire > span {
-  display: block;
-  padding-top: 7px;
-  border-top: 2px dashed var(--tone);
-}
-
-.handbook-root .part__wire--none > span {
-  border-top: 2px dotted var(--border-dark);
-}
-
-/* arrow heads */
-.handbook-root .part__wire--to::after,
-.handbook-root .part__wire--both::after,
-.handbook-root .part__wire--back::before,
-.handbook-root .part__wire--both::before {
-  content: "";
-  position: absolute;
-  top: 32px;
-  border: solid transparent;
-  border-width: 5px 10px;
-}
-
-.handbook-root .part__wire--to::after,
-.handbook-root .part__wire--both::after {
-  right: -6px;
-  border-left-color: var(--tone);
-}
-
-.handbook-root .part__wire--back::before,
-.handbook-root .part__wire--both::before {
-  left: -6px;
-  border-right-color: var(--tone);
-}
-
-.handbook-root .part__story p {
-  margin-top: 10px;
-}
-
-.handbook-root .sheet .part__notes {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px 14px;
-}
-
-.handbook-root .part__notes dt {
-  --label: var(--yes);
-  justify-self: start;
-  align-self: start;
-  padding: 1px 9px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--label) 13%, transparent);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--label);
-}
-
-.handbook-root .part__notes dt:nth-of-type(2) {
-  --label: var(--warn-ink);
-}
-
-.handbook-root .part__notes b {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.handbook-root .part__notes small {
-  display: block;
-  margin-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--muted);
-}
-
-/* --- the real thing, taken apart inside its panel --- */
-.handbook-root .part__real {
-  grid-column: 1 / -1;
-  margin: 0 -20px -16px;
-  padding: 11px 20px 14px;
-  border-top: 1px solid color-mix(in oklab, var(--tone) 28%, transparent);
-  border-radius: 0 0 14px 14px;
-  background: var(--tint);
-}
-
-.handbook-root .part__real h4 {
-  margin-bottom: 6px;
-  font-size: 0.9rem;
-  color: var(--tone);
-}
-
-/* the first column is as wide as the panel's longest value, so meanings start right after it */
-.handbook-root .part__real ul {
-  display: grid;
-  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-  column-gap: 24px;
-}
-
-.handbook-root .part__real li {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: baseline;
-}
-
-.handbook-root .sheet .part__real li + li {
-  margin-top: 5px;
-}
-
-.handbook-root .part__real code {
   padding: 0;
-  border: 0;
-  background: none;
-  font-size: 0.8rem;
-  white-space: pre-wrap;
-  color: var(--ink-2);
+  list-style: none;
 }
 
-.handbook-root .part__real mark {
-  padding-block: 1px;
-  border-radius: 2px;
-  background: var(--light);
-  /* a shadow, not padding, so the columns of code stay lined up */
-  box-shadow: 0 0 0 3px var(--light);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  font-weight: 500;
-  color: var(--tone);
+.handbook-root .sheet .topic-grid > li {
+  padding: 14px 16px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  break-inside: avoid;
+}
+
+.handbook-root .topic-grid h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.handbook-root .sheet .topic-grid__summary {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.handbook-root .sheet .topic-grid ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.handbook-root .sheet .topic-grid ul li + li {
+  margin-top: 4px;
+}
+
+.handbook-root .sheet .topic-grid ul li {
+  list-style: disc;
+}
+
+.handbook-root .sheet .topic-grid ul li::marker {
+  color: var(--accent);
 }
 
 /* --- look-up part --- */
@@ -2080,12 +1963,8 @@ body:has(.handbook-root) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px 28px;
-  padding: 20px 28px 24px;
+  padding: 22px 28px 24px;
   border-top: 1px solid var(--rule);
-}
-
-.handbook-root .sheet__wide {
-  grid-column: 1 / -1;
 }
 
 .handbook-root .sheet table {
@@ -2155,7 +2034,7 @@ body:has(.handbook-root) {
 
 .handbook-root .sheet__rows li {
   display: grid;
-  grid-template-columns: 6.4rem minmax(0, 1fr);
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -2208,39 +2087,20 @@ body:has(.handbook-root) {
   .handbook-root .sheet__head {
     padding: 20px 18px 0;
   }
-  .handbook-root .sheet__section,
-  .handbook-root .parts + .sheet__section,
-  .handbook-root .sheet .sheet__title {
-    padding-inline: 18px;
+  .handbook-root .sheet__section {
+    padding: 18px;
   }
   .handbook-root .goals {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .handbook-root .sheet .ideas,
-  .handbook-root .sheet .part,
-  .handbook-root .sheet .part__notes,
-  .handbook-root .part__real ul,
+  .handbook-root .sheet .topic-grid,
   .handbook-root .sheet__more {
     grid-template-columns: minmax(0, 1fr);
   }
-  .handbook-root .sheet .parts {
-    padding-inline: 18px;
-  }
-  .handbook-root .sheet .part__notes {
-    row-gap: 4px;
-  }
-  .handbook-root .part__notes dt:nth-of-type(2) {
-    margin-top: 8px;
-  }
-  .handbook-root .part__real code {
-    font-size: 0.75rem;
-  }
-  .handbook-root .sheet .part__real li + li {
-    margin-top: 10px;
-  }
   .handbook-root .sheet__more {
-    padding-inline: 18px;
+    padding: 18px;
   }
   .handbook-root .sheet__takeaway {
     grid-column: auto;
@@ -2253,7 +2113,7 @@ body:has(.handbook-root) {
   }
 }
 
-/* old and new side by side on a phone, not scrolled out of sight */
+/* legacy and modern side by side on a phone, not scrolled out of sight */
 @media screen and (max-width: 860px) {
   .handbook-root .sheet .changes {
     min-width: 0;
@@ -2277,14 +2137,14 @@ body:has(.handbook-root) {
   }
   .handbook-root .changes td:nth-child(2)::before,
   .handbook-root .changes td:nth-child(3)::before {
-    content: "Old";
+    content: "Legacy";
     display: block;
     font-size: 0.78rem;
     font-weight: 400;
     color: var(--muted);
   }
   .handbook-root .changes td:nth-child(3)::before {
-    content: "New";
+    content: "Modern";
   }
 }
 
@@ -2450,7 +2310,7 @@ body:has(.handbook-root) {
   margin-left: auto;
 }
 
-.handbook-root .roadmap__group h5 {
+.handbook-root .roadmap__group h4 {
   margin: 0 0 7px;
   font-size: 0.86rem;
   font-weight: 600;
@@ -2458,10 +2318,32 @@ body:has(.handbook-root) {
   color: var(--ink);
 }
 
-.handbook-root .roadmap .roadmap__group ul {
+.handbook-root .roadmap .roadmap__group ul,
+.handbook-root .roadmap .roadmap__group ol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+}
+
+.handbook-root .roadmap .roadmap__group ol {
+  counter-reset: roadmap-step;
+}
+
+.handbook-root .roadmap .roadmap__group ol .roadmap__topic {
+  justify-content: flex-start;
+  gap: 6px;
+  padding-inline: 10px;
+  text-align: left;
+}
+
+.handbook-root .roadmap .roadmap__group ol .roadmap__topic::before {
+  counter-increment: roadmap-step;
+  content: counter(roadmap-step);
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .handbook-root .roadmap__topic {
@@ -2496,27 +2378,6 @@ body:has(.handbook-root) {
   .handbook-root .roadmap__topic:hover {
     background: color-mix(in oklab, var(--accent) 18%, var(--light));
   }
-}
-
-.handbook-root .roadmap .roadmap__checkpoint {
-  position: relative;
-  width: calc(50% - 150px);
-  margin: 22px 0 0;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: var(--accent-soft);
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.handbook-root .roadmap__checkpoint::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  width: 150px;
-  border-top: 2px solid var(--accent);
 }
 
 /* small screens keep the whole map, shrunk like roadmap.sh: zoom = (narrowest screen in the range - side gaps) / 860 */
@@ -2813,79 +2674,6 @@ body:has(.handbook-root) {
   }
 }
 
-/* Chapter rail: wide screens show the current chapter's parts by name */
-.handbook-root .chapter-rail {
-  display: none;
-}
-@media screen and (min-width: 1280px) {
-  .handbook-root {
-    padding-right: 240px;
-  }
-  .handbook-root .hb-toc {
-    display: none;
-  }
-  .handbook-root .chapter-rail {
-    position: fixed;
-    top: 84px;
-    right: 12px;
-    z-index: 200;
-    display: block;
-    width: 220px;
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
-    padding: 4px 8px 12px;
-    border-left: 1px solid var(--rule);
-  }
-}
-.handbook-root .chapter-rail a {
-  text-decoration: none;
-}
-.handbook-root .chapter-rail__title {
-  display: flex;
-  gap: 8px;
-  padding: 4px 10px 10px;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.handbook-root .chapter-rail__num {
-  color: var(--accent);
-}
-.handbook-root .chapter-rail__list {
-  display: grid;
-  gap: 1px;
-}
-.handbook-root .chapter-rail__link {
-  padding: 6px 10px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.35;
-  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease;
-}
-.handbook-root .chapter-rail__link:hover {
-  background: var(--accent-soft);
-  color: var(--ink);
-}
-.handbook-root .chapter-rail__link.is-active {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-}
-.handbook-root .chapter-rail__step {
-  display: grid;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 10px 10px 0;
-  border-top: 1px solid var(--rule);
-  font-size: 0.76rem;
-}
-.handbook-root .chapter-rail__step a {
-  color: var(--accent);
-}
-
 /* ==========================================================================
    10. RESPONSIVE BREAKPOINTS
    ========================================================================== */
@@ -2942,9 +2730,14 @@ body:has(.handbook-root) {
     font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 500;
-    box-shadow: var(--edge-light), 0 14px 32px -14px rgba(15, 33, 51, 0.35);
+    box-shadow:
+      var(--edge-light),
+      0 14px 32px -14px rgba(15, 33, 51, 0.35);
     cursor: pointer;
-    transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) ease, color var(--dur-micro) ease;
+    transition:
+      transform var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) ease,
+      color var(--dur-micro) ease;
   }
   .handbook-root .hb-toc-mobile-fab:active {
     transform: scale(0.96);
@@ -3542,26 +3335,21 @@ body:has(.handbook-root) {
     margin-top: 5px !important;
     font-size: 8.4pt !important;
   }
-
-  .handbook-root .sheet__section,
-  .handbook-root .parts + .sheet__section {
-    padding: 8px 14px 4px;
+  .handbook-root .sheet__section {
+    padding: 8px 14px;
   }
-
-  .handbook-root .sheet__section > h3,
-  .handbook-root .sheet .sheet__title {
-    margin: 0 !important;
+  .handbook-root .sheet__section > h3 {
+    margin: 0 0 5px !important;
     font-size: 10.5pt !important;
   }
 
-  .handbook-root .sheet .sheet__title {
-    padding: 8px 14px 0;
-    break-after: avoid !important;
+  .handbook-root .sheet__section > h4 {
+    margin: 6px 0 3px !important;
+    font-size: 8pt !important;
   }
 
-  .handbook-root .sheet__section h4 {
-    margin: 5px 0 4px !important;
-    font-size: 8pt !important;
+  .handbook-root .sheet__section > h3 + h4 {
+    margin-top: 0 !important;
   }
 
   .handbook-root .goals,
@@ -3581,7 +3369,7 @@ body:has(.handbook-root) {
     break-inside: avoid;
   }
 
-  .handbook-root .ideas .overview-icon {
+  .handbook-root .overview-icon {
     width: 22px;
     height: 22px;
     margin: 0 0 3px;
@@ -3596,118 +3384,42 @@ body:has(.handbook-root) {
     padding-top: 4px;
   }
 
-  .handbook-root .sheet .parts {
-    gap: 8px !important;
-    padding: 9px 14px 9px !important;
+  .handbook-root .sheet .topic-grid {
+    gap: 6px 8px;
+    margin: 0;
   }
 
-  .handbook-root .sheet .part {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) !important;
-    gap: 10px 18px;
-    padding: 22px 11px 7px !important;
-    border-width: 1px;
-    border-radius: 9px;
-    break-inside: avoid;
+  .handbook-root .sheet .topic-grid > li {
+    padding: 6px 9px !important;
+    border-radius: 7px;
   }
 
-  .handbook-root .sheet .part h3 {
-    /* a corner tab: a title above the edge would be cut by a page break */
-    top: -1px;
-    left: -1px;
+  .handbook-root .topic-grid h4 {
     margin: 0 !important;
-    padding: 2px 11px;
-    border-radius: 9px 0;
-    font-size: 8.2pt !important;
+    font-size: 8.4pt !important;
   }
 
-  .handbook-root .part__scene {
-    grid-template-columns: 56px minmax(0, 1fr) 56px;
-    font-size: 6.9pt;
-  }
-
-  .handbook-root .overview-icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .handbook-root .part__wire .overview-icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  .handbook-root .part__wire > span {
-    padding-top: 3px;
-  }
-
-  .handbook-root .part__wire--to::after,
-  .handbook-root .part__wire--both::after,
-  .handbook-root .part__wire--back::before,
-  .handbook-root .part__wire--both::before {
-    top: 17px;
-    border-width: 4px 7px;
-  }
-
-  .handbook-root .sheet .part__story p {
-    margin-top: 4px !important;
-  }
-
-  .handbook-root .sheet .part__notes {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 5px 8px;
-  }
-
-  .handbook-root .part__notes dt {
-    padding: 0 6px;
-    font-size: 6.6pt;
-  }
-
-  .handbook-root .part__notes dt:nth-of-type(2) {
-    margin-top: 0;
-  }
-
-  .handbook-root .part__notes small {
-    margin-top: 0;
-    font-size: 6.5pt;
-  }
-
-  .handbook-root .part__real {
-    margin: -6px -11px -7px;
-    padding: 4px 11px 5px;
-    border-radius: 0 0 8px 8px;
-  }
-
-  .handbook-root .part__real h4 {
-    margin: 0 0 2px !important;
-    font-size: 7.4pt !important;
-  }
-
-  .handbook-root .part__real ul {
-    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-    column-gap: 16px;
-  }
-
-  .handbook-root .part__real li {
-    grid-template-columns: subgrid;
-  }
-
-  .handbook-root .sheet .part__real li + li {
+  .handbook-root .sheet .topic-grid__summary {
     margin-top: 2px !important;
+    font-size: 7.4pt !important;
+    line-height: 1.35 !important;
   }
 
-  .handbook-root .part__real code {
-    padding: 0 !important;
-    font-size: 6.8pt !important;
+  .handbook-root .sheet .topic-grid ul {
+    margin-top: 3px !important;
+    padding-left: 12px;
+    font-size: 7.5pt;
+    line-height: 1.38;
   }
 
-  .handbook-root .part__real mark {
-    padding-block: 0;
-    box-shadow: 0 0 0 1.5px var(--light);
+  .handbook-root .sheet .topic-grid ul li + li {
+    margin-top: 1px !important;
   }
 
   .handbook-root .sheet__more {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 6px 18px;
-    padding: 7px 14px 8px;
+    padding: 8px 14px;
   }
 
   .handbook-root .sheet__more > * {
@@ -3738,7 +3450,7 @@ body:has(.handbook-root) {
   }
 
   .handbook-root .sheet__rows li {
-    grid-template-columns: 17mm minmax(0, 1fr);
+    grid-template-columns: 20mm minmax(0, 1fr);
     gap: 6px;
   }
 
@@ -3922,9 +3634,6 @@ body:has(.handbook-root) {
     height: 9px;
     border-width: 1px;
   }
-  .handbook-root .roadmap__checkpoint::after {
-    width: 103px;
-  }
   .handbook-root .roadmap__branch svg {
     width: 28px;
   }
@@ -3936,18 +3645,19 @@ body:has(.handbook-root) {
     max-width: none;
     padding: 4px 6px 6px;
   }
-  .handbook-root .roadmap__group h5 {
+  .handbook-root .roadmap__group h4 {
     margin-bottom: 4px;
     font-size: 7pt;
   }
-  .handbook-root .roadmap .roadmap__group ul {
+  .handbook-root .roadmap .roadmap__group ul,
+  .handbook-root .roadmap .roadmap__group ol {
     gap: 3px;
   }
-  .handbook-root .roadmap .roadmap__checkpoint {
-    width: calc(50% - 75px - 28px);
-    margin-top: 10px;
-    padding: 5px 10px;
-    font-size: 7.2pt !important;
-    break-inside: avoid;
+  .handbook-root .roadmap .roadmap__group ol .roadmap__topic {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .handbook-root .roadmap .roadmap__group ol .roadmap__topic::before {
+    font-size: 6.2pt;
   }
 }

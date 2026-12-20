@@ -24,12 +24,14 @@ export function CryptographyHandbook() {
           <div className="hero__text">
             <h1>Cryptography Handbook</h1>
             <p className="hero__lead">
-              Security properties, encoding vs. hashing vs. encryption, key spaces, symmetric ciphers and modes, RSA and DSA math, Diffie-Hellman forward secrecy, elliptic curves, post-quantum standards, PKI and TLS 1.3, explained with worked examples.
+              A reference for engineers who use cryptography in real systems. It
+              explains what each tool protects, shows how it works with small
+              worked examples, and says which settings to use.
             </p>
             <div className="hero__meta" aria-label="Handbook overview">
               <span className="hero__meta-time num">
-                <ClockIcon size={13} aria-hidden="true" />
-                ~{getHandbookBySlug("cryptography")?.readingTimeMinutes} min read
+                <ClockIcon size={13} aria-hidden="true" />~
+                {getHandbookBySlug("cryptography")?.readingTimeMinutes} min read
               </span>
               <span className="hero__meta-dot" aria-hidden="true">
                 ·
@@ -45,49 +47,49 @@ export function CryptographyHandbook() {
             <ul className="hero__toc">
               <li>
                 <a href="#sec-1">
-                  <span>01</span> Core Concepts &amp; Encoding vs. Hashing vs.
-                  Encryption
+                  <span>01</span> Core concepts &amp; encoding vs. hashing vs.
+                  encryption
                 </a>
               </li>
               <li>
                 <a href="#sec-2">
-                  <span>02</span> Hashing &amp; Secret Keys
+                  <span>02</span> Hashing &amp; secret keys
                 </a>
               </li>
               <li>
                 <a href="#sec-3">
-                  <span>03</span> Symmetric Cryptography
+                  <span>03</span> Symmetric cryptography
                 </a>
               </li>
               <li>
                 <a href="#sec-4">
-                  <span>04</span> Asymmetric Cryptography &amp; Digital
-                  Signatures
+                  <span>04</span> Asymmetric cryptography &amp; digital
+                  signatures
                 </a>
               </li>
               <li>
                 <a href="#sec-5">
-                  <span>05</span> Key Exchange &amp; Forward Secrecy
+                  <span>05</span> Key exchange &amp; forward secrecy
                 </a>
               </li>
               <li>
                 <a href="#sec-6">
-                  <span>06</span> Elliptic Curve &amp; Post-Quantum Cryptography
+                  <span>06</span> Elliptic curve &amp; post-quantum cryptography
                 </a>
               </li>
               <li>
                 <a href="#sec-7">
-                  <span>07</span> PKI, Certificates &amp; TLS 1.3
+                  <span>07</span> PKI, certificates &amp; TLS 1.3
                 </a>
               </li>
               <li>
                 <a href="#sec-8">
-                  <span>08</span> Production Defaults
+                  <span>08</span> Production defaults
                 </a>
               </li>
               <li>
                 <a href="#sec-9">
-                  <span>09</span> Production Security Checklist
+                  <span>09</span> Production security checklist
                 </a>
               </li>
             </ul>
@@ -100,11 +102,11 @@ export function CryptographyHandbook() {
           lead="Topics run top to bottom in the order to learn them. Each box links to the section that explains it."
           stages={[
             {
-              name: "The basics",
+              name: "Core ideas",
               stops: [
                 {
-                  name: "Security goals",
-                  at: "sec-1-1",
+                  name: "Core concepts",
+                  at: "sec-1",
                   left: {
                     title: "Three different jobs",
                     topics: [
@@ -114,12 +116,12 @@ export function CryptographyHandbook() {
                     ],
                   },
                   right: {
+                    title: "Security goals",
                     topics: [
                       ["Confidentiality", "sec-1-1"],
                       ["Integrity", "sec-1-1"],
                       ["Authentication", "sec-1-1"],
                       ["Non-repudiation", "sec-1-1"],
-                      ["Forward secrecy", "sec-1-1", "later"],
                     ],
                   },
                 },
@@ -148,18 +150,20 @@ export function CryptographyHandbook() {
                 {
                   name: "Secret keys",
                   at: "sec-2-4",
+                  left: {
+                    topics: [
+                      ["Kerckhoffs's principle", "sec-1-3"],
+                      ["Computational security", "sec-1-3", "later"],
+                    ],
+                  },
                   right: {
                     topics: [
                       ["Key space", "sec-2-4"],
-                      ["128 vs 256 bits", "sec-2-4"],
-                      ["Kerckhoffs's principle", "sec-1-3"],
-                      ["IND-CPA and IND-CCA2", "sec-1-3", "later"],
+                      ["128-bit and 256-bit keys", "sec-2-4"],
                     ],
                   },
                 },
               ],
-              checkpoint:
-                "pick the right tool for a job, and explain why Base64 protects nothing.",
             },
             {
               name: "One shared key",
@@ -192,8 +196,9 @@ export function CryptographyHandbook() {
                   right: {
                     topics: [
                       ["AEAD", "sec-3-2"],
-                      ["Nonce / IV", "sec-3-2"],
+                      ["Nonce and IV", "sec-3-2"],
                       ["Padding oracle", "sec-3-2", "later"],
+                      ["IND-CPA and IND-CCA2", "sec-1-3", "later"],
                     ],
                   },
                 },
@@ -202,7 +207,6 @@ export function CryptographyHandbook() {
                   at: "sec-3-3",
                   left: {
                     topics: [
-                      ["Man-in-the-middle", "sec-3-3"],
                       ["HMAC", "sec-3-3"],
                       ["Poly1305", "sec-3-3", "later"],
                       ["Encrypt-then-MAC", "sec-3-3", "later"],
@@ -231,14 +235,12 @@ export function CryptographyHandbook() {
                   },
                 },
               ],
-              checkpoint:
-                "encrypt data so any change is caught, and store passwords safely.",
             },
             {
               name: "Key pairs",
               stops: [
                 {
-                  name: "Public and private keys",
+                  name: "Asymmetric encryption",
                   at: "sec-4-1",
                   left: {
                     title: "RSA",
@@ -275,7 +277,7 @@ export function CryptographyHandbook() {
                   left: {
                     title: "Methods",
                     topics: [
-                      ["X25519", "sec-8"],
+                      ["X25519", "sec-6-1"],
                       ["ECDHE", "sec-5"],
                       ["Static RSA", "sec-5-1", "old"],
                     ],
@@ -296,13 +298,11 @@ export function CryptographyHandbook() {
                     topics: [
                       ["Curve25519", "sec-6-1"],
                       ["P-256", "sec-6-1"],
-                      ["Key sizes vs RSA", "sec-6-1", "later"],
+                      ["Key sizes: ECC and RSA", "sec-6-1", "later"],
                     ],
                   },
                 },
               ],
-              checkpoint:
-                "explain how two strangers agree on a secret and prove who signed something.",
             },
             {
               name: "In production",
@@ -313,15 +313,15 @@ export function CryptographyHandbook() {
                   left: {
                     topics: [
                       ["X.509", "sec-7-1"],
-                      ["Root CA", "sec-7"],
-                      ["Intermediate CA", "sec-7"],
+                      ["Root CA", "sec-7-1"],
+                      ["Intermediate CA", "sec-7-1"],
                     ],
                   },
                   right: {
                     title: "Revocation",
                     topics: [
                       ["Short-lived certificates", "sec-7-1"],
-                      ["OCSP Stapling", "sec-7-1", "later"],
+                      ["OCSP stapling", "sec-7-1", "later"],
                       ["CRL", "sec-7-1", "later"],
                     ],
                   },
@@ -368,1682 +368,1702 @@ export function CryptographyHandbook() {
                   },
                 },
               ],
-              checkpoint:
-                "review a real system against the defaults, then go through the checklist.",
             },
           ]}
         />
 
         <div className="container">
-
-        {/* SECTION 1: CORE CONCEPTS & ENCODING VS. HASHING VS. ENCRYPTION */}
-        <section id="sec-1" className="section">
-          <div className="section__head">
-            <div className="section__num">01</div>
-            <div>
-              <h2>Core Concepts &amp; Encoding vs. Hashing vs. Encryption</h2>
-              <p className="section__sub">
-                Five core security properties, data transformation pipelines,
-                JWT anatomy, and basic security models.
-              </p>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="mental-card">
-              <div className="mm-title">
-                Mental mode: Encoding vs. Hashing vs. Encryption
+          {/* SECTION 1: CORE CONCEPTS & ENCODING VS. HASHING VS. ENCRYPTION */}
+          <section id="sec-1" className="section">
+            <div className="section__head">
+              <div className="section__num">01</div>
+              <div>
+                <h2>Core concepts &amp; encoding vs. hashing vs. encryption</h2>
+                <p className="section__sub">
+                  Encoding, hashing and encryption can look alike, but each one
+                  protects something different. Pick the tool by the property
+                  you need.
+                </p>
               </div>
-              <div className="mm-tree">
-                <div className="mm-tree-head">
-                  Data Transformations{" "}
-                  <span>· three operations that look similar on the wire</span>
+            </div>
+
+            <div className="stack">
+              <div className="mental-card">
+                <div className="mm-title">
+                  Encoding vs. hashing vs. encryption
                 </div>
-                <div className="mm-root">
-                  <div className="mm-node-term">Original Data (Plaintext)</div>
-                  <div className="mm-node-desc">
-                    choose the operation that matches your security goal
+                <div className="mm-tree">
+                  <div className="mm-tree-head">
+                    Data transformations{" "}
+                    <span>
+                      · three operations that look similar on the wire
+                    </span>
                   </div>
-                </div>
-                <div className="mm-children">
-                  <div className="mm-node">
+                  <div className="mm-root">
                     <div className="mm-node-term">
-                      Encoding (Base64, UTF-8, Hex)
+                      Original data (plaintext)
                     </div>
                     <div className="mm-node-desc">
-                      format translation — publicly reversible, zero security
+                      choose the operation that matches your security goal
                     </div>
                   </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">Hashing (SHA-256, SHA-3)</div>
-                    <div className="mm-node-desc">
-                      one-way fingerprint — detects changes (Integrity)
+                  <div className="mm-children">
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Encoding (Base64, UTF-8, hex)
+                      </div>
+                      <div className="mm-node-desc">
+                        format translation — publicly reversible, zero security
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Hashing (SHA-256, SHA-3)
+                      </div>
+                      <div className="mm-node-desc">
+                        one-way fingerprint — detects changes (Integrity)
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Encryption (AES, ChaCha20, RSA)
+                      </div>
+                      <div className="mm-node-desc">
+                        keyed reversible lock — hides content (Confidentiality)
+                      </div>
                     </div>
                   </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      Encryption (AES, ChaCha20, RSA)
+                </div>
+                <div className="mm-rows">
+                  <div className="mm-row">
+                    <div className="mm-row-label">Shared rule</div>
+                    <div className="mm-row-strong">
+                      Encoding solves transport formatting, hashing solves
+                      integrity, and keyed encryption solves confidentiality.
                     </div>
-                    <div className="mm-node-desc">
-                      keyed reversible lock — hides content (Confidentiality)
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Memory hook</div>
+                    <div className="mm-row-strong">
+                      &quot;Encode to ship, hash to check, encrypt to
+                      hide.&quot;
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Plain talk</div>
+                    <div className="mm-row-plain">
+                      Base64 looks like gibberish to a human, but any tool
+                      decodes it instantly without a key. Always identify which
+                      security property you actually need before picking a tool.
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="mm-rows">
-                <div className="mm-row">
-                  <div className="mm-row-label">Shared rule</div>
-                  <div className="mm-row-strong">
-                    Encoding solves transport formatting, hashing solves
-                    integrity, and keyed encryption solves confidentiality.
-                  </div>
+
+              {/* 1.1 Five Core Security Properties */}
+              <div id="sec-1-1" className="card">
+                <h3>1.1 The five core security properties</h3>
+                <p>
+                  Every cryptographic mechanism exists to guarantee one or more
+                  of five concrete properties. Mixing them up causes real bugs,
+                  such as treating Base64 as if it hid data.
+                </p>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Property</th>
+                        <th>Exact technical meaning</th>
+                        <th>Provided by</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>Confidentiality</strong>
+                        </td>
+                        <td>
+                          Only authorized key-holders can read the original
+                          plaintext, whether it is crossing a network or stored
+                          on disk.
+                        </td>
+                        <td>Symmetric &amp; Asymmetric Encryption</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Integrity</strong>
+                        </td>
+                        <td>
+                          Guarantees data has not changed since creation. Plain
+                          hashing catches accidental corruption. MACs and
+                          signatures catch active tampering.
+                        </td>
+                        <td>Hashing (accidental), MAC/HMAC, signatures</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Authentication</strong>
+                        </td>
+                        <td>
+                          Proves who created the message or tag: either a peer
+                          holding the shared secret key (MAC) or the sole holder
+                          of a private key (Signature).
+                        </td>
+                        <td>MAC/HMAC, digital signatures</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Non-Repudiation</strong>
+                        </td>
+                        <td>
+                          The sender cannot plausibly deny creating a message.
+                          Only digital signatures provide this. MACs cannot,
+                          because both peers hold the same key.
+                        </td>
+                        <td>Digital signatures only</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Forward secrecy (PFS)</strong>
+                        </td>
+                        <td>
+                          Past recorded traffic remains unreadable even if
+                          long-term private keys are stolen years later, because
+                          session key material cannot be recreated.
+                        </td>
+                        <td>
+                          Ephemeral DH (<code>DHE</code> / <code>ECDHE</code>)
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Memory hook</div>
-                  <div className="mm-row-strong">
-                    &quot;Encode to ship, hash to check, encrypt to hide.&quot;
-                  </div>
+              </div>
+
+              {/* 1.2 Encoding vs Hashing vs Encryption + JWT */}
+              <div id="sec-1-2" className="card">
+                <h3>1.2 Encoding vs. hashing vs. encryption</h3>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap" style={{ marginBottom: 16 }}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Operation</th>
+                        <th>Reversible?</th>
+                        <th>Key?</th>
+                        <th>Security goal</th>
+                        <th>Examples</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>Encoding</strong>
+                        </td>
+                        <td>Yes (publicly)</td>
+                        <td>No</td>
+                        <td>
+                          <span className="tag tag--bad">
+                            None (formatting)
+                          </span>
+                        </td>
+                        <td>
+                          <code>Base64</code>, <code>Base64Url</code>,{" "}
+                          <code>UTF-8</code>, <code>Hex</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Hashing</strong>
+                        </td>
+                        <td>No (one-way)</td>
+                        <td>No</td>
+                        <td>
+                          <span className="tag">Accidental integrity</span>
+                        </td>
+                        <td>
+                          <code>SHA-256</code>, <code>SHA-3</code>,{" "}
+                          <code>BLAKE3</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Encryption</strong>
+                        </td>
+                        <td>Yes (with key)</td>
+                        <td>Yes</td>
+                        <td>
+                          <span className="tag tag--good">Confidentiality</span>
+                        </td>
+                        <td>
+                          <code>AES-GCM</code>, <code>ChaCha20</code>,{" "}
+                          <code>RSA-OAEP</code>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Plain talk</div>
-                  <div className="mm-row-plain">
-                    Base64 looks like gibberish to a human, but any tool decodes
-                    it instantly without a key. Always identify which security
-                    property you actually need before picking a tool.
-                  </div>
+
+                <div className="callout" style={{ marginBottom: 16 }}>
+                  <h3>
+                    Standard JWTs (JWS) are encoded and signed, not encrypted
+                  </h3>
+                  <p>
+                    A standard JWT has three dot-separated segments:{" "}
+                    <code>header.payload.signature</code>. Both the header and
+                    payload are plain JSON converted with <code>Base64Url</code>{" "}
+                    encoding, so anyone who intercepts the token can read the
+                    payload. The signature (<code>HMAC-SHA256</code> or{" "}
+                    <code>ECDSA</code>) only prevents tampering. If you need
+                    confidentiality, use <strong>JWE</strong> or store sensitive
+                    claims server-side.
+                  </p>
                 </div>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <TransformationsDiagram />
+                </div>
+                <div className="diagram-caption">
+                  Figure 1.1. Encoding, Hashing, and Encryption pipelines
+                  compared side-by-side.
+                </div>
+              </div>
+
+              {/* 1.3 Security Models */}
+              <div id="sec-1-3" className="card">
+                <h3>1.3 Security models</h3>
+                <ul>
+                  <li>
+                    <strong>Kerckhoffs&apos;s principle:</strong> A cryptosystem
+                    must remain secure even if everything about the algorithm is
+                    public, except the secret key. Never rely on &quot;security
+                    through obscurity.&quot;
+                  </li>
+                  <li>
+                    <strong>Computational security:</strong> Practical ciphers
+                    are not unbreakable in theory (only the impractical One-Time
+                    Pad is). Breaking them just takes infeasible work (e.g., 2
+                    <sup>128</sup> operations).
+                  </li>
+                  <li>
+                    <strong>IND-CPA &amp; IND-CCA2:</strong> Under{" "}
+                    <em>Chosen-Plaintext Attack (CPA)</em>, encrypting the same
+                    message twice must produce different ciphertexts (achieved
+                    via random IVs or nonces). Under{" "}
+                    <em>Chosen-Ciphertext Attack (CCA2)</em>, security holds
+                    even if an attacker submits modified ciphertexts to a
+                    decryption oracle (achieved via AEAD).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 2: HASHING & SECRET KEYS */}
+          <section id="sec-2" className="section">
+            <div className="section__head">
+              <div className="section__num">02</div>
+              <div>
+                <h2>Hashing &amp; secret keys</h2>
+                <p className="section__sub">
+                  A hash proves that data did not change, but anyone can compute
+                  one. A secret key adds the part an attacker cannot guess, and
+                  its length sets how long guessing takes.
+                </p>
               </div>
             </div>
 
-            {/* 1.1 Five Core Security Properties */}
-            <div id="sec-1-1" className="card">
-              <h3>1.1 The Five Core Security Properties</h3>
-              <p>
-                Every cryptographic mechanism exists to guarantee one or more of
-                five concrete properties. Mixing them up causes real bugs, such as treating Base64 as if it hid data.
-              </p>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Property</th>
-                      <th>Exact Technical Meaning</th>
-                      <th>Provided By</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>Confidentiality</strong>
-                      </td>
-                      <td>
-                        Only authorized key-holders can read the original
-                        plaintext, whether it is crossing a network or stored on disk.
-                      </td>
-                      <td>Symmetric &amp; Asymmetric Encryption</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Integrity</strong>
-                      </td>
-                      <td>
-                        Guarantees data has not changed since creation. Plain
-                        hashing catches accidental corruption; MACs and
-                        Signatures catch active tampering.
-                      </td>
-                      <td>Hashing (accidental), MAC/HMAC, Signatures</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Authentication</strong>
-                      </td>
-                      <td>
-                        Proves who created the message or tag: either a peer
-                        holding the shared secret key (MAC) or the sole holder
-                        of a Private Key (Signature).
-                      </td>
-                      <td>MAC/HMAC, Digital Signatures</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Non-Repudiation</strong>
-                      </td>
-                      <td>
-                        The sender cannot plausibly deny creating a message.
-                        Only Digital Signatures provide this; MACs cannot
-                        because both peers share the identical key.
-                      </td>
-                      <td>Digital Signatures only</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Forward Secrecy (PFS)</strong>
-                      </td>
-                      <td>
-                        Past recorded traffic remains unreadable even if
-                        long-term private keys are stolen years later, because
-                        session key material cannot be recreated.
-                      </td>
-                      <td>
-                        Ephemeral DH (<code>DHE</code> / <code>ECDHE</code>)
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+            <div className="stack">
+              <div className="mental-card">
+                <div className="mm-title">
+                  Digital fingerprints &amp; key space
+                </div>
+                <div className="mm-tree">
+                  <div className="mm-tree-head">
+                    Base ingredients{" "}
+                    <span>
+                      · fingerprints for integrity, random bits for secrecy
+                    </span>
+                  </div>
+                  <div className="mm-root">
+                    <div className="mm-node-term">Hashing + secret keys</div>
+                    <div className="mm-node-desc">
+                      the two building blocks under every higher-level protocol
+                    </div>
+                  </div>
+                  <div className="mm-children">
+                    <div className="mm-node">
+                      <div className="mm-node-term">Hash digest</div>
+                      <div className="mm-node-desc">
+                        fixed-length output that is deterministic, fast and
+                        one-way (avalanche effect)
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Secret key (2<sup>bits</sup> space)
+                      </div>
+                      <div className="mm-node-desc">
+                        random bitstring kept private, where every added bit
+                        doubles the brute-force cost
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mm-rows">
+                  <div className="mm-row">
+                    <div className="mm-row-label">Shared rule</div>
+                    <div className="mm-row-strong">
+                      The same input always gives the same digest. Any key can
+                      be brute-forced in theory, so bit length is what makes
+                      guessing infeasible.
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Memory hook</div>
+                    <div className="mm-row-strong">
+                      &quot;One-way does not mean un-guessable. Collisions cost
+                      2<sup>n/2</sup>.&quot;
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Plain talk</div>
+                    <div className="mm-row-plain">
+                      You cannot reverse a hash back into its input. But if the
+                      input is short or predictable, like a weak password, an
+                      attacker can hash guesses until one matches.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 2.1 How Hashing Forms a Digest */}
+              <div id="sec-2-1" className="grid-2">
+                <div className="callout">
+                  <h3>2.1 What forms a digest: a toy hash</h3>
+                  <p>
+                    Map <code>a=1, b=2, ..., z=26</code> and sum the letters:
+                  </p>
+                  <div className="math-box">{`"hello" → 8 + 5 + 12 + 12 + 15 = 52\n"cello" → 3 + 5 + 12 + 12 + 15 = 47`}</div>
+                  <p style={{ marginTop: 10 }}>
+                    Changing one letter changes the digest. You cannot
+                    mathematically reverse <code>47</code> back to{" "}
+                    <code>&quot;cello&quot;</code>. <strong>But</strong> you can
+                    brute-force all 5-letter words to find{" "}
+                    <code>&quot;cello&quot;</code> plus colliding words that
+                    also sum to <code>47</code>.
+                  </p>
+                </div>
+
+                <div className="card">
+                  <h3>Determinism &amp; the avalanche effect</h3>
+                  <p>
+                    Real cryptographic hashes like <code>SHA-256</code> show the{" "}
+                    <strong>avalanche effect</strong>: flipping 1 input bit
+                    scrambles ~50% of all 256 output bits.
+                  </p>
+                  <p>
+                    <strong>Note:</strong> <code>echo</code> appends a hidden
+                    trailing newline (<code>\n</code>) that changes the digest.
+                    Always pass <code>-n</code>:
+                  </p>
+                  <pre>
+                    <code>{`echo -n "hello" | sha256sum  # exact "hello"\necho "hello"    | sha256sum  # hashes "hello\\n"!`}</code>
+                  </pre>
+                </div>
+              </div>
+
+              {/* SVG Diagram 2.1 */}
+              <div className="card">
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <AvalancheBirthdayDiagram />
+                </div>
+                <div className="diagram-caption">
+                  Figure 2.1. Avalanche effect in SHA-256 and the Birthday
+                  Paradox collision bound.
+                </div>
+              </div>
+
+              {/* 2.2 & 2.3 Hash Properties & Algorithms */}
+              <div id="sec-2-2" className="card">
+                <h3>2.2 Hash properties &amp; birthday paradox</h3>
+                <ul>
+                  <li>
+                    <strong>
+                      Pre-image Resistance (2<sup>n</sup>):
+                    </strong>{" "}
+                    Given digest <code>h</code>, it is infeasible to find any
+                    input <code>m</code> such that <code>H(m) = h</code>.
+                  </li>
+                  <li>
+                    <strong>
+                      Second Pre-image Resistance (2<sup>n</sup>):
+                    </strong>{" "}
+                    Given input <code>m₁</code>, it is infeasible to find a
+                    different input <code>m₂ ≠ m₁</code> with{" "}
+                    <code>H(m₁) = H(m₂)</code>.
+                  </li>
+                  <li>
+                    <strong>
+                      Collision Resistance (2<sup>n/2</sup>):
+                    </strong>{" "}
+                    Infeasible to find <em>any</em> two distinct inputs with the
+                    same digest. By the birthday paradox, <code>SHA-256</code>{" "}
+                    provides <strong>128-bit collision resistance</strong> (2
+                    <sup>128</sup> work).
+                  </li>
+                </ul>
+
+                <h3 id="sec-2-3" style={{ marginTop: 18 }}>
+                  2.3 Hash algorithms
+                </h3>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Algorithm</th>
+                        <th>Digest size</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>MD5 / SHA-1</strong>
+                        </td>
+                        <td className="num">128 / 160-bit</td>
+                        <td>
+                          <span className="tag tag--bad">Broken</span>
+                        </td>
+                        <td>
+                          Practical collisions exist. Never use for security or
+                          certificates.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>SHA-2</strong> (<code>SHA-256/384/512</code>)
+                        </td>
+                        <td className="num">224–512-bit</td>
+                        <td>
+                          <span className="tag tag--good">
+                            Current standard
+                          </span>
+                        </td>
+                        <td>
+                          Global default. Merkle–Damgård construction (use HMAC,
+                          not <code>H(key||msg)</code>).
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>SHA-3</strong> (<code>Keccak</code>)
+                        </td>
+                        <td className="num">224–512-bit</td>
+                        <td>
+                          <span className="tag tag--good">Modern standard</span>
+                        </td>
+                        <td>
+                          Won an open public contest. Its sponge construction is
+                          immune to length extension.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>BLAKE2 / BLAKE3</strong>
+                        </td>
+                        <td className="num">256-bit+</td>
+                        <td>
+                          <span className="tag tag--good">
+                            High-speed modern
+                          </span>
+                        </td>
+                        <td>
+                          Fast, parallelizable Merkle-tree hashing with built-in
+                          keyed and KDF modes.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* 2.4 Secret Keys & Key Space Math */}
+              <div id="sec-2-4" className="card">
+                <h3>2.4 Secret keys &amp; key space math</h3>
+                <p>
+                  Designing secure cryptographic math is hard. Separating a
+                  publicly vetted algorithm (like <code>AES</code>) from a
+                  freshly generated secret bitstring lets billions of sessions
+                  reuse the same math safely. <strong>Symmetric keys</strong>{" "}
+                  are one identical random bitstring on both ends.{" "}
+                  <strong>Asymmetric key pairs</strong> are two mathematically
+                  linked keys generated simultaneously.
+                </p>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Key size</th>
+                        <th>
+                          Possible keys (2<sup>bits</sup>)
+                        </th>
+                        <th>Security verdict</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td className="num">
+                          <strong>3-bit</strong>
+                        </td>
+                        <td className="num">
+                          <code>8</code>
+                        </td>
+                        <td>
+                          <span className="tag tag--bad">Toy example</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="num">
+                          <strong>64-bit</strong>
+                        </td>
+                        <td className="num">
+                          <code>1.84 × 10¹⁹</code> (~18 quintillion)
+                        </td>
+                        <td>
+                          <span className="tag tag--warn">Obsolete</span> — 500+
+                          yrs at 1B/s, but broken by clusters
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="num">
+                          <strong>128-bit</strong>
+                        </td>
+                        <td className="num">
+                          <code>3.4 × 10³⁸</code>
+                        </td>
+                        <td>
+                          <span className="tag tag--good">Classical floor</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="num">
+                          <strong>256-bit</strong>
+                        </td>
+                        <td className="num">
+                          <code>1.15 × 10⁷⁷</code>
+                        </td>
+                        <td>
+                          <span className="tag tag--good">
+                            Quantum-safe default
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 3: SYMMETRIC CRYPTOGRAPHY */}
+          <section id="sec-3" className="section">
+            <div className="section__head">
+              <div className="section__num">03</div>
+              <div>
+                <h2>Symmetric cryptography</h2>
+                <p className="section__sub">
+                  One shared key can hide data, catch changes and derive more
+                  keys. This chapter shows which tool does which job, and the
+                  nonce rules that keep it safe.
+                </p>
               </div>
             </div>
 
-            {/* 1.2 Encoding vs Hashing vs Encryption + JWT */}
-            <div id="sec-1-2" className="card">
-              <h3>1.2 Encoding vs. Hashing vs. Encryption</h3>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap" style={{ marginBottom: 16 }}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Operation</th>
-                      <th>Reversible?</th>
-                      <th>Key?</th>
-                      <th>Security Goal</th>
-                      <th>Examples</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>Encoding</strong>
-                      </td>
-                      <td>Yes (publicly)</td>
-                      <td>No</td>
-                      <td>
-                        <span className="tag tag--bad">None (formatting)</span>
-                      </td>
-                      <td>
-                        <code>Base64</code>, <code>Base64Url</code>,{" "}
-                        <code>UTF-8</code>, <code>Hex</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Hashing</strong>
-                      </td>
-                      <td>No (one-way)</td>
-                      <td>No</td>
-                      <td>
-                        <span className="tag">Accidental Integrity</span>
-                      </td>
-                      <td>
-                        <code>SHA-256</code>, <code>SHA-3</code>,{" "}
-                        <code>BLAKE3</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Encryption</strong>
-                      </td>
-                      <td>Yes (with key)</td>
-                      <td>Yes</td>
-                      <td>
-                        <span className="tag tag--good">Confidentiality</span>
-                      </td>
-                      <td>
-                        <code>AES-GCM</code>, <code>ChaCha20</code>,{" "}
-                        <code>RSA-OAEP</code>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+            <div className="stack">
+              <div className="mental-card">
+                <div className="mm-title">One shared key, three jobs</div>
+                <div className="mm-tree">
+                  <div className="mm-tree-head">
+                    Symmetric cryptography{" "}
+                    <span>
+                      · fast bulk math using the exact same key on both sides
+                    </span>
+                  </div>
+                  <div className="mm-root">
+                    <div className="mm-node-term">Shared secret key</div>
+                    <div className="mm-node-desc">
+                      held by both peers and never sent in the clear
+                    </div>
+                  </div>
+                  <div className="mm-children">
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Symmetric encryption (AES, ChaCha20)
+                      </div>
+                      <div className="mm-node-desc">
+                        bulk confidentiality, always in an AEAD mode like GCM
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        MAC / HMAC (RFC 2104, Poly1305)
+                      </div>
+                      <div className="mm-node-desc">
+                        keyed integrity and authentication against active MITM
+                        tampering
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        PRF / KDF (HKDF, Argon2id)
+                      </div>
+                      <div className="mm-node-desc">
+                        expand 1 seed into session keys, or slow down password
+                        cracking
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mm-rows">
+                  <div className="mm-row">
+                    <div className="mm-row-label">Shared rule</div>
+                    <div className="mm-row-strong">
+                      Use AEAD (AES-GCM or ChaCha20-Poly1305) for bulk data,
+                      HKDF for key expansion, and Argon2id for passwords.
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Memory hook</div>
+                    <div className="mm-row-strong">
+                      &quot;ECB leaks patterns, CBC needs a MAC, GCM does both.
+                      Never reuse a nonce.&quot;
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Plain talk</div>
+                    <div className="mm-row-plain">
+                      Symmetric ciphers are fast enough for wire-speed internet
+                      traffic and full-disk encryption. Mixing encryption and
+                      integrity into a single AEAD step eliminates entire
+                      classes of padding-oracle and tampering bugs.
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="callout" style={{ marginBottom: 16 }}>
-                <div className="callout__label">
-                  Practical Note · JWT Anatomy
+              {/* 3.1 Symmetric Encryption */}
+              <div id="sec-3-1" className="grid-2">
+                <div className="callout">
+                  <h3>3.1 Symmetric encryption mechanics</h3>
+                  <div className="math-box">{`Encrypt: Plaintext (6) × Key (7) = Ciphertext (42)\nDecrypt: Ciphertext (42) ÷ Key (7) = Plaintext (6)`}</div>
+                  <p style={{ marginTop: 10 }}>
+                    Both sides use the exact same secret key. Modern defaults
+                    are <code>AES-128/192/256</code> (hardware-accelerated) and{" "}
+                    <code>ChaCha20</code> (256-bit, fast in software). Legacy{" "}
+                    <code>DES</code>, <code>3DES</code>, and <code>RC4</code>{" "}
+                    are broken.
+                  </p>
                 </div>
+
+                <div className="card">
+                  <h3>Quantum safety (Grover&apos;s algorithm)</h3>
+                  <p>
+                    Quantum computers using{" "}
+                    <strong>Grover&apos;s algorithm</strong> only achieve a
+                    quadratic search speedup, which halves symmetric key
+                    strength. <code>AES-256</code> and <code>ChaCha20</code>{" "}
+                    retain <strong>128-bit post-quantum security</strong> and
+                    remain quantum-safe.
+                  </p>
+                </div>
+              </div>
+
+              {/* 3.2 Block Cipher Modes */}
+              <div id="sec-3-2" className="card">
+                <h3>3.2 Block cipher modes &amp; nonce rules</h3>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap" style={{ marginBottom: 14 }}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Mode</th>
+                        <th>How it works</th>
+                        <th>Status</th>
+                        <th>Security notes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>ECB</strong>
+                        </td>
+                        <td>Encrypts each 128-bit block independently.</td>
+                        <td>
+                          <span className="tag tag--bad">Broken</span>
+                        </td>
+                        <td>
+                          Identical plaintext blocks yield identical ciphertext
+                          blocks (leaks patterns).
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>CBC</strong>
+                        </td>
+                        <td>
+                          XORs each plaintext block with previous ciphertext
+                          block + random IV.
+                        </td>
+                        <td>
+                          <span className="tag tag--warn">Legacy</span>
+                        </td>
+                        <td>
+                          Vulnerable to padding-oracle attacks unless paired
+                          with <strong>Encrypt-then-MAC</strong>.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>CTR</strong>
+                        </td>
+                        <td>
+                          Encrypts <code>Nonce || Counter</code> into a
+                          parallelizable keystream.
+                        </td>
+                        <td>
+                          <span className="tag">Needs MAC</span>
+                        </td>
+                        <td>
+                          Fast, but malleable on its own. Nonce reuse exposes
+                          plaintext XORs.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>GCM / ChaCha20-Poly1305</strong>
+                        </td>
+                        <td>
+                          Stream or CTR encryption + built-in authentication tag
+                          over ciphertext &amp; AAD.
+                        </td>
+                        <td>
+                          <span className="tag tag--good">Modern default</span>
+                        </td>
+                        <td>
+                          Single-step AEAD (Confidentiality + Integrity +
+                          Authentication).
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div
+                  className="callout callout--warn"
+                  style={{ marginBottom: 14 }}
+                >
+                  <strong>Nonce (IV) rule:</strong> A nonce (IV) is{" "}
+                  <strong>public</strong> (sent with ciphertext), never secret,
+                  and <strong>must never be reused with the same key</strong>.
+                  Nonce reuse in CTR, AES-GCM, or ChaCha20-Poly1305 leaks
+                  plaintext XORs and in GCM exposes the internal authentication
+                  key for total forgery.
+                </div>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <AeadPipelineDiagram />
+                </div>
+                <div className="diagram-caption">
+                  Figure 3.1. Single-pass AEAD protects plaintext, associated
+                  headers, and ciphertext integrity together.
+                </div>
+              </div>
+
+              {/* 3.3 MAC, HMAC & AEAD */}
+              <div id="sec-3-3" className="card">
                 <h3>
-                  Standard JWTs (JWS) are encoded and signed, not encrypted
+                  3.3 MAC, HMAC &amp; why plain hashing fails against MITM
+                </h3>
+                <div className="grid-2" style={{ marginBottom: 14 }}>
+                  <div className="callout callout--warn">
+                    <h3>Why plain hashing fails on the wire</h3>
+                    <p>
+                      Because <code>SHA-256</code> is public, a
+                      man-in-the-middle can intercept <code>Msg + H(Msg)</code>,
+                      swap <code>Msg → Msg&apos;</code>, recompute{" "}
+                      <code>H(Msg&apos;)</code>, and forward both undetected.
+                      Encryption alone does not fix this, because attackers can
+                      still flip ciphertext bits.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>HMAC (RFC 2104) &amp; encrypt-then-MAC</h4>
+                    <p>
+                      A <strong>MAC</strong> mixes a shared secret key with the
+                      message before hashing. Because mixing order changes the
+                      digest (<code>Key+Msg ≠ Msg+Key</code>) and naive{" "}
+                      <code>H(Key || Msg)</code> allows length-extension,{" "}
+                      <strong>HMAC (RFC 2104)</strong> standardizes the nested
+                      double-hash construction. Standalone MACs include{" "}
+                      <code>HMAC-SHA256</code> and <code>Poly1305</code>. If
+                      combining separate encryption + MAC manually, always use{" "}
+                      <strong>Encrypt-then-MAC</strong> (or just use AEAD).
+                    </p>
+                  </div>
+                </div>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <HmacVerificationDiagram />
+                </div>
+                <div className="diagram-caption">
+                  Figure 3.2. HMAC guarantees integrity and authentication
+                  because the attacker cannot recompute the keyed tag.
+                </div>
+              </div>
+
+              {/* 3.4 PRFs, KDFs & Auxiliary Values */}
+              <div id="sec-3-4" className="card">
+                <h3>3.4 PRFs, KDFs &amp; auxiliary values</h3>
+                <p>
+                  A <strong>PRF</strong> expands one key-exchange secret into
+                  several session keys, one for each direction (
+                  <code>HKDF</code>). It takes three inputs: a{" "}
+                  <strong>secret</strong>, the <strong>bit length</strong> you
+                  want and a non-secret <strong>label</strong>. A{" "}
+                  <strong>password KDF</strong> (<code>Argon2id</code>,{" "}
+                  <code>scrypt</code>, <code>bcrypt</code>) adds a random{" "}
+                  <strong>salt</strong> and a{" "}
+                  <strong>deliberate slowdown</strong> in CPU and memory cost.
+                  At <code>0.1s</code> per guess, 1 trillion guesses take{" "}
+                  <strong>3,170+ years</strong>.
+                </p>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap" style={{ marginBottom: 16 }}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Operation</th>
+                        <th>Inputs</th>
+                        <th>Output</th>
+                        <th>Speed</th>
+                        <th>Primary purpose</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>Hashing</strong>
+                        </td>
+                        <td>Any message</td>
+                        <td>Fixed-length digest</td>
+                        <td>Fast</td>
+                        <td>Detect data changes</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>PRF / HKDF</strong>
+                        </td>
+                        <td>Secret + Bit Length + Label</td>
+                        <td>Arbitrary-length bitstream</td>
+                        <td>Fast</td>
+                        <td>Expand 1 shared secret into session keys</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Password KDF</strong>
+                        </td>
+                        <td>Password + Salt + Cost</td>
+                        <td>Hardened key / hash</td>
+                        <td>
+                          <span className="tag tag--good">
+                            Intentionally slow
+                          </span>
+                        </td>
+                        <td>
+                          Defeat brute-force cracking (<code>Argon2id</code>)
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h4>Salt vs. nonce / IV vs. pepper vs. seed</h4>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Value</th>
+                        <th>Secret?</th>
+                        <th>Unique per op?</th>
+                        <th>Stored w/ output?</th>
+                        <th>Job</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>Salt</strong>
+                        </td>
+                        <td>No</td>
+                        <td>Yes (per user)</td>
+                        <td>Yes</td>
+                        <td>
+                          Defeats rainbow tables and makes identical passwords
+                          hash differently.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Nonce (IV)</strong>
+                        </td>
+                        <td>No</td>
+                        <td>Yes (per key)</td>
+                        <td>Yes</td>
+                        <td>
+                          Randomizes ciphertext (IND-CPA). Never reuse one with
+                          the same key.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Pepper</strong>
+                        </td>
+                        <td>Yes</td>
+                        <td>No (app-wide)</td>
+                        <td>No (HSM/env)</td>
+                        <td>
+                          Protects password hashes if only the database leaks.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Seed</strong>
+                        </td>
+                        <td>Yes</td>
+                        <td>Per session</td>
+                        <td>No</td>
+                        <td>Master entropy fed into a CSPRNG or PRF/HKDF.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 4: ASYMMETRIC CRYPTOGRAPHY & DIGITAL SIGNATURES */}
+          <section id="sec-4" className="section">
+            <div className="section__head">
+              <div className="section__num">04</div>
+              <div>
+                <h2>Asymmetric cryptography &amp; digital signatures</h2>
+                <p className="section__sub">
+                  A key pair lets anyone encrypt to you or check your signature
+                  without a shared secret. RSA is the worked example, and nonce
+                  reuse is the classic way that signatures fail.
+                </p>
+              </div>
+            </div>
+
+            <div className="stack">
+              <div className="mental-card">
+                <div className="mm-title">One key pair, three operations</div>
+                <div className="mm-tree">
+                  <div className="mm-tree-head">
+                    Asymmetric cryptography{" "}
+                    <span>· which key acts first depends on the operation</span>
+                  </div>
+                  <div className="mm-root">
+                    <div className="mm-node-term">
+                      Public / private key pair
+                    </div>
+                    <div className="mm-node-desc">
+                      two linked keys, too slow for bulk data, so used for
+                      handshakes and identity
+                    </div>
+                  </div>
+                  <div className="mm-children">
+                    <div className="mm-node">
+                      <div className="mm-node-term">Encryption (RSA only)</div>
+                      <div className="mm-node-desc">
+                        Public locks → Private opens (small payloads / key
+                        wrapping)
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Digital signatures (RSA, DSA, ECDSA, Ed25519)
+                      </div>
+                      <div className="mm-node-desc">
+                        Private signs → Public verifies (Integrity + Auth +
+                        Non-Repudiation)
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Key exchange (RSA, DH, ECDH)
+                      </div>
+                      <div className="mm-node-desc">
+                        Both sides participate → Shared secret
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mm-rows">
+                  <div className="mm-row">
+                    <div className="mm-row-label">Shared rule</div>
+                    <div className="mm-row-strong">
+                      Public key first gives confidentiality. Private key first
+                      gives publicly verifiable authentication and
+                      non-repudiation.
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Memory hook</div>
+                    <div className="mm-row-strong">
+                      &quot;Public locks, private opens. Private signs, public
+                      checks.&quot;
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Plain talk</div>
+                    <div className="mm-row-plain">
+                      Asymmetric math is far slower than symmetric ciphers.
+                      Never encrypt bulk files with RSA. Hash files before
+                      signing, and wrap symmetric keys for bulk data.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4.1 Asymmetric Capability Matrix */}
+              <div id="sec-4-1" className="card">
+                <h3>4.1 Asymmetric capability matrix</h3>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Algorithm</th>
+                        <th>Encryption</th>
+                        <th>Digital signatures</th>
+                        <th>Key exchange</th>
+                        <th>Forward secrecy?</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>RSA</strong>
+                        </td>
+                        <td>
+                          <span className="tag tag--good">Yes (OAEP)</span>
+                        </td>
+                        <td>
+                          <span className="tag tag--good">Yes (PSS)</span>
+                        </td>
+                        <td>
+                          <span className="tag tag--warn">Yes (static)</span>
+                        </td>
+                        <td>
+                          <span className="tag tag--bad">No</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>DSA / ECDSA / Ed25519</strong>
+                        </td>
+                        <td>No</td>
+                        <td>
+                          <span className="tag tag--good">Yes (only)</span>
+                        </td>
+                        <td>No</td>
+                        <td>N/A</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Diffie-Hellman (DH / ECDH)</strong>
+                        </td>
+                        <td>No</td>
+                        <td>No</td>
+                        <td>
+                          <span className="tag tag--good">Yes (only)</span>
+                        </td>
+                        <td>
+                          <span className="tag tag--good">Yes (ephemeral)</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* 4.2 Worked Small-Prime RSA Math */}
+              <div id="sec-4-2" className="callout">
+                <h3>4.2 Worked example: small-prime RSA</h3>
+                <ol>
+                  <li>
+                    Pick primes <code>p = 11, q = 13</code> → modulus{" "}
+                    <code>n = 143</code>, totient{" "}
+                    <code>φ(n) = 10 × 12 = 120</code>.
+                  </li>
+                  <li>
+                    Choose public exponent <code>e = 7</code>. Compute private
+                    exponent <code>d = 103</code> since{" "}
+                    <code>(7 × 103) mod 120 = 1</code>.
+                  </li>
+                  <li>
+                    <strong>Encrypt</strong> <code>m = 9</code> with public key{" "}
+                    <code>(143, 7)</code>: <code>c = 9⁷ mod 143 = 48</code>.
+                  </li>
+                  <li>
+                    <strong>Decrypt</strong> <code>c = 48</code> with private
+                    key <code>(143, 103)</code>:{" "}
+                    <code>m = 48¹⁰³ mod 143 = 9</code>.
+                  </li>
+                </ol>
+                <p style={{ marginTop: 8 }}>
+                  <strong>Rule:</strong> Always use <code>RSA-OAEP</code>{" "}
+                  padding for encryption and <code>RSA-PSS</code> for
+                  signatures. Because RSA is commutative, applying the private
+                  key first and reversing with the public key gives no secrecy,
+                  but it is how RSA signatures work. For large payloads, use{" "}
+                  <em>hybrid encryption</em> (wrap a random AES key with RSA).
+                </p>
+              </div>
+
+              {/* 4.3 Digital signatures */}
+              <div id="sec-4-3" className="card">
+                <h3>4.3 Digital signatures — RSA &amp; DSA</h3>
+                <p>
+                  Only peers that share the secret key can verify a MAC. A{" "}
+                  <strong>digital signature</strong> can be verified by{" "}
+                  <strong>anyone</strong> with the signer&apos;s public key, and
+                  only signatures give <strong>non-repudiation</strong>.
+                </p>
+                <div className="grid-2" style={{ marginBottom: 16 }}>
+                  <div>
+                    <h4>RSA signatures</h4>
+                    <p>
+                      Hash the file into a fixed-length <code>SHA-256</code>{" "}
+                      digest first (so RSA never runs on GB files), then sign
+                      the digest with the private key. Verifiers hash the file
+                      and check the digest using the public key.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>
+                      DSA / ECDSA &amp; nonce <code>k</code> uniqueness
+                    </h4>
+                    <p>
+                      No encryption happens: dedicated <code>Sign()</code> and{" "}
+                      <code>Verify()</code> formulas output <code>(r, s)</code>{" "}
+                      and <code>1/0</code>. <strong>Watch out:</strong> reusing
+                      the per-signature nonce <code>k</code> across two
+                      signatures leaks the private key algebraically. Use
+                      deterministic RFC 6979 or <code>Ed25519</code>.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <SignatureFlowsDiagram />
+                </div>
+                <div className="diagram-caption">
+                  Figure 4.1. RSA hashes and signs with the private key;
+                  DSA/ECDSA uses dedicated Sign/Verify formulas.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 5: KEY EXCHANGE & FORWARD SECRECY */}
+          <section id="sec-5" className="section">
+            <div className="section__head">
+              <div className="section__num">05</div>
+              <div>
+                <h2>Key exchange &amp; forward secrecy</h2>
+                <p className="section__sub">
+                  Two sides can agree on a secret over an open network.
+                  Throwaway key pairs make the agreement forward secret, so a
+                  key stolen later cannot open recorded traffic.
+                </p>
+              </div>
+            </div>
+
+            <div className="stack">
+              <div className="mental-card">
+                <div className="mm-title">Agreeing on a secret in public</div>
+                <div className="mm-tree">
+                  <div className="mm-tree-head">
+                    Key exchange{" "}
+                    <span>
+                      · so both sides can use fast symmetric crypto without
+                      sending a key
+                    </span>
+                  </div>
+                  <div className="mm-root">
+                    <div className="mm-node-term">
+                      Key exchange → shared secret → PRF → session keys
+                    </div>
+                    <div className="mm-node-desc">
+                      raw agreed seed feeds HKDF to mint symmetric keys
+                    </div>
+                  </div>
+                  <div className="mm-children">
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Static RSA key exchange (legacy)
+                      </div>
+                      <div className="mm-node-desc">
+                        no forward secrecy — stolen private key decrypts past
+                        recordings
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Ephemeral Diffie-Hellman (DHE / ECDHE)
+                      </div>
+                      <div className="mm-node-desc">
+                        forward secrecy, because temporary exponents are purged
+                        from RAM immediately
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mm-rows">
+                  <div className="mm-row">
+                    <div className="mm-row-label">Shared rule</div>
+                    <div className="mm-row-strong">
+                      Forward secrecy requires ephemeral private values that
+                      never touch disk and are erased from RAM right after
+                      computing the shared secret.
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Memory hook</div>
+                    <div className="mm-row-strong">
+                      &quot;Never send the secret. Compute it on both sides,
+                      then burn the scratchpad.&quot;
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Plain talk</div>
+                    <div className="mm-row-plain">
+                      TLS 1.3 banned static RSA key exchange so a future server
+                      compromise cannot unlock years of previously recorded
+                      traffic.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 5.1 & 5.2 */}
+              <div id="sec-5-1" className="grid-2">
+                <div className="card">
+                  <h3>5.1 Key exchange &amp; static RSA limits</h3>
+                  <p>
+                    A <strong>shared secret</strong> is the raw value that a key
+                    exchange produces. <strong>Secret keys</strong> are the
+                    symmetric keys derived from it through a PRF. In legacy{" "}
+                    <strong>RSA key exchange</strong>, the client encrypts a
+                    random seed with the server&apos;s static RSA public key. If
+                    that long-term private key leaks years later, an attacker
+                    who recorded past handshakes can decrypt every archived
+                    session (<em>Harvest Now, Decrypt Later</em>).
+                  </p>
+                </div>
+
+                <div id="sec-5-2" className="callout">
+                  {" "}
+                  <h3>5.2 Why addition fails: a Diffie-Hellman analogy</h3>
+                  <div className="math-box">{`Public base = 27\nAlice picks 11 → sends 27 + 11 = 38\nBob   picks 35 → sends 27 + 35 = 62\nBoth compute: 62 + 11 = 73 and 38 + 35 = 73`}</div>
+                  <p style={{ marginTop: 8 }}>
+                    Addition is trivially reversed by Eve (
+                    <code>38 + 62 − 27 = 73</code>). Real DH uses{" "}
+                    <strong>modular exponentiation</strong>: both{" "}
+                    <code>81 mod 6 = 3</code> and <code>59,049 mod 6 = 3</code>{" "}
+                    leave remainder <code>3</code>, hiding the exponent.
+                  </p>
+                </div>
+              </div>
+
+              {/* Worked Real DH Math + SVG */}
+              <div id="sec-5-3" className="card">
+                <h3>
+                  5.3 Worked Diffie-Hellman exchange (<code>p = 13, g = 6</code>
+                  )
+                </h3>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <DiffieHellmanDiagram />
+                </div>
+                <div className="diagram-caption">
+                  Figure 5.1. Alice and Bob compute S = 3 independently and
+                  purge ephemeral exponents from RAM for forward secrecy.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 6: ELLIPTIC CURVE & POST-QUANTUM CRYPTOGRAPHY */}
+          <section id="sec-6" className="section">
+            <div className="section__head">
+              <div className="section__num">06</div>
+              <div>
+                <h2>Elliptic curve &amp; post-quantum cryptography</h2>
+                <p className="section__sub">
+                  Elliptic curves give the same security as RSA with much
+                  smaller keys. Quantum computers break both, so new standards
+                  replace them with lattice and hash-based math.
+                </p>
+              </div>
+            </div>
+
+            <div className="stack">
+              <div className="mental-card">
+                <div className="mm-title">Upgrading the math engine</div>
+                <div className="mm-tree">
+                  <div className="mm-tree-head">
+                    Asymmetric math engines{" "}
+                    <span>· same roles, stronger foundations</span>
+                  </div>
+                  <div className="mm-root">
+                    <div className="mm-node-term">Underlying hard problem</div>
+                    <div className="mm-node-desc">
+                      curve points replace large integers today, and lattices
+                      are next
+                    </div>
+                  </div>
+                  <div className="mm-children">
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        ECC (ECDSA, ECDH, Ed25519, X25519)
+                      </div>
+                      <div className="mm-node-desc">
+                        256-bit keys match 3072-bit RSA, and ECRSA is unused
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">
+                        Post-quantum (ML-KEM, ML-DSA, SLH-DSA)
+                      </div>
+                      <div className="mm-node-desc">
+                        NIST standards resisting Shor&apos;s quantum algorithm
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mm-rows">
+                  <div className="mm-row">
+                    <div className="mm-row-label">Shared rule</div>
+                    <div className="mm-row-strong">
+                      ECC shrinks keys today. Hybrid X25519 + ML-KEM protects
+                      key exchanges against future quantum computers.
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Memory hook</div>
+                    <div className="mm-row-strong">
+                      &quot;Shor breaks RSA and ECC. Grover only halves
+                      AES.&quot;
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Plain talk</div>
+                    <div className="mm-row-plain">
+                      Elliptic Curve Cryptography runs the same signature and
+                      key-exchange roles on (x, y) curve points instead of giant
+                      integers, cutting key sizes by 12×.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 6.1 ECC + SVG + Table */}
+              <div id="sec-6-1" className="card">
+                <h3>
+                  6.1 Elliptic curve cryptography (<code>y² = x³ + ax + b</code>
+                  )
                 </h3>
                 <p>
-                  A standard JWT has three dot-separated segments:{" "}
-                  <code>header.payload.signature</code>. Both the header and
-                  payload are plain JSON converted with <code>Base64Url</code>{" "}
-                  encoding, so anyone who intercepts the token can read the payload. The signature (
-                  <code>HMAC-SHA256</code> or <code>ECDSA</code>) only prevents
-                  tampering. If you need confidentiality, use{" "}
-                  <strong>JWE</strong> or store sensitive claims server-side.
+                  ECC replaces positive-integer math with{" "}
+                  <strong>(x, y) points</strong> on a named curve (e.g.,{" "}
+                  <code>Curve25519</code> or <code>P-256</code>). Point addition
+                  combines <code>P + Q = R</code>. Repeating it <code>k</code>{" "}
+                  times is fast, but recovering private scalar <code>k</code>{" "}
+                  from public point <code>P</code> is infeasible.{" "}
+                  <code>ECDSA</code>, <code>ECDH</code>, <code>Ed25519</code>,
+                  and <code>X25519</code> are modern defaults.{" "}
+                  <code>ECRSA</code> offers no advantage over standard RSA and
+                  is unused.
+                </p>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap" style={{ marginBottom: 16 }}>
+                  <EllipticCurveDiagram />
+                </div>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Security level</th>
+                        <th>Symmetric</th>
+                        <th>ECC key</th>
+                        <th>RSA / DH key</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>128-bit</strong>
+                        </td>
+                        <td className="num">
+                          <code>AES-128</code>
+                        </td>
+                        <td className="num">
+                          <code>256-bit</code> (X25519 / P-256)
+                        </td>
+                        <td className="num">
+                          <code>3072-bit</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>192-bit</strong>
+                        </td>
+                        <td className="num">
+                          <code>AES-192</code>
+                        </td>
+                        <td className="num">
+                          <code>384-bit</code> (P-384)
+                        </td>
+                        <td className="num">
+                          <code>7680-bit</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>256-bit</strong>
+                        </td>
+                        <td className="num">
+                          <code>AES-256</code>
+                        </td>
+                        <td className="num">
+                          <code>512-bit</code> (P-521)
+                        </td>
+                        <td className="num">
+                          <code>15360-bit</code>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* 6.2 Post-Quantum Cryptography */}
+              <div id="sec-6-2" className="card">
+                <h3>6.2 Post-quantum cryptography (PQC)</h3>
+                <ul>
+                  <li>
+                    <strong>Shor&apos;s vs. Grover&apos;s algorithm:</strong>{" "}
+                    <strong>Shor&apos;s algorithm</strong> breaks RSA, DH, DSA,
+                    ECDSA, and ECDH in polynomial time.{" "}
+                    <strong>Grover&apos;s algorithm</strong> only halves
+                    symmetric and hash bits, so <code>AES-256</code> and{" "}
+                    <code>SHA-256/384</code> remain safe.
+                  </li>
+                  <li>
+                    <strong>NIST standards:</strong> <code>ML-KEM</code> (Kyber,
+                    FIPS 203) for key encapsulation, <code>ML-DSA</code>{" "}
+                    (Dilithium, FIPS 204) for lattice signatures, and{" "}
+                    <code>SLH-DSA</code> (SPHINCS+, FIPS 205) for stateless
+                    hash-based signatures.
+                  </li>
+                  <li>
+                    <strong>Hybrid key exchange:</strong> Deploying{" "}
+                    <code>X25519 + ML-KEM-768</code> protects traffic even if
+                    either classical ECC or lattice math is later weakened.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 7: PKI, CERTIFICATES & TLS 1.3 */}
+          <section id="sec-7" className="section">
+            <div className="section__head">
+              <div className="section__num">07</div>
+              <div>
+                <h2>PKI, certificates &amp; TLS 1.3</h2>
+                <p className="section__sub">
+                  A certificate proves which public key belongs to which name.
+                  TLS 1.3 combines that proof with key exchange and AEAD in one
+                  round trip.
                 </p>
               </div>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <TransformationsDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 1.1 — Encoding, Hashing, and Encryption pipelines
-                compared side-by-side.
-              </div>
             </div>
 
-            {/* 1.3 Security Models */}
-            <div id="sec-1-3" className="card">
-              <h3>1.3 Security Models</h3>
-              <ul>
-                <li>
-                  <strong>Kerckhoffs&apos;s Principle:</strong> A
-                  cryptosystem must remain secure even if everything about the
-                  algorithm is public, except the secret key. Never rely on
-                  &quot;security through obscurity.&quot;
-                </li>
-                <li>
-                  <strong>Computational Security:</strong> Practical ciphers are not unbreakable in theory (only the impractical One-Time Pad is). Breaking them just takes infeasible work (e.g., 2<sup>128</sup> operations).
-                </li>
-                <li>
-                  <strong>IND-CPA &amp; IND-CCA2:</strong> Under{" "}
-                  <em>Chosen-Plaintext Attack (CPA)</em>, encrypting the same
-                  message twice must produce different ciphertexts (achieved via
-                  random IVs/nonces). Under{" "}
-                  <em>Chosen-Ciphertext Attack (CCA2)</em>, security holds even
-                  if an attacker submits modified ciphertexts to a decryption
-                  oracle (achieved via AEAD).
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2: HASHING & SECRET KEYS */}
-        <section id="sec-2" className="section">
-          <div className="section__head">
-            <div className="section__num">02</div>
-            <div>
-              <h2>Hashing &amp; Secret Keys</h2>
-              <p className="section__sub">
-                How digests work, one-way vs. brute-forceable inputs, Birthday
-                Paradox bounds, hash families, and binary key-space math.
-              </p>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="mental-card">
-              <div className="mm-title">
-                Mental mode: Digital Fingerprints &amp; Key Space
-              </div>
-              <div className="mm-tree">
-                <div className="mm-tree-head">
-                  Base Ingredients{" "}
-                  <span>
-                    · fingerprints for integrity, random bits for secrecy
-                  </span>
-                </div>
-                <div className="mm-root">
-                  <div className="mm-node-term">Hashing + Secret Keys</div>
-                  <div className="mm-node-desc">
-                    the two building blocks under every higher-level protocol
+            <div className="stack">
+              <div className="mental-card">
+                <div className="mm-title">Passports &amp; verified tunnels</div>
+                <div className="mm-tree">
+                  <div className="mm-tree-head">
+                    PKI &amp; TLS 1.3{" "}
+                    <span>· proving identity before locking the channel</span>
                   </div>
-                </div>
-                <div className="mm-children">
-                  <div className="mm-node">
-                    <div className="mm-node-term">Hash Digest</div>
-                    <div className="mm-node-desc">
-                      fixed-length output; deterministic, fast, one-way
-                      (avalanche effect)
-                    </div>
-                  </div>
-                  <div className="mm-node">
+                  <div className="mm-root">
                     <div className="mm-node-term">
-                      Secret Key (2<sup>bits</sup> space)
+                      Public key (face) + X.509 certificate (passport) + CA
+                      (issuer)
                     </div>
                     <div className="mm-node-desc">
-                      random bitstring kept private; every added bit doubles
-                      brute-force cost
+                      binds a domain name to a real public key via signed trust
+                      chains
+                    </div>
+                  </div>
+                  <div className="mm-children">
+                    <div className="mm-node">
+                      <div className="mm-node-term">Trust chain</div>
+                      <div className="mm-node-desc">
+                        Root CA (OS trust store) → Intermediate CA → Leaf Server
+                        Cert
+                      </div>
+                    </div>
+                    <div className="mm-node">
+                      <div className="mm-node-term">TLS 1.3 (1-RTT)</div>
+                      <div className="mm-node-desc">
+                        ECDHE/ML-KEM → Cert + Signature → HKDF → AES-GCM /
+                        ChaCha20
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mm-rows">
+                  <div className="mm-row">
+                    <div className="mm-row-label">Shared rule</div>
+                    <div className="mm-row-strong">
+                      Diffie-Hellman stops passive eavesdroppers. PKI
+                      certificates and signatures stop active man-in-the-middle
+                      impersonation.
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Memory hook</div>
+                    <div className="mm-row-strong">
+                      &quot;Check the passport, verify the signature, derive the
+                      keys, stream with AEAD.&quot;
+                    </div>
+                  </div>
+                  <div className="mm-row">
+                    <div className="mm-row-label">Plain talk</div>
+                    <div className="mm-row-plain">
+                      Your browser checks that the certificate chains to a
+                      built-in root CA and is not expired or revoked. It also
+                      checks the server&apos;s live signature over the
+                      handshake.
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="mm-rows">
-                <div className="mm-row">
-                  <div className="mm-row-label">Shared rule</div>
-                  <div className="mm-row-strong">
-                    Same input always yields the exact same digest; every key
-                    can theoretically be brute-forced, so bit length makes
-                    guessing infeasible.
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Memory hook</div>
-                  <div className="mm-row-strong">
-                    &quot;One-way does not mean un-guessable; collisions cost 2
-                    <sup>n/2</sup>.&quot;
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Plain talk</div>
-                  <div className="mm-row-plain">
-                    You cannot reverse a hash back into its input, but if the
-                    input is short or predictable (like a weak password), an
-                    attacker can hash guesses until one matches.
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            {/* 2.1 How Hashing Forms a Digest */}
-            <div id="sec-2-1" className="grid-2">
-              <div className="callout">
-                <div className="callout__label">
-                  2.1 Worked Example · What Forms a Digest
-                </div>
-                <h3>Toy Hash: Alphabet Position Sum</h3>
+              {/* 7.1 PKI & Trust Chain */}
+              <div id="sec-7-1" className="card">
+                <h3>
+                  7.1 Closing the MITM gap with PKI &amp; X.509 certificates
+                </h3>
                 <p>
-                  Map <code>a=1, b=2, ..., z=26</code> and sum the letters:
+                  An <strong>X.509 Certificate</strong> binds a domain name
+                  (SAN), Server public key, validity window, and issuer
+                  signature. Revocation is handled via <code>CRL</code>,{" "}
+                  <strong>OCSP Stapling</strong>, and short-lived automated
+                  certificates.
                 </p>
-                <div className="math-box">{`"hello" → 8 + 5 + 12 + 12 + 15 = 52\n"cello" → 3 + 5 + 12 + 12 + 15 = 47`}</div>
-                <p style={{ marginTop: 10 }}>
-                  Changing one letter changes the digest. You cannot
-                  mathematically reverse <code>47</code> back to{" "}
-                  <code>&quot;cello&quot;</code>, <strong>but</strong> you can
-                  brute-force all 5-letter words to find{" "}
-                  <code>&quot;cello&quot;</code> plus colliding words that also
-                  sum to <code>47</code>.
-                </p>
-              </div>
-
-              <div className="card">
-                <h3>Determinism &amp; the Avalanche Effect</h3>
-                <p>
-                  Real cryptographic hashes like <code>SHA-256</code> show the <strong>avalanche effect</strong>: flipping 1 input bit
-                  scrambles ~50% of all 256 output bits.
-                </p>
-                <p>
-                  <strong>Note:</strong> <code>echo</code> appends a
-                  hidden trailing newline (<code>\n</code>) that changes the
-                  digest. Always pass <code>-n</code>:
-                </p>
-                <pre>
-                  <code>{`echo -n "hello" | sha256sum  # exact "hello"\necho "hello"    | sha256sum  # hashes "hello\\n"!`}</code>
-                </pre>
-              </div>
-            </div>
-
-            {/* SVG Diagram 2.1 */}
-            <div className="card">
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <AvalancheBirthdayDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 2.1 — Avalanche effect in SHA-256 and the Birthday
-                Paradox collision bound.
-              </div>
-            </div>
-
-            {/* 2.2 & 2.3 Hash Properties & Algorithms */}
-            <div id="sec-2-2" className="card">
-              <h3>
-                2.2 Three Cryptographic Hash Properties &amp; Birthday Paradox
-              </h3>
-              <ul>
-                <li>
-                  <strong>
-                    Pre-image Resistance (2<sup>n</sup>):
-                  </strong>{" "}
-                  Given digest <code>h</code>, it is infeasible to find any
-                  input <code>m</code> such that <code>H(m) = h</code>.
-                </li>
-                <li>
-                  <strong>
-                    Second Pre-image Resistance (2<sup>n</sup>):
-                  </strong>{" "}
-                  Given input <code>m₁</code>, it is infeasible to find a
-                  different input <code>m₂ ≠ m₁</code> with{" "}
-                  <code>H(m₁) = H(m₂)</code>.
-                </li>
-                <li>
-                  <strong>
-                    Collision Resistance (2<sup>n/2</sup>):
-                  </strong>{" "}
-                  Infeasible to find <em>any</em> two distinct inputs with the
-                  same digest. By the Birthday Paradox, <code>SHA-256</code>{" "}
-                  provides <strong>128-bit collision resistance</strong> (2
-                  <sup>128</sup> work).
-                </li>
-              </ul>
-
-              <h3 id="sec-2-3" style={{ marginTop: 18 }}>
-                2.3 Hash Algorithms
-              </h3>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Algorithm</th>
-                      <th>Digest Size</th>
-                      <th>Status</th>
-                      <th>Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>MD5 / SHA-1</strong>
-                      </td>
-                      <td className="num">128 / 160-bit</td>
-                      <td>
-                        <span className="tag tag--bad">Broken</span>
-                      </td>
-                      <td>
-                        Practical collisions exist. Never use for security or
-                        certificates.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>SHA-2</strong> (<code>SHA-256/384/512</code>)
-                      </td>
-                      <td className="num">224–512-bit</td>
-                      <td>
-                        <span className="tag tag--good">Current Standard</span>
-                      </td>
-                      <td>
-                        Global default. Merkle–Damgård construction (use HMAC,
-                        not <code>H(key||msg)</code>).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>SHA-3</strong> (<code>Keccak</code>)
-                      </td>
-                      <td className="num">224–512-bit</td>
-                      <td>
-                        <span className="tag tag--good">Modern Standard</span>
-                      </td>
-                      <td>
-                        Open public contest winner; Sponge construction is
-                        immune to length-extension.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>BLAKE2 / BLAKE3</strong>
-                      </td>
-                      <td className="num">256-bit+</td>
-                      <td>
-                        <span className="tag tag--good">High-Speed Modern</span>
-                      </td>
-                      <td>
-                        Fast, parallelizable Merkle-tree hashing with built-in
-                        keyed and KDF modes.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* 2.4 Secret Keys & Key Space Math */}
-            <div id="sec-2-4" className="card">
-              <h3>2.4 Secret Keys &amp; Key Space Math</h3>
-              <p>
-                Designing secure cryptographic math is hard. Separating a
-                publicly vetted algorithm (like <code>AES</code>) from a freshly
-                generated secret bitstring lets billions of sessions reuse the
-                same math safely. <strong>Symmetric keys</strong> are one
-                identical random bitstring on both ends;{" "}
-                <strong>Asymmetric key pairs</strong> are two mathematically
-                linked keys generated simultaneously.
-              </p>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Key Size</th>
-                      <th>
-                        Possible Keys (2<sup>bits</sup>)
-                      </th>
-                      <th>Security Verdict</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td className="num">
-                        <strong>3-bit</strong>
-                      </td>
-                      <td className="num">
-                        <code>8</code>
-                      </td>
-                      <td>
-                        <span className="tag tag--bad">Toy Example</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="num">
-                        <strong>64-bit</strong>
-                      </td>
-                      <td className="num">
-                        <code>1.84 × 10¹⁹</code> (~18 quintillion)
-                      </td>
-                      <td>
-                        <span className="tag tag--warn">Obsolete</span> — 500+
-                        yrs at 1B/s, but broken by clusters
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="num">
-                        <strong>128-bit</strong>
-                      </td>
-                      <td className="num">
-                        <code>3.4 × 10³⁸</code>
-                      </td>
-                      <td>
-                        <span className="tag tag--good">Classical Floor</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="num">
-                        <strong>256-bit</strong>
-                      </td>
-                      <td className="num">
-                        <code>1.15 × 10⁷⁷</code>
-                      </td>
-                      <td>
-                        <span className="tag tag--good">
-                          Quantum-Safe Default
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 3: SYMMETRIC CRYPTOGRAPHY */}
-        <section id="sec-3" className="section">
-          <div className="section__head">
-            <div className="section__num">03</div>
-            <div>
-              <h2>Symmetric Cryptography</h2>
-              <p className="section__sub">
-                Shared-key encryption, block cipher modes, MAC/HMAC &amp; AEAD,
-                PRFs vs. KDFs, and Salt/Nonce/Pepper/Seed disambiguation.
-              </p>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="mental-card">
-              <div className="mm-title">
-                Mental mode: One Shared Key, Three Jobs
-              </div>
-              <div className="mm-tree">
-                <div className="mm-tree-head">
-                  Symmetric Cryptography{" "}
-                  <span>
-                    · fast bulk math using the exact same key on both sides
-                  </span>
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <TrustChainDiagram />
                 </div>
-                <div className="mm-root">
-                  <div className="mm-node-term">Shared Secret Key</div>
-                  <div className="mm-node-desc">
-                    held by both peers; never sent in the clear
-                  </div>
-                </div>
-                <div className="mm-children">
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      Symmetric Encryption (AES, ChaCha20)
-                    </div>
-                    <div className="mm-node-desc">
-                      bulk Confidentiality; always use an AEAD mode like GCM
-                    </div>
-                  </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      MAC / HMAC (RFC 2104, Poly1305)
-                    </div>
-                    <div className="mm-node-desc">
-                      keyed Integrity + Authentication against active MITM
-                      tampering
-                    </div>
-                  </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      PRF / KDF (HKDF, Argon2id)
-                    </div>
-                    <div className="mm-node-desc">
-                      expand 1 seed into session keys, or slow down password
-                      cracking
-                    </div>
-                  </div>
+                <div className="diagram-caption">
+                  Figure 7.1. Three-tier X.509 Chain of Trust from pre-installed
+                  Root CA to Leaf Server Certificate.
                 </div>
               </div>
-              <div className="mm-rows">
-                <div className="mm-row">
-                  <div className="mm-row-label">Shared rule</div>
-                  <div className="mm-row-strong">
-                    Use AEAD (AES-GCM or ChaCha20-Poly1305) for bulk data, HKDF
-                    for key expansion, and Argon2id for passwords.
-                  </div>
+
+              {/* 7.2 End-to-End TLS 1.3 */}
+              <div id="sec-7-2" className="card">
+                <h3>7.2 End-to-end TLS 1.3 (1-RTT) handshake</h3>
+                <ol>
+                  <li>
+                    <strong>ECDHE / ML-KEM key share:</strong> Client and server
+                    exchange ephemeral public values in 1 round trip to compute
+                    a forward-secret shared secret.
+                  </li>
+                  <li>
+                    <strong>Certificate + signature verification:</strong>{" "}
+                    Server sends its encrypted X.509 chain and signs the{" "}
+                    <code>SHA-256</code> transcript hash with its private key (
+                    <code>ECDSA</code> / <code>Ed25519</code> /{" "}
+                    <code>RSA-PSS</code>).
+                  </li>
+                  <li>
+                    <strong>HKDF key schedule:</strong> Both peers expand the
+                    Shared secret into directional traffic keys and verify
+                    handshake integrity with <code>HMAC</code>.
+                  </li>
+                  <li>
+                    <strong>Bulk AEAD records:</strong> Application data streams
+                    at wire speed under <code>AES-256-GCM</code> or{" "}
+                    <code>ChaCha20-Poly1305</code>.
+                  </li>
+                </ol>
+
+                <div className="scroll-hint">← Swipe to scroll →</div>
+                <div className="diagram-wrap">
+                  <TlsHandshakeDiagram />
                 </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Memory hook</div>
-                  <div className="mm-row-strong">
-                    &quot;ECB leaks patterns, CBC needs a MAC, GCM does both. Never reuse a nonce.&quot;
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Plain talk</div>
-                  <div className="mm-row-plain">
-                    Symmetric ciphers are fast enough for wire-speed internet
-                    traffic and full-disk encryption. Mixing encryption and
-                    integrity into a single AEAD step eliminates entire classes
-                    of padding-oracle and tampering bugs.
-                  </div>
+                <div className="diagram-caption">
+                  Figure 7.2. How TLS 1.3 combines key exchange, PKI signatures,
+                  HKDF, and AEAD into a 1-RTT handshake.
                 </div>
               </div>
             </div>
+          </section>
 
-            {/* 3.1 Symmetric Encryption */}
-            <div id="sec-3-1" className="grid-2">
-              <div className="callout">
-                <div className="callout__label">
-                  3.1 Worked Intuition · Reversible Math
-                </div>
-                <h3>Symmetric Encryption Mechanics</h3>
-                <div className="math-box">{`Encrypt: Plaintext (6) × Key (7) = Ciphertext (42)\nDecrypt: Ciphertext (42) ÷ Key (7) = Plaintext (6)`}</div>
-                <p style={{ marginTop: 10 }}>
-                  Both sides use the exact same secret key. Modern defaults are{" "}
-                  <code>AES-128/192/256</code> (hardware-accelerated) and{" "}
-                  <code>ChaCha20</code> (256-bit, fast in software). Legacy{" "}
-                  <code>DES</code>, <code>3DES</code>, and <code>RC4</code> are
-                  broken.
-                </p>
-              </div>
-
-              <div className="card">
-                <h3>Quantum Safety (Grover&apos;s Algorithm)</h3>
-                <p>
-                  Quantum computers using{" "}
-                  <strong>Grover&apos;s algorithm</strong> only achieve a
-                  quadratic search speedup, which halves symmetric key strength. <code>AES-256</code> and <code>ChaCha20</code>{" "}
-                  retain <strong>128-bit post-quantum security</strong> and
-                  remain quantum-safe.
+          {/* SECTION 8: PRODUCTION QUICK-PICK DEFAULTS */}
+          <section id="sec-8" className="section">
+            <div className="section__head">
+              <div className="section__num">08</div>
+              <div>
+                <h2>Production defaults</h2>
+                <p className="section__sub">
+                  Which algorithm and settings to use for each job.
                 </p>
               </div>
             </div>
 
-            {/* 3.2 Block Cipher Modes */}
-            <div id="sec-3-2" className="card">
-              <h3>3.2 Block Cipher Modes &amp; Nonce Rules</h3>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap" style={{ marginBottom: 14 }}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Mode</th>
-                      <th>How It Works</th>
-                      <th>Status</th>
-                      <th>Security Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>ECB</strong>
-                      </td>
-                      <td>Encrypts each 128-bit block independently.</td>
-                      <td>
-                        <span className="tag tag--bad">Broken</span>
-                      </td>
-                      <td>
-                        Identical plaintext blocks yield identical ciphertext
-                        blocks (leaks patterns).
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>CBC</strong>
-                      </td>
-                      <td>
-                        XORs each plaintext block with previous ciphertext block
-                        + random IV.
-                      </td>
-                      <td>
-                        <span className="tag tag--warn">Legacy</span>
-                      </td>
-                      <td>
-                        Vulnerable to padding-oracle attacks unless paired with{" "}
-                        <strong>Encrypt-then-MAC</strong>.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>CTR</strong>
-                      </td>
-                      <td>
-                        Encrypts <code>Nonce || Counter</code> into a
-                        parallelizable keystream.
-                      </td>
-                      <td>
-                        <span className="tag">Needs MAC</span>
-                      </td>
-                      <td>
-                        Fast, but malleable alone; nonce reuse exposes plaintext
-                        XORs.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>GCM / ChaCha20-Poly1305</strong>
-                      </td>
-                      <td>
-                        Stream/CTR encryption + built-in authentication tag over
-                        ciphertext &amp; AAD.
-                      </td>
-                      <td>
-                        <span className="tag tag--good">Modern Default</span>
-                      </td>
-                      <td>
-                        Single-step AEAD (Confidentiality + Integrity +
-                        Authentication).
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div
-                className="callout callout--warn"
-                style={{ marginBottom: 14 }}
-              >
-                <strong>Nonce / IV rule:</strong> A Nonce/IV is{" "}
-                <strong>public</strong> (sent with ciphertext), never secret,
-                and <strong>must never be reused with the same key</strong>.
-                Nonce reuse in CTR, AES-GCM, or ChaCha20-Poly1305 leaks
-                plaintext XORs and in GCM exposes the internal authentication
-                key for total forgery.
-              </div>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <AeadPipelineDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 3.1 — Single-pass AEAD protects plaintext, associated
-                headers, and ciphertext integrity together.
-              </div>
-            </div>
-
-            {/* 3.3 MAC, HMAC & AEAD */}
-            <div id="sec-3-3" className="card">
-              <h3>3.3 MAC, HMAC &amp; Why Plain Hashing Fails Against MITM</h3>
-              <div className="grid-2" style={{ marginBottom: 14 }}>
-                <div className="callout callout--warn">
-                  <div className="callout__label">Active MITM Walkthrough</div>
-                  <h3>Why Plain Hashing Fails on the Wire</h3>
-                  <p>
-                    Because <code>SHA-256</code> is public, a man-in-the-middle
-                    can intercept <code>Msg + H(Msg)</code>, swap{" "}
-                    <code>Msg → Msg&apos;</code>, recompute{" "}
-                    <code>H(Msg&apos;)</code>, and forward both undetected.
-                    Encryption alone does not fix this, because attackers can still flip ciphertext bits.
-                  </p>
-                </div>
-                <div>
-                  <h4>HMAC (RFC 2104) &amp; Encrypt-then-MAC</h4>
-                  <p>
-                    A <strong>MAC</strong> mixes a shared Secret Key with the
-                    message before hashing. Because mixing order changes the
-                    digest (<code>Key+Msg ≠ Msg+Key</code>) and naive{" "}
-                    <code>H(Key || Msg)</code> allows length-extension,{" "}
-                    <strong>HMAC (RFC 2104)</strong> standardizes the nested
-                    double-hash construction. Standalone MACs include{" "}
-                    <code>HMAC-SHA256</code> and <code>Poly1305</code>. If
-                    combining separate encryption + MAC manually, always use{" "}
-                    <strong>Encrypt-then-MAC</strong> (or just use AEAD).
-                  </p>
-                </div>
-              </div>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <HmacVerificationDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 3.2 — HMAC guarantees Integrity and Authentication
-                because the attacker cannot recompute the keyed tag.
-              </div>
-            </div>
-
-            {/* 3.4 PRFs, KDFs & Auxiliary Values */}
-            <div id="sec-3-4" className="card">
-              <h3>3.4 PRFs, KDFs &amp; Auxiliary Values</h3>
-              <p>
-                A <strong>PRF</strong> takes three inputs, a{" "} <strong>Secret</strong>, a{" "} <strong>Desired Bit Length</strong> and a non-secret{" "} <strong>Label/Seed</strong>, and expands one key-exchange secret into multiple directional session keys (<code>HKDF</code>). A{" "}
-                <strong>Password KDF</strong> (<code>Argon2id</code>,{" "}
-                <code>scrypt</code>, <code>bcrypt</code>) adds a random{" "}
-                <strong>Salt</strong> plus{" "}
-                <strong>intentional slowdown</strong> (CPU/memory cost): slowing
-                each guess to <code>0.1s</code> turns 1 trillion guesses into{" "}
-                <strong>3,170+ years</strong>.
-              </p>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap" style={{ marginBottom: 16 }}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Operation</th>
-                      <th>Inputs</th>
-                      <th>Output</th>
-                      <th>Speed</th>
-                      <th>Primary Purpose</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>Hashing</strong>
-                      </td>
-                      <td>Any message</td>
-                      <td>Fixed-length digest</td>
-                      <td>Fast</td>
-                      <td>Detect data changes</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>PRF / HKDF</strong>
-                      </td>
-                      <td>Secret + Bit Length + Label</td>
-                      <td>Arbitrary-length bitstream</td>
-                      <td>Fast</td>
-                      <td>Expand 1 shared secret into session keys</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Password KDF</strong>
-                      </td>
-                      <td>Password + Salt + Cost</td>
-                      <td>Hardened key / hash</td>
-                      <td>
-                        <span className="tag tag--good">
-                          Intentionally Slow
-                        </span>
-                      </td>
-                      <td>
-                        Defeat brute-force cracking (<code>Argon2id</code>)
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Salt vs. Nonce / IV vs. Pepper vs. Seed</h4>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Value</th>
-                      <th>Secret?</th>
-                      <th>Unique per Op?</th>
-                      <th>Stored w/ Output?</th>
-                      <th>Job</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>Salt</strong>
-                      </td>
-                      <td>No</td>
-                      <td>Yes (per user)</td>
-                      <td>Yes</td>
-                      <td>
-                        Defeats rainbow tables; makes identical passwords hash
-                        differently.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Nonce / IV</strong>
-                      </td>
-                      <td>No</td>
-                      <td>Yes (per key)</td>
-                      <td>Yes</td>
-                      <td>
-                        Randomizes ciphertext (IND-CPA); never reuse with same
-                        key.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Pepper</strong>
-                      </td>
-                      <td>Yes</td>
-                      <td>No (app-wide)</td>
-                      <td>No (HSM/env)</td>
-                      <td>
-                        Protects password hashes if only the database leaks.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Seed</strong>
-                      </td>
-                      <td>Yes</td>
-                      <td>Per session</td>
-                      <td>No</td>
-                      <td>Master entropy fed into a CSPRNG or PRF/HKDF.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4: ASYMMETRIC CRYPTOGRAPHY & DIGITAL SIGNATURES */}
-        <section id="sec-4" className="section">
-          <div className="section__head">
-            <div className="section__num">04</div>
-            <div>
-              <h2>Asymmetric Cryptography &amp; Digital Signatures</h2>
-              <p className="section__sub">
-                Linked key pairs, capability matrix, worked small-prime RSA
-                math, RSA vs. DSA signatures, and nonce uniqueness requirements.
-              </p>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="mental-card">
-              <div className="mm-title">
-                Mental mode: One Key Pair, Three Operations
-              </div>
-              <div className="mm-tree">
-                <div className="mm-tree-head">
-                  Asymmetric Cryptography{" "}
-                  <span>· which key acts first depends on the operation</span>
-                </div>
-                <div className="mm-root">
-                  <div className="mm-node-term">Public / Private Key Pair</div>
-                  <div className="mm-node-desc">
-                    two linked keys; slow, so used for handshakes &amp; identity
-                  </div>
-                </div>
-                <div className="mm-children">
-                  <div className="mm-node">
-                    <div className="mm-node-term">Encryption (RSA only)</div>
-                    <div className="mm-node-desc">
-                      Public locks → Private opens (small payloads / key
-                      wrapping)
-                    </div>
-                  </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      Digital Signatures (RSA, DSA, ECDSA, Ed25519)
-                    </div>
-                    <div className="mm-node-desc">
-                      Private signs → Public verifies (Integrity + Auth +
-                      Non-Repudiation)
-                    </div>
-                  </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      Key Exchange (RSA, DH, ECDH)
-                    </div>
-                    <div className="mm-node-desc">
-                      Both sides participate → Shared Secret
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mm-rows">
-                <div className="mm-row">
-                  <div className="mm-row-label">Shared rule</div>
-                  <div className="mm-row-strong">
-                    Public key first gives Confidentiality; Private key first
-                    gives publicly verifiable Authentication and
-                    Non-Repudiation.
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Memory hook</div>
-                  <div className="mm-row-strong">
-                    &quot;Public locks, Private opens; Private signs, Public
-                    checks.&quot;
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Plain talk</div>
-                  <div className="mm-row-plain">
-                    Asymmetric math is far slower than symmetric ciphers. Never
-                    encrypt bulk files with RSA. Hash files before signing, and wrap symmetric keys for bulk data.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 4.1 Asymmetric Capability Matrix */}
-            <div id="sec-4-1" className="card">
-              <h3>4.1 Asymmetric Capability Matrix</h3>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Algorithm</th>
-                      <th>Encryption</th>
-                      <th>Digital Signatures</th>
-                      <th>Key Exchange</th>
-                      <th>Forward Secrecy?</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>RSA</strong>
-                      </td>
-                      <td>
-                        <span className="tag tag--good">Yes (OAEP)</span>
-                      </td>
-                      <td>
-                        <span className="tag tag--good">Yes (PSS)</span>
-                      </td>
-                      <td>
-                        <span className="tag tag--warn">Yes (Static)</span>
-                      </td>
-                      <td>
-                        <span className="tag tag--bad">No</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>DSA / ECDSA / Ed25519</strong>
-                      </td>
-                      <td>No</td>
-                      <td>
-                        <span className="tag tag--good">Yes (Only)</span>
-                      </td>
-                      <td>No</td>
-                      <td>N/A</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>Diffie-Hellman (DH / ECDH)</strong>
-                      </td>
-                      <td>No</td>
-                      <td>No</td>
-                      <td>
-                        <span className="tag tag--good">Yes (Only)</span>
-                      </td>
-                      <td>
-                        <span className="tag tag--good">Yes (Ephemeral)</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* 4.2 Worked Small-Prime RSA Math */}
-            <div id="sec-4-2" className="callout">
-              <div className="callout__label">
-                4.2 Worked Numerical Example · Small-Prime RSA
-              </div>
-              <h3>Asymmetric Encryption — RSA Only</h3>
-              <ol>
-                <li>
-                  Pick primes <code>p = 11, q = 13</code> → modulus{" "}
-                  <code>n = 143</code>, totient <code>φ(n) = 10 × 12 = 120</code>
-                  .
-                </li>
-                <li>
-                  Choose public exponent <code>e = 7</code>; compute private
-                  exponent <code>d = 103</code> since{" "}
-                  <code>(7 × 103) mod 120 = 1</code>.
-                </li>
-                <li>
-                  <strong>Encrypt</strong> <code>m = 9</code> with Public Key{" "}
-                  <code>(143, 7)</code>: <code>c = 9⁷ mod 143 = 48</code>.
-                </li>
-                <li>
-                  <strong>Decrypt</strong> <code>c = 48</code> with Private Key{" "}
-                  <code>(143, 103)</code>: <code>m = 48¹⁰³ mod 143 = 9</code>.
-                </li>
-              </ol>
-              <p style={{ marginTop: 8 }}>
-                <strong>Rule:</strong> Always use{" "}
-                <code>RSA-OAEP</code> padding for encryption and{" "}
-                <code>RSA-PSS</code> for signatures. Because RSA is commutative,
-                applying the Private Key first and reversing with the Public Key
-                gives no secrecy, but it is how RSA signatures work. For large
-                payloads, use <em>hybrid encryption</em> (wrap a random AES key
-                with RSA).
-              </p>
-            </div>
-
-            {/* 4.3 Digital Signatures */}
-            <div id="sec-4-3" className="card">
-              <h3>4.3 Digital Signatures — RSA &amp; DSA</h3>
-              <p>
-                Unlike a MAC (verified only by peers sharing the secret key), a{" "}
-                <strong>Digital Signature</strong> can be verified by{" "}
-                <strong>anyone</strong> with the signer&apos;s Public Key and
-                provides <strong>Non-Repudiation</strong>.
-              </p>
-              <div className="grid-2" style={{ marginBottom: 16 }}>
-                <div>
-                  <h4>RSA Signatures</h4>
-                  <p>
-                    Hash the file into a fixed-length <code>SHA-256</code>{" "}
-                    digest first (so RSA never runs on GB files), then sign the
-                    digest with the Private Key. Verifiers hash the file and
-                    check the digest using the Public Key.
-                  </p>
-                </div>
-                <div>
-                  <h4>
-                    DSA / ECDSA &amp; Nonce <code>k</code> Uniqueness
-                  </h4>
-                  <p>
-                    No encryption happens: dedicated <code>Sign()</code> and{" "}
-                    <code>Verify()</code> formulas output <code>(r, s)</code>{" "}
-                    and <code>1/0</code>. <strong>Watch out:</strong> reusing the
-                    per-signature nonce <code>k</code> across two signatures
-                    leaks the Private Key algebraically. Use deterministic RFC
-                    6979 or <code>Ed25519</code>.
-                  </p>
-                </div>
-              </div>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <SignatureFlowsDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 4.1 — RSA hashes and signs with the Private Key;
-                DSA/ECDSA uses dedicated Sign/Verify formulas.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 5: KEY EXCHANGE & FORWARD SECRECY */}
-        <section id="sec-5" className="section">
-          <div className="section__head">
-            <div className="section__num">05</div>
-            <div>
-              <h2>Key Exchange &amp; Forward Secrecy</h2>
-              <p className="section__sub">
-                Shared Secret vs. Secret Key, why static RSA fails Forward
-                Secrecy, and worked Diffie-Hellman modular exponentiation.
-              </p>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="mental-card">
-              <div className="mm-title">
-                Mental mode: Agreeing on a Secret in Public
-              </div>
-              <div className="mm-tree">
-                <div className="mm-tree-head">
-                  Key Exchange{" "}
-                  <span>
-                    · so both sides can use fast symmetric crypto without sending a key
-                  </span>
-                </div>
-                <div className="mm-root">
-                  <div className="mm-node-term">
-                    Key Exchange → Shared Secret → PRF → Session Keys
-                  </div>
-                  <div className="mm-node-desc">
-                    raw agreed seed feeds HKDF to mint symmetric keys
-                  </div>
-                </div>
-                <div className="mm-children">
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      Static RSA Key Exchange (Legacy)
-                    </div>
-                    <div className="mm-node-desc">
-                      no Forward Secrecy — stolen Private Key decrypts past
-                      recordings
-                    </div>
-                  </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      Ephemeral Diffie-Hellman (DHE / ECDHE)
-                    </div>
-                    <div className="mm-node-desc">
-                      Forward Secrecy — temporary exponents purged from RAM
-                      immediately
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mm-rows">
-                <div className="mm-row">
-                  <div className="mm-row-label">Shared rule</div>
-                  <div className="mm-row-strong">
-                    Forward secrecy requires ephemeral private values that never
-                    touch disk and are erased from RAM right after computing the
-                    shared secret.
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Memory hook</div>
-                  <div className="mm-row-strong">
-                    &quot;Never transmit the secret; compute it on both sides
-                    and burn the scratchpad.&quot;
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Plain talk</div>
-                  <div className="mm-row-plain">
-                    TLS 1.3 banned static RSA key exchange so a future server
-                    compromise cannot unlock years of previously recorded
-                    traffic.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 5.1 & 5.2 */}
-            <div id="sec-5-1" className="grid-2">
-              <div className="card">
-                <h3>5.1–5.2 Key Exchange &amp; Static RSA Limitations</h3>
-                <p>
-                  A <strong>Shared Secret</strong> is the raw value produced by
-                  a key exchange; <strong>Secret Keys</strong> are the symmetric
-                  keys derived from it via a PRF. In legacy{" "}
-                  <strong>RSA Key Exchange</strong>, the client encrypts a
-                  random seed with the server&apos;s static RSA Public Key. If
-                  that long-term Private Key leaks years later, an attacker who
-                  recorded past handshakes can decrypt every archived session (
-                  <em>Harvest Now, Decrypt Later</em>).
-                </p>
-              </div>
-
-              <div className="callout">
-                <div className="callout__label">
-                  5.3 Intuition · Why Addition Fails
-                </div>
-                <h3>Diffie-Hellman Addition Analogy</h3>
-                <div className="math-box">{`Public base = 27\nAlice picks 11 → sends 27 + 11 = 38\nBob   picks 35 → sends 27 + 35 = 62\nBoth compute: 62 + 11 = 73 and 38 + 35 = 73`}</div>
-                <p style={{ marginTop: 8 }}>
-                  Addition is trivially reversed by Eve (
-                  <code>38 + 62 − 27 = 73</code>). Real DH uses{" "}
-                  <strong>Modular Exponentiation</strong>: both{" "}
-                  <code>81 mod 6 = 3</code> and <code>59,049 mod 6 = 3</code>{" "}
-                  leave remainder <code>3</code>, hiding the exponent.
-                </p>
-              </div>
-            </div>
-
-            {/* Worked Real DH Math + SVG */}
-            <div id="sec-5-3" className="card">
-              <h3>
-                Worked Real Diffie-Hellman Exchange (<code>p = 13, g = 6</code>)
-              </h3>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <DiffieHellmanDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 5.1 — Alice and Bob compute S = 3 independently and purge
-                ephemeral exponents from RAM for Forward Secrecy.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 6: ELLIPTIC CURVE & POST-QUANTUM CRYPTOGRAPHY */}
-        <section id="sec-6" className="section">
-          <div className="section__head">
-            <div className="section__num">06</div>
-            <div>
-              <h2>Elliptic Curve &amp; Post-Quantum Cryptography</h2>
-              <p className="section__sub">
-                Point arithmetic on elliptic curves, key-size equivalence, Shor
-                vs. Grover, and NIST post-quantum standards.
-              </p>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="mental-card">
-              <div className="mm-title">
-                Mental mode: Upgrading the Math Engine
-              </div>
-              <div className="mm-tree">
-                <div className="mm-tree-head">
-                  Asymmetric Math Engines{" "}
-                  <span>· same roles, stronger foundations</span>
-                </div>
-                <div className="mm-root">
-                  <div className="mm-node-term">Underlying Hard Problem</div>
-                  <div className="mm-node-desc">
-                    curve points replace large integers today; lattices are next
-                  </div>
-                </div>
-                <div className="mm-children">
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      ECC (ECDSA, ECDH, Ed25519, X25519)
-                    </div>
-                    <div className="mm-node-desc">
-                      256-bit keys match 3072-bit RSA; ECRSA is unused
-                    </div>
-                  </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">
-                      Post-Quantum (ML-KEM, ML-DSA, SLH-DSA)
-                    </div>
-                    <div className="mm-node-desc">
-                      NIST standards resisting Shor&apos;s quantum algorithm
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mm-rows">
-                <div className="mm-row">
-                  <div className="mm-row-label">Shared rule</div>
-                  <div className="mm-row-strong">
-                    ECC shrinks keys today; hybrid X25519 + ML-KEM protects key
-                    exchanges against future quantum computers.
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Memory hook</div>
-                  <div className="mm-row-strong">
-                    &quot;Shor breaks RSA/ECC; Grover only halves AES.&quot;
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Plain talk</div>
-                  <div className="mm-row-plain">
-                    Elliptic Curve Cryptography runs the same signature and
-                    key-exchange roles on (x, y) curve points instead of giant
-                    integers, cutting key sizes by 12×.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 6.1 ECC + SVG + Table */}
-            <div id="sec-6-1" className="card">
-              <h3>
-                6.1 Elliptic Curve Cryptography (<code>y² = x³ + ax + b</code>)
-              </h3>
-              <p>
-                ECC replaces positive-integer math with{" "}
-                <strong>(x, y) points</strong> on a named curve (e.g.,{" "}
-                <code>Curve25519</code> or <code>P-256</code>). Point addition
-                combines <code>P + Q = R</code>; repeating it <code>k</code>{" "}
-                times is fast, but recovering private scalar <code>k</code> from
-                public point <code>P</code> is infeasible. <code>ECDSA</code>,{" "}
-                <code>ECDH</code>, <code>Ed25519</code>, and <code>X25519</code>{" "}
-                are modern defaults; <code>ECRSA</code> offers no advantage over
-                standard RSA and is unused.
-              </p>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap" style={{ marginBottom: 16 }}>
-                <EllipticCurveDiagram />
-              </div>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Security Level</th>
-                      <th>Symmetric</th>
-                      <th>ECC Key</th>
-                      <th>RSA / DH Key</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <strong>128-bit</strong>
-                      </td>
-                      <td className="num">
-                        <code>AES-128</code>
-                      </td>
-                      <td className="num">
-                        <code>256-bit</code> (X25519 / P-256)
-                      </td>
-                      <td className="num">
-                        <code>3072-bit</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>192-bit</strong>
-                      </td>
-                      <td className="num">
-                        <code>AES-192</code>
-                      </td>
-                      <td className="num">
-                        <code>384-bit</code> (P-384)
-                      </td>
-                      <td className="num">
-                        <code>7680-bit</code>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <strong>256-bit</strong>
-                      </td>
-                      <td className="num">
-                        <code>AES-256</code>
-                      </td>
-                      <td className="num">
-                        <code>512-bit</code> (P-521)
-                      </td>
-                      <td className="num">
-                        <code>15360-bit</code>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* 6.2 Post-Quantum Cryptography */}
-            <div id="sec-6-2" className="card">
-              <h3>6.2 Post-Quantum Cryptography (PQC)</h3>
-              <ul>
-                <li>
-                  <strong>Shor&apos;s vs. Grover&apos;s Algorithm:</strong>{" "}
-                  <strong>Shor&apos;s algorithm</strong> breaks RSA, DH, DSA,
-                  ECDSA, and ECDH in polynomial time.{" "}
-                  <strong>Grover&apos;s algorithm</strong> only halves
-                  symmetric/hash bits, so <code>AES-256</code> and{" "}
-                  <code>SHA-256/384</code> remain safe.
-                </li>
-                <li>
-                  <strong>NIST Standards:</strong> <code>ML-KEM</code> (Kyber,
-                  FIPS 203) for key encapsulation, <code>ML-DSA</code>{" "}
-                  (Dilithium, FIPS 204) for lattice signatures, and{" "}
-                  <code>SLH-DSA</code> (SPHINCS+, FIPS 205) for stateless
-                  hash-based signatures.
-                </li>
-                <li>
-                  <strong>Hybrid Key Exchange:</strong> Deploying{" "}
-                  <code>X25519 + ML-KEM-768</code> protects traffic even if
-                  either classical ECC or lattice math is later weakened.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 7: PKI, CERTIFICATES & TLS 1.3 */}
-        <section id="sec-7" className="section">
-          <div className="section__head">
-            <div className="section__num">07</div>
-            <div>
-              <h2>PKI, Certificates &amp; TLS 1.3</h2>
-              <p className="section__sub">
-                Closing the active MITM gap with X.509 trust chains, revocation,
-                and the end-to-end TLS 1.3 1-RTT handshake.
-              </p>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="mental-card">
-              <div className="mm-title">
-                Mental mode: Passports &amp; Verified Tunnels
-              </div>
-              <div className="mm-tree">
-                <div className="mm-tree-head">
-                  PKI &amp; TLS 1.3{" "}
-                  <span>· proving identity before locking the channel</span>
-                </div>
-                <div className="mm-root">
-                  <div className="mm-node-term">
-                    Public Key (Face) + X.509 Certificate (Passport) + CA
-                    (Issuer)
-                  </div>
-                  <div className="mm-node-desc">
-                    binds a domain name to a real public key via signed trust
-                    chains
-                  </div>
-                </div>
-                <div className="mm-children">
-                  <div className="mm-node">
-                    <div className="mm-node-term">Trust Chain</div>
-                    <div className="mm-node-desc">
-                      Root CA (OS trust store) → Intermediate CA → Leaf Server
-                      Cert
-                    </div>
-                  </div>
-                  <div className="mm-node">
-                    <div className="mm-node-term">TLS 1.3 (1-RTT)</div>
-                    <div className="mm-node-desc">
-                      ECDHE/ML-KEM → Cert + Signature → HKDF → AES-GCM /
-                      ChaCha20
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mm-rows">
-                <div className="mm-row">
-                  <div className="mm-row-label">Shared rule</div>
-                  <div className="mm-row-strong">
-                    Diffie-Hellman stops passive eavesdroppers; PKI certificates
-                    and signatures stop active man-in-the-middle impersonation.
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Memory hook</div>
-                  <div className="mm-row-strong">
-                    &quot;Check the passport, verify the signature, derive the
-                    keys, stream with AEAD.&quot;
-                  </div>
-                </div>
-                <div className="mm-row">
-                  <div className="mm-row-label">Plain talk</div>
-                  <div className="mm-row-plain">
-                    Your browser verifies that the server&apos;s certificate
-                    chains to a built-in Root CA, is not expired or revoked, and
-                    matches the server&apos;s live signature over the handshake.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 7.1 PKI & Trust Chain */}
-            <div id="sec-7-1" className="card">
-              <h3>7.1 Closing the MITM Gap with PKI &amp; X.509 Certificates</h3>
-              <p>
-                An <strong>X.509 Certificate</strong> binds a domain name (SAN),
-                Server Public Key, validity window, and Issuer signature.
-                Revocation is handled via <code>CRL</code>,{" "}
-                <strong>OCSP Stapling</strong>, and short-lived automated
-                certificates.
-              </p>
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <TrustChainDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 7.1 — Three-tier X.509 Chain of Trust from pre-installed
-                Root CA to Leaf Server Certificate.
-              </div>
-            </div>
-
-            {/* 7.2 End-to-End TLS 1.3 */}
-            <div id="sec-7-2" className="card">
-              <h3>7.2 End-to-End TLS 1.3 (1-RTT) Handshake</h3>
-              <ol>
-                <li>
-                  <strong>ECDHE / ML-KEM Key Share:</strong> Client and server
-                  exchange ephemeral public values in 1 round trip to compute a
-                  forward-secret Shared Secret.
-                </li>
-                <li>
-                  <strong>Certificate + Signature Verification:</strong> Server
-                  sends its encrypted X.509 chain and signs the{" "}
-                  <code>SHA-256</code> transcript hash with its Private Key (
-                  <code>ECDSA</code> / <code>Ed25519</code> /{" "}
-                  <code>RSA-PSS</code>).
-                </li>
-                <li>
-                  <strong>HKDF Key Schedule:</strong> Both peers expand the
-                  Shared Secret into directional traffic keys and verify
-                  handshake integrity with <code>HMAC</code>.
-                </li>
-                <li>
-                  <strong>Bulk AEAD Records:</strong> Application data streams
-                  at wire speed under <code>AES-256-GCM</code> or{" "}
-                  <code>ChaCha20-Poly1305</code>.
-                </li>
-              </ol>
-
-              <div className="scroll-hint">← Swipe to scroll →</div>
-              <div className="diagram-wrap">
-                <TlsHandshakeDiagram />
-              </div>
-              <div className="diagram-caption">
-                Figure 7.2 — How TLS 1.3 combines key exchange, PKI signatures,
-                HKDF, and AEAD into a 1-RTT handshake.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 8: PRODUCTION QUICK-PICK DEFAULTS */}
-        <section id="sec-8" className="section">
-          <div className="section__head">
-            <div className="section__num">08</div>
-            <div>
-              <h2>Production Defaults</h2>
-              <p className="section__sub">
-                Which algorithm and settings to use for each job.
-              </p>
-            </div>
-          </div>
-
-          <div className="scroll-hint">← Swipe to scroll →</div>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Task</th>
-                    <th>Modern Default</th>
-                    <th>Legacy / Deprecated</th>
-                    <th>Key Notes</th>
+            <div className="scroll-hint">← Swipe to scroll →</div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Modern default</th>
+                    <th>Legacy / deprecated</th>
+                    <th>Key notes</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2070,7 +2090,7 @@ export function CryptographyHandbook() {
                     </td>
                     <td>AES-ECB, DES, 3DES, RC4</td>
                     <td>
-                      <span className="tag tag--good">AEAD Default</span> Never
+                      <span className="tag tag--good">AEAD default</span> Never
                       reuse a nonce.
                     </td>
                   </tr>
@@ -2112,7 +2132,7 @@ export function CryptographyHandbook() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>Digital Signatures</strong>
+                      <strong>Digital signatures</strong>
                     </td>
                     <td>
                       <code>Ed25519</code>, <code>ECDSA (P-256)</code>,{" "}
@@ -2133,7 +2153,7 @@ export function CryptographyHandbook() {
                     <td>Static RSA, 1024-bit DH</td>
                     <td>
                       <span className="tag tag--good">Ephemeral</span> Required
-                      for Forward Secrecy.
+                      for forward secrecy.
                     </td>
                   </tr>
                   <tr>
@@ -2143,80 +2163,89 @@ export function CryptographyHandbook() {
                     <td>
                       <code>X25519+ML-KEM-768</code>, <code>ML-DSA</code>
                     </td>
-                  <td>Unvetted schemes</td>
-                  <td>Defends against Harvest Now, Decrypt Later.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* SECTION 9: PRODUCTION SECURITY CHECKLIST */}
-        <section id="sec-9" className="section">
-          <div className="section__head">
-            <div className="section__num">09</div>
-            <div>
-              <h2>Production Security Checklist</h2>
-              <p className="section__sub">
-                Checks to run before shipping code that uses cryptography.
-              </p>
+                    <td>Unvetted schemes</td>
+                    <td>Defends against harvest now, decrypt later.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </div>
+          </section>
 
-          <div className="checklist-panel">
-            <h3>What to Check</h3>
-            <ul className="checklist-panel__grid">
-              <li>
-                <strong>1. Use dedicated password KDFs instead of SHA-256</strong>
-                GPUs compute billions of fast hashes per second. Always use{" "}
-                <code>Argon2id</code>, <code>scrypt</code>, or{" "}
-                <code>bcrypt</code> with a unique random salt.
-              </li>
-              <li>
-                <strong>
-                  2. Treat Base64 and standard JWTs as encoded, not encrypted
-                </strong>
-                Encoding is publicly reversible. Standard JWTs (JWS) only prove
-                integrity. Use <code>JWE</code> or server-side sessions for
-                secrets.
-              </li>
-              <li>
-                <strong>3. Guarantee unique nonces for GCM and ChaCha20</strong>
-                Reusing a nonce with the same key leaks plaintext XORs and in
-                GCM exposes the internal authentication key for forgery.
-              </li>
-              <li>
-                <strong>4. Prefer authenticated modes over AES-ECB</strong>
-                ECB encrypts identical plaintext blocks into identical
-                ciphertext blocks, leaving structural patterns visible.
-              </li>
-              <li>
-                <strong>5. Use AEAD or Encrypt-then-MAC</strong>
-                MAC-then-Encrypt enables padding-oracle attacks. Always use{" "}
-                <code>AEAD</code> (or strictly{" "}
-                <strong>Encrypt-then-MAC</strong> if combining manually).
-              </li>
-              <li>
-                <strong>6. Prefer ephemeral key exchange over static RSA</strong>
-                Static RSA lacks Forward Secrecy: if the server&apos;s Private
-                Key leaks later, previously recorded sessions can be decrypted.
-              </li>
-              <li>
-                <strong>
-                  7. Use deterministic nonces (RFC 6979) or Ed25519 for
-                  signatures
-                </strong>
-                Reusing per-signature nonce <code>k</code> across two DSA/ECDSA
-                signatures leaks the Private Key algebraically.
-              </li>
-              <li>
-                <strong>8. Rely on audited cryptographic libraries</strong>
-                Use vetted, misuse-resistant libraries (libsodium, Tink,
-                OpenSSL/BoringSSL, Go <code>crypto/*</code>) and OS CSPRNGs.
-              </li>
-            </ul>
-          </div>
-        </section>
+          {/* SECTION 9: PRODUCTION SECURITY CHECKLIST */}
+          <section id="sec-9" className="section">
+            <div className="section__head">
+              <div className="section__num">09</div>
+              <div>
+                <h2>Production security checklist</h2>
+                <p className="section__sub">
+                  Checks to run before shipping code that uses cryptography.
+                </p>
+              </div>
+            </div>
+
+            <div className="checklist-panel">
+              <h3>What to check</h3>
+              <ul className="checklist-panel__grid">
+                <li>
+                  <strong>
+                    1. Use dedicated password KDFs instead of SHA-256
+                  </strong>
+                  GPUs compute billions of fast hashes per second. Always use{" "}
+                  <code>Argon2id</code>, <code>scrypt</code>, or{" "}
+                  <code>bcrypt</code> with a unique random salt.
+                </li>
+                <li>
+                  <strong>
+                    2. Treat Base64 and standard JWTs as encoded, not encrypted
+                  </strong>
+                  Encoding is publicly reversible. Standard JWTs (JWS) only
+                  prove integrity. Use <code>JWE</code> or server-side sessions
+                  for secrets.
+                </li>
+                <li>
+                  <strong>
+                    3. Guarantee unique nonces for GCM and ChaCha20
+                  </strong>
+                  Reusing a nonce with the same key leaks plaintext XORs. In
+                  GCM, it also exposes the internal authentication key, so
+                  attackers can forge messages.
+                </li>
+                <li>
+                  <strong>4. Prefer authenticated modes over AES-ECB</strong>
+                  ECB encrypts identical plaintext blocks into identical
+                  ciphertext blocks, leaving structural patterns visible.
+                </li>
+                <li>
+                  <strong>5. Use AEAD or Encrypt-then-MAC</strong>
+                  MAC-then-Encrypt enables padding-oracle attacks. Always use{" "}
+                  <code>AEAD</code> (or strictly{" "}
+                  <strong>Encrypt-then-MAC</strong> if combining manually).
+                </li>
+                <li>
+                  <strong>
+                    6. Prefer ephemeral key exchange over static RSA
+                  </strong>
+                  Static RSA lacks forward secrecy: if the server&apos;s private
+                  key leaks later, previously recorded sessions can be
+                  decrypted.
+                </li>
+                <li>
+                  <strong>
+                    7. Use deterministic nonces (RFC 6979) or Ed25519 for
+                    signatures
+                  </strong>
+                  Reusing per-signature nonce <code>k</code> across two DSA or
+                  ECDSA signatures leaks the private key algebraically.
+                </li>
+                <li>
+                  <strong>8. Rely on audited cryptographic libraries</strong>
+                  Use vetted, misuse-resistant libraries (libsodium, Tink,
+                  OpenSSL or BoringSSL, Go <code>crypto/*</code>) and OS
+                  CSPRNGs.
+                </li>
+              </ul>
+            </div>
+          </section>
         </div>
 
         {/* SUMMARY */}
@@ -2227,8 +2256,8 @@ export function CryptographyHandbook() {
             goals: [
               ["Confidentiality", "Only the right people can read it."],
               ["Integrity", "Nobody can change it without being noticed."],
-              ["Authenticity", "You know who it came from."],
-              ["Non-repudiation", "The sender can't deny it later."],
+              ["Authentication", "You know who it came from."],
+              ["Non-repudiation", "The sender cannot deny it later."],
             ],
             ideasTitle: "The ideas behind it",
             ideas: [
@@ -2236,164 +2265,83 @@ export function CryptographyHandbook() {
                 icon: "fingerprint",
                 name: "Hash",
                 text: "Turns any data into a short, fixed-size fingerprint. There is no way back to the data.",
-                but: "anyone can make one, so it doesn't prove who did.",
+                but: "anyone can make one, so it does not prove who did.",
               },
               {
                 icon: "key",
                 name: "Shared key",
-                text: "One key locks and unlocks. Fast enough for any amount of data.",
+                text: "One key locks and unlocks. It is fast enough for any amount of data.",
                 but: "how do both sides get the same key?",
               },
               {
                 icon: "halves",
                 name: "Key pair",
-                text: "A public key to give away, a private key to keep. Strangers can now agree on a shared key.",
+                text: "A public key to give away and a private key to keep. Strangers can now agree on a shared key.",
                 but: "whose public key is it, really?",
               },
               {
                 icon: "certificate",
                 name: "Certificate",
-                text: "An authority you already trust signs “this key belongs to this name”.",
-                but: "it only helps if your side really checks it.",
+                text: 'An authority you already trust signs "this key belongs to this name".',
+                but: "it only helps if your side checks it.",
               },
             ],
           }}
-          parts={[
+          topicsTitle="How cryptography works"
+          topics={[
             {
-              name: "A shared secret",
-              text: "Each side makes a throwaway key pair, sends the public half and keeps the private half. Combining the two gives both sides the same secret.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "both",
-              sent: ["halves", "public halves"],
-              practice: {
-                idea: "Turn on TLS 1.3 with X25519MLKEM768",
-                why: "A stolen server key can't open recorded traffic, and neither can a future quantum computer.",
-                names: "nginx: ssl_ecdh_curve X25519MLKEM768:X25519",
-              },
-              pitfall: {
-                idea: "Keeping RSA key exchange on for old clients",
-                why: "Someone can record traffic today and decrypt all of it on the day your server key leaks.",
-                names: "TLS_RSA_WITH_* cipher suites",
-              },
-              real: {
-                title: "Inside the first message",
-                lines: [
-                  {
-                    code: ["group        ", "X25519MLKEM768"],
-                    means: "Two key exchanges combined: X25519 and ML-KEM-768.",
-                  },
-                  {
-                    code: ["public half  ", "ZVKVGOiukJ+oaK96GbyOH+n+p0XspIi8ilii+NbqvSc="],
-                    means: "The X25519 part, 32 bytes. Safe for anyone to see.",
-                  },
-                ],
-              },
+              title: "Encoding, hashing, and encryption",
+              summary:
+                "Only encryption hides data, and only a key proves who sent it.",
+              points: [
+                "A hash is deterministic and one-way, so changing one bit scrambles the digest. Short or predictable inputs can still be guessed.",
+                "Keep the key secret, not the algorithm. Each extra key bit doubles brute-force work.",
+              ],
             },
             {
-              name: "Separate keys",
-              text: "The secret is not used directly. Each side turns it into separate keys, one for each direction.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "none",
-              sent: ["keys", "nothing is sent"],
-              practice: {
-                idea: "Give every derived key its own label",
-                why: "The same secret with another label gives an unrelated key, so one leaked key doesn't expose the rest.",
-                names: "HKDF(secret, info = \"orders:encrypt:v1\")",
-              },
-              pitfall: {
-                idea: "Using a password or raw secret as the AES key",
-                why: "Passwords can be guessed, and a raw shared secret isn't evenly random. Derive the key first.",
-                names: "Argon2id for passwords, HKDF for shared secrets",
-              },
-              real: {
-                title: "The two keys both sides end up with",
-                lines: [
-                  {
-                    code: ["\"c ap traffic\"  ", "J/PZByPYntbIvnmkrazyfvf9r/7HlbkUn+ww63zFp6s="],
-                    means: "Label for what you send.",
-                  },
-                  {
-                    code: ["\"s ap traffic\"  ", "q/yyMU2HPo6soNXxu1NaUFy8mbqd945D9myRP4meoHI="],
-                    means: "Label for what the server sends.",
-                  },
-                ],
-              },
+              title: "Symmetric encryption and key derivation",
+              summary:
+                "One shared secret key encrypts bulk data fast, detects tampering, and derives separate keys.",
+              points: [
+                "Use authenticated encryption such as AES-256-GCM or ChaCha20-Poly1305, and never reuse a nonce with the same key.",
+                "Expand shared secrets into labeled keys with HKDF. Hash passwords with slow, salted Argon2id.",
+              ],
             },
             {
-              name: "Proof of identity",
-              text: "The server sends a certificate that ties its name to its public key. It then signs the conversation so far to prove it holds the private key.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "back",
-              sent: ["certificate", "certificate + signature"],
-              practice: {
-                idea: "Renew certificates automatically",
-                why: "A stolen key is only useful until its certificate expires, and nobody has to remember the date.",
-                names: "ACME (certbot, cert-manager), 90 days or less",
-              },
-              pitfall: {
-                idea: "Turning off verification to fix an error",
-                why: "Now anyone on the network can pose as the server. Add your internal CA to the trust store instead.",
-                names: "verify=False, rejectUnauthorized: false, curl -k",
-              },
-              real: {
-                title: "Inside the server's reply",
-                lines: [
-                  {
-                    code: ["issued to  ", "api.northbank.test"],
-                    means: "Must match the address you asked for.",
-                  },
-                  {
-                    code: ["issued by  ", "Let's Encrypt"],
-                    means: "Must lead to an authority your device already trusts.",
-                  },
-                  {
-                    code: ["signature  ", "ecdsa_secp256r1_sha256"],
-                    means: "Signs this conversation, so a copied certificate is no use.",
-                  },
-                ],
-              },
+              title: "Asymmetric cryptography and signatures",
+              summary:
+                "A public and private key pair lets strangers verify authorship and wrap keys without sharing a secret first.",
+              points: [
+                "Asymmetric math is slow, so systems use it to protect keys and hashes instead of bulk payloads.",
+                "Only digital signatures give non-repudiation because only the private-key holder can create them.",
+              ],
             },
             {
-              name: "Protected data",
-              text: "Each message is encrypted with a shared key and gets a tag. Change one bit and the tag no longer matches, so the message is rejected.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "both",
-              sent: ["lock", "encrypted + tag"],
-              practice: {
-                idea: "Use AES-GCM with a new nonce per message",
-                why: "One call hides the message and detects any change.",
-                names: "nonce = randomBytes(12), stored with the ciphertext",
-              },
-              pitfall: {
-                idea: "Using the same nonce twice with one key",
-                why: "An attacker can compare the two messages and forge new ones.",
-                names: "Hard-coded IV, counter that resets on restart",
-              },
-              real: {
-                title: "Inside one protected message",
-                lines: [
-                  {
-                    code: ["message     ", "{\"pay\":50,\"to\":\"Dara\"}"],
-                    means: "What you send. It never travels like this.",
-                  },
-                  {
-                    code: ["nonce       ", "eL2nMJZrgW3DuEam"],
-                    means: "12 bytes, never used again with this key.",
-                  },
-                  {
-                    code: ["ciphertext  ", "k3LWZ2NzHXCAwvNmfO124pgSB0unjQ=="],
-                    means: "The message, encrypted with your sending key.",
-                  },
-                  {
-                    code: ["tag         ", "T+U9RSFQ/cgS3cT18HR6TQ=="],
-                    means: "Change one bit above and this no longer matches.",
-                  },
-                ],
-              },
+              title: "Key exchange and forward secrecy",
+              summary:
+                "Two sides can agree on a shared secret over an open network without sending it.",
+              points: [
+                "Diffie-Hellman lets each side combine its own private key with the other side's public key to reach the same secret.",
+                "Throwaway keys per session give forward secrecy, so a leaked server key cannot open recorded traffic.",
+              ],
+            },
+            {
+              title: "Certificates and TLS 1.3",
+              summary:
+                "Key exchange stops eavesdroppers, while certificates and signatures stop impersonators.",
+              points: [
+                "An X.509 certificate ties a domain name to a public key, signed by a certificate authority chain your device trusts.",
+                "In TLS 1.3, the server signs the handshake to prove it holds the private key, then both sides switch to AEAD in one round trip.",
+              ],
+            },
+            {
+              title: "Elliptic curves and post-quantum readiness",
+              summary:
+                "Modern curves shrink keys, and hybrid key exchange defends recorded traffic against future quantum computers.",
+              points: [
+                "Elliptic curves such as X25519 and P-256 match RSA security with much smaller keys and faster handshakes.",
+                "Deploy hybrid X25519 and ML-KEM-768 now to stop recorded traffic from being decrypted later, and plan for ML-DSA signatures.",
+              ],
             },
           ]}
           changes={[
@@ -2407,7 +2355,7 @@ export function CryptographyHandbook() {
               job: "Encrypting",
               before: "RC4, 3DES, AES-CBC",
               now: "AES-GCM, ChaCha20-Poly1305",
-              why: "Hiding data wasn't enough. Changes must be caught too.",
+              why: "Hiding data was not enough. Changes must be caught too.",
             },
             {
               job: "Hashing",
@@ -2419,7 +2367,7 @@ export function CryptographyHandbook() {
               job: "Signing",
               before: "RSA PKCS#1 v1.5, DSA",
               now: "Ed25519, ECDSA, RSA-PSS",
-              why: "Smaller keys, and fewer ways to check them wrongly.",
+              why: "Smaller keys and fewer ways to check them wrongly.",
             },
             {
               job: "Storing passwords",
@@ -2442,7 +2390,7 @@ export function CryptographyHandbook() {
               "Key",
               "Confidentiality",
               "Integrity",
-              "Authenticity",
+              "Authentication",
               "Examples",
             ],
             rows: [
@@ -2457,7 +2405,7 @@ export function CryptographyHandbook() {
               ],
               [
                 "Hash",
-                "A fingerprint you can't reverse",
+                "A fingerprint you cannot reverse",
                 "None",
                 "No",
                 "Only accidents",
@@ -2497,15 +2445,21 @@ export function CryptographyHandbook() {
             {
               title: "Which key goes first",
               rows: [
-                ["To encrypt", "The public key locks, the private key opens."],
-                ["To sign", "The private key signs, the public key checks."],
+                [
+                  "To encrypt",
+                  "The public key locks, and the private key opens.",
+                ],
+                [
+                  "To sign",
+                  "The private key signs, and the public key checks.",
+                ],
                 [
                   "To agree",
                   "Both sides use their own private key and the other's public key.",
                 ],
                 [
                   "Shared key",
-                  "One key does both jobs. Fast, so it carries the data.",
+                  "One key does both jobs. It is fast, so it carries the data.",
                 ],
               ],
             },
@@ -2516,18 +2470,21 @@ export function CryptographyHandbook() {
                   "Salt",
                   "Public, one per user. Equal passwords get different hashes.",
                 ],
-                ["Nonce / IV", "Public, new for every message."],
+                ["Nonce and IV", "Public, new for every message."],
                 ["Pepper", "Secret, kept outside the database."],
-                ["Password hash", "Slow on purpose: Argon2id, scrypt, bcrypt."],
+                [
+                  "Password hash",
+                  "Slow on purpose: Argon2id, scrypt, and bcrypt.",
+                ],
               ],
             },
             {
-              title: "How strong is it",
+              title: "Key strength",
               rows: [
-                ["128-bit", "AES-128 = P-256 = RSA 3072"],
-                ["256-bit", "AES-256 = P-521 = RSA 15360"],
+                ["128-bit", "Matches AES-128, P-256, and RSA 3072."],
+                ["256-bit", "Matches AES-256, P-521, and RSA 15360."],
                 ["Collisions", "SHA-256 gives 128 bits, half its size."],
-                ["Quantum", "Breaks RSA and ECC. Only halves AES, so use 256-bit."],
+                ["Quantum", "Breaks RSA and ECC. Halves AES, so use 256-bit."],
               ],
             },
           ]}
@@ -2535,7 +2492,7 @@ export function CryptographyHandbook() {
             "Store passwords as plain SHA-256",
             "Treat Base64 or a signed JWT as encrypted",
             "Encrypt with ECB, or with CBC and no MAC",
-            "Write your own crypto (use libsodium)",
+            "Write your own cryptography instead of using an audited library",
           ]}
           takeaway="Key pairs let strangers agree on a secret and prove who they are. A fast shared key does the rest. Real failures usually come from a missing check or a reused value, not from a broken algorithm."
         />

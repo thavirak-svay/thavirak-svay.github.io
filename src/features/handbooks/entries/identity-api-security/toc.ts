@@ -29,8 +29,8 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-1",
     number: "01",
-    label: "Identity, Federation & Trust Boundaries",
-    shortLabel: "Identity & Trust",
+    label: "Identity, federation & trust boundaries",
+    shortLabel: "Identity & trust",
     level: 2,
     keywords: [
       "authn",
@@ -48,7 +48,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-1-1",
-    label: "1.1 Authentication vs. Authorization vs. Delegation",
+    label: "1.1 Authentication vs. authorization vs. delegation",
     level: 3,
     keywords: [
       "authn",
@@ -63,7 +63,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-1-2",
-    label: "1.2 Core Actors & Protocol Comparison",
+    label: "1.2 Core actors & protocol comparison",
     level: 3,
     keywords: [
       "idp",
@@ -80,7 +80,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-2",
     number: "02",
-    label: "OAuth 2.0 Grant Flows",
+    label: "OAuth 2.0 grant flows",
     shortLabel: "OAuth 2.0",
     level: 2,
     keywords: [
@@ -97,7 +97,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-2-1",
-    label: "2.1 Authorization Code + PKCE Walkthrough",
+    label: "2.1 Authorization code + PKCE walkthrough",
     level: 3,
     keywords: [
       "pkce",
@@ -111,7 +111,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-2-2",
-    label: "2.2 Choosing a Grant & Retiring Old Ones",
+    label: "2.2 Choosing a grant & retiring old ones",
     level: 3,
     keywords: [
       "client credentials",
@@ -126,7 +126,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-3",
     number: "03",
-    label: "OpenID Connect (OIDC) & Single Sign-On (SSO)",
+    label: "OpenID Connect (OIDC) & single sign-on (SSO)",
     shortLabel: "OIDC & SSO",
     level: 2,
     keywords: [
@@ -143,7 +143,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-3-1",
-    label: "3.1 ID Token vs. Access Token vs. UserInfo",
+    label: "3.1 ID token vs. access token vs. UserInfo",
     level: 3,
     keywords: [
       "id_token",
@@ -157,7 +157,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-3-2",
-    label: "3.2 SSO Session Architecture & Logout Flows",
+    label: "3.2 SSO sessions, the BFF pattern & logout",
     level: 3,
     keywords: [
       "sso",
@@ -173,8 +173,8 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-4",
     number: "04",
-    label: "JWT, JWS, JWE & Token Architecture",
-    shortLabel: "JWT & Tokens",
+    label: "JWT, JWS, JWE & token architecture",
+    shortLabel: "JWT & tokens",
     level: 2,
     keywords: [
       "jwt",
@@ -191,7 +191,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-4-1",
-    label: "4.1 JWT Anatomy, Claims & Verification Pipeline",
+    label: "4.1 JWT anatomy, claims & verification pipeline",
     level: 3,
     keywords: [
       "header",
@@ -211,7 +211,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-4-2",
-    label: "4.2 JWT vs. Opaque Tokens & JWE",
+    label: "4.2 JWT vs. opaque tokens & the phantom token pattern",
     level: 3,
     keywords: [
       "self-contained",
@@ -228,7 +228,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-5",
     number: "05",
-    label: "WSO2 Identity Server (IS) Architecture",
+    label: "WSO2 Identity Server (IS) architecture",
     shortLabel: "WSO2 IS",
     level: 2,
     keywords: [
@@ -246,7 +246,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-5-1",
-    label: "5.1 Apps, IdPs, User Stores & Claims",
+    label: "5.1 Apps, IdPs, user stores & claims",
     level: 3,
     keywords: [
       "resident idp",
@@ -262,7 +262,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-5-2",
-    label: "5.2 Adaptive Authentication, MFA & Token Issuance",
+    label: "5.2 Multi-step & adaptive authentication",
     level: 3,
     keywords: [
       "adaptive authentication",
@@ -279,7 +279,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-6",
     number: "06",
-    label: "WSO2 API Manager (APIM) Architecture",
+    label: "WSO2 API Manager (APIM) architecture",
     shortLabel: "WSO2 APIM",
     level: 2,
     keywords: [
@@ -298,7 +298,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-6-1",
-    label: "6.1 Control Plane vs. Data Plane Components",
+    label: "6.1 Control plane vs. data plane components",
     level: 3,
     keywords: [
       "publisher",
@@ -312,7 +312,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-6-2",
-    label: "6.2 Gateway Enforcement, Mediation & Backend JWT",
+    label: "6.2 Gateway enforcement, mediation & backend JWT",
     level: 3,
     keywords: [
       "x-jwt-assertion",
@@ -327,8 +327,8 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-7",
     number: "07",
-    label: "End-to-End Flow: Client → IS → APIM → Microservices",
-    shortLabel: "End-to-End Flow",
+    label: "End-to-end flow: client → IS → APIM → microservices",
+    shortLabel: "End-to-end flow",
     level: 2,
     keywords: [
       "end-to-end",
@@ -344,7 +344,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-7-1",
-    label: "7.1 WSO2 IS as Key Manager & Request Sequence",
+    label: "7.1 WSO2 IS as Key Manager & full request sequence",
     level: 3,
     keywords: [
       "key manager",
@@ -358,7 +358,7 @@ export const IDENTITY_API_TOC: TocItem[] = [
   },
   {
     id: "sec-7-2",
-    label: "7.2 Sender-Constrained Tokens, mTLS & Device Attestation",
+    label: "7.2 Sender-constrained tokens & device attestation",
     level: 3,
     keywords: [
       "mtls",
@@ -375,8 +375,8 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-8",
     number: "08",
-    label: "Production Defaults",
-    shortLabel: "Production Defaults",
+    label: "Production defaults",
+    shortLabel: "Production defaults",
     level: 2,
     keywords: [
       "defaults",
@@ -393,8 +393,8 @@ export const IDENTITY_API_TOC: TocItem[] = [
   {
     id: "sec-9",
     number: "09",
-    label: "Production Security Checklist",
-    shortLabel: "Security Checklist",
+    label: "Production security checklist",
+    shortLabel: "Security checklist",
     level: 2,
     keywords: [
       "checklist",

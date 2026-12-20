@@ -9,9 +9,17 @@ export const HANDBOOKS: HandbookMeta[] = [
     shortTitle: "Cryptography",
     category: "Security",
     readingTimeMinutes: 21,
-    tags: ["Hashing", "AES-GCM", "RSA", "ECC", "Post-Quantum", "PKI", "TLS 1.3"],
+    tags: [
+      "Hashing",
+      "AES-GCM",
+      "RSA",
+      "ECC",
+      "Post-Quantum",
+      "PKI",
+      "TLS 1.3",
+    ],
     description:
-      "Security properties, encoding vs. hashing vs. encryption, key spaces, symmetric ciphers and modes, RSA and DSA math, Diffie-Hellman forward secrecy, elliptic curves, post-quantum standards, PKI and TLS 1.3, explained with worked examples.",
+      "A reference for engineers who use cryptography in real systems. It explains what each tool protects, shows how it works with small worked examples, and says which settings to use.",
     toc: CRYPTOGRAPHY_TOC,
   },
   {
@@ -31,7 +39,7 @@ export const HANDBOOKS: HandbookMeta[] = [
       "PKCE",
     ],
     description:
-      "Identity boundaries, OAuth 2.0 grant flows, OpenID Connect and SSO lifecycles, JWT / JWS / JWE token architecture, WSO2 Identity Server, WSO2 API Manager, end-to-end gateway-to-microservice enforcement and production defaults, with request flows and config examples.",
+      "A reference for engineers who build sign-in and protect APIs. It follows one request from the user to the service, and shows what to configure in WSO2 Identity Server and API Manager.",
     toc: IDENTITY_API_TOC,
   },
 ];
