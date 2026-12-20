@@ -1,6 +1,7 @@
 import { ClockIcon } from "../../components/Icons";
 import { HeroGlyphs } from "../../components/HeroGlyphs";
 import { TopicOverview } from "../../components/TopicOverview";
+import { TopicRoadmap } from "../../components/TopicRoadmap";
 import { getHandbookBySlug } from "../../registry";
 import {
   AeadPipelineDiagram,
@@ -98,326 +99,283 @@ export function CryptographyHandbook() {
       </header>
 
       <main>
-        {/* TOPIC OVERVIEW */}
-        <TopicOverview
+        <TopicRoadmap
           topic="Cryptography"
-          lead="Two computers that have never met need to talk while someone else reads every byte. Cryptography is how they keep it secret and know who is on the other side."
-          basics={{
-            goalsTitle: "What it protects",
-            goals: [
-              ["Confidentiality", "Only the right people can read it."],
-              ["Integrity", "Nobody can change it without being noticed."],
-              ["Authenticity", "You know who it came from."],
-              ["Non-repudiation", "The sender can't deny it later."],
-            ],
-            ideasTitle: "The ideas behind it",
-            ideas: [
-              {
-                icon: "fingerprint",
-                name: "Hash",
-                text: "Turns any data into a short, fixed-size fingerprint. There is no way back to the data.",
-                but: "anyone can make one, so it doesn't prove who did.",
-              },
-              {
-                icon: "key",
-                name: "Shared key",
-                text: "One key locks and unlocks. Fast enough for any amount of data.",
-                but: "how do both sides get the same key?",
-              },
-              {
-                icon: "halves",
-                name: "Key pair",
-                text: "A public key to give away, a private key to keep. Strangers can now agree on a shared key.",
-                but: "whose public key is it, really?",
-              },
-              {
-                icon: "certificate",
-                name: "Certificate",
-                text: "An authority you already trust signs “this key belongs to this name”.",
-                but: "it only helps if your side really checks it.",
-              },
-            ],
-          }}
-          parts={[
+          lead="What to learn, and in what order. Follow the line down. Every box opens the part of this handbook that explains it."
+          stages={[
             {
-              name: "A shared secret",
-              text: "Each side makes a throwaway key pair, sends the public half and keeps the private half. Combining the two gives both sides the same secret.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "both",
-              sent: ["halves", "public halves"],
-              practice: {
-                idea: "Turn on TLS 1.3 with X25519MLKEM768",
-                why: "A stolen server key can't open recorded traffic, and neither can a future quantum computer.",
-                names: "nginx: ssl_ecdh_curve X25519MLKEM768:X25519",
-              },
-              pitfall: {
-                idea: "Keeping RSA key exchange on for old clients",
-                why: "Someone can record traffic today and decrypt all of it on the day your server key leaks.",
-                names: "TLS_RSA_WITH_* cipher suites",
-              },
-              real: {
-                title: "Inside the first message",
-                lines: [
-                  {
-                    code: ["group        ", "X25519MLKEM768"],
-                    means: "Two key exchanges combined: X25519 and ML-KEM-768.",
+              name: "The basics",
+              stops: [
+                {
+                  name: "Security goals",
+                  at: "sec-1-1",
+                  left: {
+                    title: "Three different jobs",
+                    topics: [
+                      ["Encoding", "sec-1-2"],
+                      ["Hashing", "sec-1-2"],
+                      ["Encryption", "sec-1-2"],
+                    ],
                   },
-                  {
-                    code: ["public half  ", "ZVKVGOiukJ+oaK96GbyOH+n+p0XspIi8ilii+NbqvSc="],
-                    means: "The X25519 part, 32 bytes. Safe for anyone to see.",
+                  right: {
+                    topics: [
+                      ["Confidentiality", "sec-1-1"],
+                      ["Integrity", "sec-1-1"],
+                      ["Authentication", "sec-1-1"],
+                      ["Non-repudiation", "sec-1-1"],
+                      ["Forward secrecy", "sec-1-1", "later"],
+                    ],
                   },
-                ],
-              },
+                },
+                {
+                  name: "Hash functions",
+                  at: "sec-2",
+                  left: {
+                    topics: [
+                      ["Avalanche effect", "sec-2-1"],
+                      ["Pre-image resistance", "sec-2-2"],
+                      ["Collision resistance", "sec-2-2"],
+                      ["Birthday paradox", "sec-2-2", "later"],
+                    ],
+                  },
+                  right: {
+                    title: "Algorithms",
+                    topics: [
+                      ["SHA-256", "sec-2-3"],
+                      ["SHA-3", "sec-2-3", "later"],
+                      ["BLAKE3", "sec-2-3", "later"],
+                      ["MD5", "sec-2-3", "old"],
+                      ["SHA-1", "sec-2-3", "old"],
+                    ],
+                  },
+                },
+                {
+                  name: "Secret keys",
+                  at: "sec-2-4",
+                  right: {
+                    topics: [
+                      ["Key space", "sec-2-4"],
+                      ["128 vs 256 bits", "sec-2-4"],
+                      ["Kerckhoffs's principle", "sec-1-3"],
+                      ["IND-CPA and IND-CCA2", "sec-1-3", "later"],
+                    ],
+                  },
+                },
+              ],
+              checkpoint:
+                "At this point you can pick the right tool for a job, and explain why Base64 protects nothing.",
             },
             {
-              name: "Separate keys",
-              text: "The secret is not used directly. Each side turns it into separate keys, one for each direction.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "none",
-              sent: ["keys", "nothing is sent"],
-              practice: {
-                idea: "Give every derived key its own label",
-                why: "The same secret with another label gives an unrelated key, so one leaked key doesn't expose the rest.",
-                names: "HKDF(secret, info = \"orders:encrypt:v1\")",
-              },
-              pitfall: {
-                idea: "Using a password or raw secret as the AES key",
-                why: "Passwords can be guessed, and a raw shared secret isn't evenly random. Derive the key first.",
-                names: "Argon2id for passwords, HKDF for shared secrets",
-              },
-              real: {
-                title: "The two keys both sides end up with",
-                lines: [
-                  {
-                    code: ["\"c ap traffic\"  ", "J/PZByPYntbIvnmkrazyfvf9r/7HlbkUn+ww63zFp6s="],
-                    means: "Label for what you send.",
+              name: "One shared key",
+              stops: [
+                {
+                  name: "Symmetric encryption",
+                  at: "sec-3-1",
+                  right: {
+                    title: "Ciphers",
+                    topics: [
+                      ["AES", "sec-3-1"],
+                      ["ChaCha20", "sec-3-1"],
+                      ["3DES", "sec-3-1", "old"],
+                      ["RC4", "sec-3-1", "old"],
+                    ],
                   },
-                  {
-                    code: ["\"s ap traffic\"  ", "q/yyMU2HPo6soNXxu1NaUFy8mbqd945D9myRP4meoHI="],
-                    means: "Label for what the server sends.",
+                },
+                {
+                  name: "Cipher modes",
+                  at: "sec-3-2",
+                  left: {
+                    title: "Modes",
+                    topics: [
+                      ["GCM", "sec-3-2"],
+                      ["CTR", "sec-3-2", "later"],
+                      ["CBC", "sec-3-2", "old"],
+                      ["ECB", "sec-3-2", "old"],
+                    ],
                   },
-                ],
-              },
+                  right: {
+                    topics: [
+                      ["AEAD", "sec-3-2"],
+                      ["Nonce / IV", "sec-3-2"],
+                      ["Padding oracle", "sec-3-2", "later"],
+                    ],
+                  },
+                },
+                {
+                  name: "Message authentication",
+                  at: "sec-3-3",
+                  left: {
+                    topics: [
+                      ["Man-in-the-middle", "sec-3-3"],
+                      ["HMAC", "sec-3-3"],
+                      ["Poly1305", "sec-3-3", "later"],
+                      ["Encrypt-then-MAC", "sec-3-3", "later"],
+                    ],
+                  },
+                },
+                {
+                  name: "Key derivation",
+                  at: "sec-3-4",
+                  left: {
+                    topics: [
+                      ["HKDF", "sec-3-4"],
+                      ["PRF", "sec-3-4", "later"],
+                      ["Seed", "sec-3-4", "later"],
+                    ],
+                  },
+                  right: {
+                    title: "Storing passwords",
+                    topics: [
+                      ["Argon2id", "sec-3-4"],
+                      ["Salt", "sec-3-4"],
+                      ["Pepper", "sec-3-4", "later"],
+                      ["scrypt", "sec-3-4", "later"],
+                      ["bcrypt", "sec-3-4", "later"],
+                    ],
+                  },
+                },
+              ],
+              checkpoint:
+                "At this point you can encrypt data so changes are caught, and store passwords safely.",
             },
             {
-              name: "Proof of identity",
-              text: "The server sends a certificate that ties its name to its public key. It then signs the conversation so far to prove it holds the private key.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "back",
-              sent: ["certificate", "certificate + signature"],
-              practice: {
-                idea: "Renew certificates automatically",
-                why: "A stolen key is only useful until its certificate expires, and nobody has to remember the date.",
-                names: "ACME (certbot, cert-manager), 90 days or less",
-              },
-              pitfall: {
-                idea: "Turning off verification to fix an error",
-                why: "Now anyone on the network can pose as the server. Add your internal CA to the trust store instead.",
-                names: "verify=False, rejectUnauthorized: false, curl -k",
-              },
-              real: {
-                title: "Inside the server's reply",
-                lines: [
-                  {
-                    code: ["issued to  ", "api.northbank.test"],
-                    means: "Must match the address you asked for.",
+              name: "Key pairs",
+              stops: [
+                {
+                  name: "Public and private keys",
+                  at: "sec-4-1",
+                  left: {
+                    title: "RSA",
+                    topics: [
+                      ["RSA-OAEP", "sec-4-2"],
+                      ["Hybrid encryption", "sec-4-2"],
+                      ["Small-prime RSA", "sec-4-2", "later"],
+                    ],
                   },
-                  {
-                    code: ["issued by  ", "Let's Encrypt"],
-                    means: "Must lead to an authority your device already trusts.",
+                },
+                {
+                  name: "Digital signatures",
+                  at: "sec-4-3",
+                  left: {
+                    topics: [
+                      ["Hash, then sign", "sec-4-3"],
+                      ["Nonce reuse", "sec-4-3"],
+                      ["RFC 6979", "sec-4-3", "later"],
+                    ],
                   },
-                  {
-                    code: ["signature  ", "ecdsa_secp256r1_sha256"],
-                    means: "Signs this conversation, so a copied certificate is no use.",
+                  right: {
+                    title: "Algorithms",
+                    topics: [
+                      ["Ed25519", "sec-4-3"],
+                      ["ECDSA", "sec-4-3"],
+                      ["RSA-PSS", "sec-4-2", "later"],
+                      ["DSA", "sec-4-3", "old"],
+                    ],
                   },
-                ],
-              },
+                },
+                {
+                  name: "Key exchange",
+                  at: "sec-5",
+                  left: {
+                    title: "Methods",
+                    topics: [
+                      ["X25519", "sec-8"],
+                      ["ECDHE", "sec-5"],
+                      ["Static RSA", "sec-5-1", "old"],
+                    ],
+                  },
+                  right: {
+                    topics: [
+                      ["Diffie-Hellman", "sec-5-3"],
+                      ["Shared secret", "sec-5-1"],
+                      ["Forward secrecy", "sec-5"],
+                      ["Harvest now, decrypt later", "sec-5-1", "later"],
+                    ],
+                  },
+                },
+                {
+                  name: "Elliptic curves",
+                  at: "sec-6-1",
+                  right: {
+                    topics: [
+                      ["Curve25519", "sec-6-1"],
+                      ["P-256", "sec-6-1"],
+                      ["Key sizes vs RSA", "sec-6-1", "later"],
+                    ],
+                  },
+                },
+              ],
+              checkpoint:
+                "At this point you can explain how two strangers agree on a secret and prove who signed something.",
             },
             {
-              name: "Protected data",
-              text: "Each message is encrypted with a shared key and gets a tag. Change one bit and the tag no longer matches, so the message is rejected.",
-              from: ["you", "You"],
-              to: ["server", "Server"],
-              way: "both",
-              sent: ["lock", "encrypted + tag"],
-              practice: {
-                idea: "Use AES-GCM with a new nonce per message",
-                why: "One call hides the message and detects any change.",
-                names: "nonce = randomBytes(12), stored with the ciphertext",
-              },
-              pitfall: {
-                idea: "Using the same nonce twice with one key",
-                why: "An attacker can compare the two messages and forge new ones.",
-                names: "Hard-coded IV, counter that resets on restart",
-              },
-              real: {
-                title: "Inside one protected message",
-                lines: [
-                  {
-                    code: ["message     ", "{\"pay\":50,\"to\":\"Dara\"}"],
-                    means: "What you send. It never travels like this.",
+              name: "In production",
+              stops: [
+                {
+                  name: "Certificates",
+                  at: "sec-7-1",
+                  left: {
+                    topics: [
+                      ["X.509", "sec-7-1"],
+                      ["Root CA", "sec-7"],
+                      ["Intermediate CA", "sec-7"],
+                    ],
                   },
-                  {
-                    code: ["nonce       ", "eL2nMJZrgW3DuEam"],
-                    means: "12 bytes, never used again with this key.",
+                  right: {
+                    title: "Revocation",
+                    topics: [
+                      ["Short-lived certificates", "sec-7-1"],
+                      ["OCSP Stapling", "sec-7-1", "later"],
+                      ["CRL", "sec-7-1", "later"],
+                    ],
                   },
-                  {
-                    code: ["ciphertext  ", "k3LWZ2NzHXCAwvNmfO124pgSB0unjQ=="],
-                    means: "The message, encrypted with your sending key.",
+                },
+                {
+                  name: "TLS 1.3",
+                  at: "sec-7-2",
+                  right: {
+                    topics: [
+                      ["Key share", "sec-7-2"],
+                      ["Certificate and signature", "sec-7-2"],
+                      ["HKDF key schedule", "sec-7-2"],
+                      ["AEAD records", "sec-7-2"],
+                    ],
                   },
-                  {
-                    code: ["tag         ", "T+U9RSFQ/cgS3cT18HR6TQ=="],
-                    means: "Change one bit above and this no longer matches.",
+                },
+                {
+                  name: "Post-quantum",
+                  at: "sec-6-2",
+                  left: {
+                    title: "NIST standards",
+                    topics: [
+                      ["ML-KEM", "sec-6-2"],
+                      ["ML-DSA", "sec-6-2", "later"],
+                      ["SLH-DSA", "sec-6-2", "later"],
+                    ],
                   },
-                ],
-              },
+                  right: {
+                    topics: [
+                      ["Hybrid key exchange", "sec-6-2"],
+                      ["Shor's algorithm", "sec-6-2", "later"],
+                      ["Grover's algorithm", "sec-6-2", "later"],
+                    ],
+                  },
+                },
+                {
+                  name: "Defaults and checklist",
+                  at: "sec-8",
+                  left: {
+                    topics: [
+                      ["Quick-pick defaults", "sec-8"],
+                      ["Security checklist", "sec-9"],
+                    ],
+                  },
+                },
+              ],
+              checkpoint:
+                "At this point you can review a real system: compare it with the defaults, then go through the checklist.",
             },
           ]}
-          changes={[
-            {
-              job: "Agreeing on a key",
-              before: "RSA key transport",
-              now: "X25519 + ML-KEM-768",
-              why: "A leaked server key no longer opens old traffic.",
-            },
-            {
-              job: "Encrypting",
-              before: "RC4, 3DES, AES-CBC",
-              now: "AES-GCM, ChaCha20-Poly1305",
-              why: "Hiding data wasn't enough. Changes must be caught too.",
-            },
-            {
-              job: "Hashing",
-              before: "MD5, SHA-1",
-              now: "SHA-256, SHA-3, BLAKE3",
-              why: "Two files with the same old hash can be made on purpose.",
-            },
-            {
-              job: "Signing",
-              before: "RSA PKCS#1 v1.5, DSA",
-              now: "Ed25519, ECDSA, RSA-PSS",
-              why: "Smaller keys, and fewer ways to check them wrongly.",
-            },
-            {
-              job: "Storing passwords",
-              before: "MD5 or SHA-256 + salt",
-              now: "Argon2id",
-              why: "Graphics cards guess billions of fast hashes a second.",
-            },
-            {
-              job: "Connecting",
-              before: "TLS 1.2",
-              now: "TLS 1.3",
-              why: "Weak options are gone, and it starts one round trip sooner.",
-            },
-          ]}
-          compare={{
-            title: "What each tool gives you",
-            head: [
-              "Tool",
-              "In plain words",
-              "Key",
-              "Confidentiality",
-              "Integrity",
-              "Authenticity",
-              "Examples",
-            ],
-            rows: [
-              [
-                "Encoding",
-                "Changes the format",
-                "None",
-                "No",
-                "No",
-                "No",
-                "Base64, UTF-8, hex",
-              ],
-              [
-                "Hash",
-                "A fingerprint you can't reverse",
-                "None",
-                "No",
-                "Only accidents",
-                "No",
-                "SHA-256, SHA-3, BLAKE3",
-              ],
-              [
-                "MAC",
-                "A fingerprint made with a key",
-                "Shared",
-                "No",
-                "Yes",
-                "To key holders",
-                "HMAC-SHA256, Poly1305",
-              ],
-              [
-                "AEAD",
-                "Encryption with a tag built in",
-                "Shared",
-                "Yes",
-                "Yes",
-                "To key holders",
-                "AES-256-GCM, ChaCha20-Poly1305",
-              ],
-              [
-                "Signature",
-                "Signed by one, checked by anyone",
-                "Key pair",
-                "No",
-                "Yes",
-                "Yes, to anyone",
-                "Ed25519, ECDSA, RSA-PSS",
-              ],
-            ],
-          }}
-          lists={[
-            {
-              title: "Which key goes first",
-              rows: [
-                ["To encrypt", "The public key locks, the private key opens."],
-                ["To sign", "The private key signs, the public key checks."],
-                [
-                  "To agree",
-                  "Both sides use their own private key and the other's public key.",
-                ],
-                [
-                  "Shared key",
-                  "One key does both jobs. Fast, so it carries the data.",
-                ],
-              ],
-            },
-            {
-              title: "Easy to mix up",
-              rows: [
-                [
-                  "Salt",
-                  "Public, one per user. Equal passwords get different hashes.",
-                ],
-                ["Nonce / IV", "Public, new for every message."],
-                ["Pepper", "Secret, kept outside the database."],
-                ["Password hash", "Slow on purpose: Argon2id, scrypt, bcrypt."],
-              ],
-            },
-            {
-              title: "How strong is it",
-              rows: [
-                ["128-bit", "AES-128 = P-256 = RSA 3072"],
-                ["256-bit", "AES-256 = P-521 = RSA 15360"],
-                ["Collisions", "SHA-256 gives 128 bits, half its size."],
-                ["Quantum", "Breaks RSA and ECC. Only halves AES, so use 256-bit."],
-              ],
-            },
-          ]}
-          never={[
-            "Store passwords as plain SHA-256",
-            "Treat Base64 or a signed JWT as encrypted",
-            "Encrypt with ECB, or with CBC and no MAC",
-            "Write your own crypto (use libsodium)",
-          ]}
-          takeaway="Key pairs let strangers agree on a secret and prove who they are. A fast shared key does the rest. When it fails, look for a missing check or a reused value before blaming the math."
         />
 
         <div className="container">
@@ -2284,6 +2242,328 @@ export function CryptographyHandbook() {
           </div>
         </section>
         </div>
+
+        {/* SUMMARY */}
+        <TopicOverview
+          topic="Cryptography"
+          lead="Two computers that have never met need to talk while someone else reads every byte. Cryptography is how they keep it secret and know who is on the other side."
+          basics={{
+            goalsTitle: "What it protects",
+            goals: [
+              ["Confidentiality", "Only the right people can read it."],
+              ["Integrity", "Nobody can change it without being noticed."],
+              ["Authenticity", "You know who it came from."],
+              ["Non-repudiation", "The sender can't deny it later."],
+            ],
+            ideasTitle: "The ideas behind it",
+            ideas: [
+              {
+                icon: "fingerprint",
+                name: "Hash",
+                text: "Turns any data into a short, fixed-size fingerprint. There is no way back to the data.",
+                but: "anyone can make one, so it doesn't prove who did.",
+              },
+              {
+                icon: "key",
+                name: "Shared key",
+                text: "One key locks and unlocks. Fast enough for any amount of data.",
+                but: "how do both sides get the same key?",
+              },
+              {
+                icon: "halves",
+                name: "Key pair",
+                text: "A public key to give away, a private key to keep. Strangers can now agree on a shared key.",
+                but: "whose public key is it, really?",
+              },
+              {
+                icon: "certificate",
+                name: "Certificate",
+                text: "An authority you already trust signs “this key belongs to this name”.",
+                but: "it only helps if your side really checks it.",
+              },
+            ],
+          }}
+          parts={[
+            {
+              name: "A shared secret",
+              text: "Each side makes a throwaway key pair, sends the public half and keeps the private half. Combining the two gives both sides the same secret.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "both",
+              sent: ["halves", "public halves"],
+              practice: {
+                idea: "Turn on TLS 1.3 with X25519MLKEM768",
+                why: "A stolen server key can't open recorded traffic, and neither can a future quantum computer.",
+                names: "nginx: ssl_ecdh_curve X25519MLKEM768:X25519",
+              },
+              pitfall: {
+                idea: "Keeping RSA key exchange on for old clients",
+                why: "Someone can record traffic today and decrypt all of it on the day your server key leaks.",
+                names: "TLS_RSA_WITH_* cipher suites",
+              },
+              real: {
+                title: "Inside the first message",
+                lines: [
+                  {
+                    code: ["group        ", "X25519MLKEM768"],
+                    means: "Two key exchanges combined: X25519 and ML-KEM-768.",
+                  },
+                  {
+                    code: ["public half  ", "ZVKVGOiukJ+oaK96GbyOH+n+p0XspIi8ilii+NbqvSc="],
+                    means: "The X25519 part, 32 bytes. Safe for anyone to see.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Separate keys",
+              text: "The secret is not used directly. Each side turns it into separate keys, one for each direction.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "none",
+              sent: ["keys", "nothing is sent"],
+              practice: {
+                idea: "Give every derived key its own label",
+                why: "The same secret with another label gives an unrelated key, so one leaked key doesn't expose the rest.",
+                names: "HKDF(secret, info = \"orders:encrypt:v1\")",
+              },
+              pitfall: {
+                idea: "Using a password or raw secret as the AES key",
+                why: "Passwords can be guessed, and a raw shared secret isn't evenly random. Derive the key first.",
+                names: "Argon2id for passwords, HKDF for shared secrets",
+              },
+              real: {
+                title: "The two keys both sides end up with",
+                lines: [
+                  {
+                    code: ["\"c ap traffic\"  ", "J/PZByPYntbIvnmkrazyfvf9r/7HlbkUn+ww63zFp6s="],
+                    means: "Label for what you send.",
+                  },
+                  {
+                    code: ["\"s ap traffic\"  ", "q/yyMU2HPo6soNXxu1NaUFy8mbqd945D9myRP4meoHI="],
+                    means: "Label for what the server sends.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Proof of identity",
+              text: "The server sends a certificate that ties its name to its public key. It then signs the conversation so far to prove it holds the private key.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "back",
+              sent: ["certificate", "certificate + signature"],
+              practice: {
+                idea: "Renew certificates automatically",
+                why: "A stolen key is only useful until its certificate expires, and nobody has to remember the date.",
+                names: "ACME (certbot, cert-manager), 90 days or less",
+              },
+              pitfall: {
+                idea: "Turning off verification to fix an error",
+                why: "Now anyone on the network can pose as the server. Add your internal CA to the trust store instead.",
+                names: "verify=False, rejectUnauthorized: false, curl -k",
+              },
+              real: {
+                title: "Inside the server's reply",
+                lines: [
+                  {
+                    code: ["issued to  ", "api.northbank.test"],
+                    means: "Must match the address you asked for.",
+                  },
+                  {
+                    code: ["issued by  ", "Let's Encrypt"],
+                    means: "Must lead to an authority your device already trusts.",
+                  },
+                  {
+                    code: ["signature  ", "ecdsa_secp256r1_sha256"],
+                    means: "Signs this conversation, so a copied certificate is no use.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Protected data",
+              text: "Each message is encrypted with a shared key and gets a tag. Change one bit and the tag no longer matches, so the message is rejected.",
+              from: ["you", "You"],
+              to: ["server", "Server"],
+              way: "both",
+              sent: ["lock", "encrypted + tag"],
+              practice: {
+                idea: "Use AES-GCM with a new nonce per message",
+                why: "One call hides the message and detects any change.",
+                names: "nonce = randomBytes(12), stored with the ciphertext",
+              },
+              pitfall: {
+                idea: "Using the same nonce twice with one key",
+                why: "An attacker can compare the two messages and forge new ones.",
+                names: "Hard-coded IV, counter that resets on restart",
+              },
+              real: {
+                title: "Inside one protected message",
+                lines: [
+                  {
+                    code: ["message     ", "{\"pay\":50,\"to\":\"Dara\"}"],
+                    means: "What you send. It never travels like this.",
+                  },
+                  {
+                    code: ["nonce       ", "eL2nMJZrgW3DuEam"],
+                    means: "12 bytes, never used again with this key.",
+                  },
+                  {
+                    code: ["ciphertext  ", "k3LWZ2NzHXCAwvNmfO124pgSB0unjQ=="],
+                    means: "The message, encrypted with your sending key.",
+                  },
+                  {
+                    code: ["tag         ", "T+U9RSFQ/cgS3cT18HR6TQ=="],
+                    means: "Change one bit above and this no longer matches.",
+                  },
+                ],
+              },
+            },
+          ]}
+          changes={[
+            {
+              job: "Agreeing on a key",
+              before: "RSA key transport",
+              now: "X25519 + ML-KEM-768",
+              why: "A leaked server key no longer opens old traffic.",
+            },
+            {
+              job: "Encrypting",
+              before: "RC4, 3DES, AES-CBC",
+              now: "AES-GCM, ChaCha20-Poly1305",
+              why: "Hiding data wasn't enough. Changes must be caught too.",
+            },
+            {
+              job: "Hashing",
+              before: "MD5, SHA-1",
+              now: "SHA-256, SHA-3, BLAKE3",
+              why: "Two files with the same old hash can be made on purpose.",
+            },
+            {
+              job: "Signing",
+              before: "RSA PKCS#1 v1.5, DSA",
+              now: "Ed25519, ECDSA, RSA-PSS",
+              why: "Smaller keys, and fewer ways to check them wrongly.",
+            },
+            {
+              job: "Storing passwords",
+              before: "MD5 or SHA-256 + salt",
+              now: "Argon2id",
+              why: "Graphics cards guess billions of fast hashes a second.",
+            },
+            {
+              job: "Connecting",
+              before: "TLS 1.2",
+              now: "TLS 1.3",
+              why: "Weak options are gone, and it starts one round trip sooner.",
+            },
+          ]}
+          compare={{
+            title: "What each tool gives you",
+            head: [
+              "Tool",
+              "In plain words",
+              "Key",
+              "Confidentiality",
+              "Integrity",
+              "Authenticity",
+              "Examples",
+            ],
+            rows: [
+              [
+                "Encoding",
+                "Changes the format",
+                "None",
+                "No",
+                "No",
+                "No",
+                "Base64, UTF-8, hex",
+              ],
+              [
+                "Hash",
+                "A fingerprint you can't reverse",
+                "None",
+                "No",
+                "Only accidents",
+                "No",
+                "SHA-256, SHA-3, BLAKE3",
+              ],
+              [
+                "MAC",
+                "A fingerprint made with a key",
+                "Shared",
+                "No",
+                "Yes",
+                "To key holders",
+                "HMAC-SHA256, Poly1305",
+              ],
+              [
+                "AEAD",
+                "Encryption with a tag built in",
+                "Shared",
+                "Yes",
+                "Yes",
+                "To key holders",
+                "AES-256-GCM, ChaCha20-Poly1305",
+              ],
+              [
+                "Signature",
+                "Signed by one, checked by anyone",
+                "Key pair",
+                "No",
+                "Yes",
+                "Yes, to anyone",
+                "Ed25519, ECDSA, RSA-PSS",
+              ],
+            ],
+          }}
+          lists={[
+            {
+              title: "Which key goes first",
+              rows: [
+                ["To encrypt", "The public key locks, the private key opens."],
+                ["To sign", "The private key signs, the public key checks."],
+                [
+                  "To agree",
+                  "Both sides use their own private key and the other's public key.",
+                ],
+                [
+                  "Shared key",
+                  "One key does both jobs. Fast, so it carries the data.",
+                ],
+              ],
+            },
+            {
+              title: "Easy to mix up",
+              rows: [
+                [
+                  "Salt",
+                  "Public, one per user. Equal passwords get different hashes.",
+                ],
+                ["Nonce / IV", "Public, new for every message."],
+                ["Pepper", "Secret, kept outside the database."],
+                ["Password hash", "Slow on purpose: Argon2id, scrypt, bcrypt."],
+              ],
+            },
+            {
+              title: "How strong is it",
+              rows: [
+                ["128-bit", "AES-128 = P-256 = RSA 3072"],
+                ["256-bit", "AES-256 = P-521 = RSA 15360"],
+                ["Collisions", "SHA-256 gives 128 bits, half its size."],
+                ["Quantum", "Breaks RSA and ECC. Only halves AES, so use 256-bit."],
+              ],
+            },
+          ]}
+          never={[
+            "Store passwords as plain SHA-256",
+            "Treat Base64 or a signed JWT as encrypted",
+            "Encrypt with ECB, or with CBC and no MAC",
+            "Write your own crypto (use libsodium)",
+          ]}
+          takeaway="Key pairs let strangers agree on a secret and prove who they are. A fast shared key does the rest. When it fails, look for a missing check or a reused value before blaming the math."
+        />
       </main>
     </>
   );

@@ -2288,6 +2288,308 @@ body:has(.handbook-root) {
 }
 
 /* ==========================================================================
+   7C. TOPIC ROADMAP
+   A line to follow down, with branches of topics on both sides.
+   ========================================================================== */
+.handbook-root .roadmap {
+  --old: var(--muted);
+  --later: #5a4bb0;
+}
+
+.handbook-root .roadmap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 14px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.handbook-root .roadmap__legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* the mark: filled for core, ringed for later, crossed for old */
+.handbook-root .roadmap i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--yes);
+}
+
+.handbook-root .roadmap__topic--later i {
+  background: var(--light);
+  box-shadow: inset 0 0 0 2.5px var(--later);
+}
+
+/* on a box the mark sits on its outer edge, as on roadmap.sh */
+.handbook-root .roadmap__topic i {
+  position: absolute;
+  top: 50%;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  outline: 2px solid var(--light);
+}
+
+.handbook-root .roadmap__branch--right .roadmap__fan .roadmap__topic i,
+.handbook-root .roadmap__group li:nth-child(even) .roadmap__topic i {
+  right: -7px;
+  left: auto;
+}
+
+.handbook-root .roadmap__topic--old i {
+  border-radius: 50%;
+  background: var(--light);
+  font: normal 700 12px/12px var(--font-sans, sans-serif);
+  text-align: center;
+  color: var(--old);
+}
+
+.handbook-root .roadmap__topic--old i::before {
+  content: "✕";
+}
+
+.handbook-root .roadmap .roadmap__map {
+  position: relative;
+  margin-top: 22px;
+  padding: 18px 28px 30px;
+}
+
+/* the line to follow */
+.handbook-root .roadmap__map::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--accent);
+}
+
+.handbook-root .roadmap__stage {
+  position: relative;
+}
+
+.handbook-root .roadmap__stage + .roadmap__stage {
+  margin-top: 26px;
+}
+
+.handbook-root .roadmap .roadmap__stage > h3 {
+  width: fit-content;
+  margin: 0 auto 18px;
+  padding: 4px 14px;
+  background: var(--light);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.handbook-root .roadmap__stage > ol {
+  display: grid;
+  gap: 22px;
+}
+
+.handbook-root .roadmap__stop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr);
+  align-items: center;
+}
+
+.handbook-root .roadmap a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.handbook-root .roadmap__name {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  padding: 9px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--accent);
+  font-weight: 600;
+  text-align: center;
+  color: var(--accent-ink) !important;
+  transition: transform 0.15s;
+}
+
+.handbook-root .roadmap__branch {
+  display: flex;
+  grid-row: 1;
+  align-items: stretch;
+}
+
+.handbook-root .roadmap__branch--left {
+  grid-column: 1;
+  flex-direction: row-reverse;
+}
+
+.handbook-root .roadmap__branch--right {
+  grid-column: 3;
+}
+
+.handbook-root .roadmap__branch svg {
+  flex: none;
+  width: 44px;
+  height: auto;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  overflow: visible;
+}
+
+.handbook-root .roadmap__branch--left svg {
+  transform: scaleX(-1);
+}
+
+.handbook-root .roadmap__branch path {
+  vector-effect: non-scaling-stroke;
+}
+
+.handbook-root .roadmap .roadmap__fan {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  min-width: 190px;
+}
+
+.handbook-root .roadmap__group {
+  flex: 1;
+  max-width: 330px;
+  padding: 8px 10px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--light);
+}
+
+.handbook-root .roadmap__branch--left .roadmap__group {
+  margin-left: auto;
+}
+
+.handbook-root .roadmap__group h5 {
+  margin: 0 0 7px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink);
+}
+
+.handbook-root .roadmap .roadmap__group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.handbook-root .roadmap__topic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 5px 14px;
+  text-align: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  background: var(--accent-soft);
+  font-size: 0.84rem;
+  line-height: 1.25;
+  color: var(--ink) !important;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.handbook-root a.roadmap__topic--later {
+  background: #f1f0fb;
+}
+
+.handbook-root a.roadmap__topic--old {
+  border-style: dashed;
+  border-color: var(--border-dark);
+  background: var(--light);
+  color: var(--muted) !important;
+}
+
+@media (hover: hover) {
+  .handbook-root .roadmap__name:hover,
+  .handbook-root .roadmap__topic:hover {
+    transform: translateY(-1px);
+  }
+  .handbook-root .roadmap__topic:hover {
+    background: color-mix(in oklab, var(--accent) 18%, var(--light));
+  }
+}
+
+.handbook-root .roadmap .roadmap__checkpoint {
+  position: relative;
+  width: calc(50% - 150px);
+  margin: 22px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.handbook-root .roadmap__checkpoint::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 150px;
+  border-top: 2px solid var(--accent);
+}
+
+/* small screens keep the whole map, shrunk like roadmap.sh: zoom = (narrowest screen in the range - side gaps) / 860 */
+@media screen and (max-width: 900px) {
+  .handbook-root .roadmap .roadmap__map {
+    width: 860px;
+    margin-inline: auto;
+  }
+}
+@media screen and (max-width: 900px) {
+  .handbook-root .roadmap .roadmap__map {
+    zoom: 0.851;
+  }
+}
+@media screen and (max-width: 780px) {
+  .handbook-root .roadmap .roadmap__map {
+    zoom: 0.712;
+  }
+}
+@media screen and (max-width: 660px) {
+  .handbook-root .roadmap .roadmap__map {
+    zoom: 0.595;
+  }
+}
+@media screen and (max-width: 560px) {
+  .handbook-root .roadmap .roadmap__map {
+    zoom: 0.502;
+  }
+}
+@media screen and (max-width: 480px) {
+  .handbook-root .roadmap .roadmap__map {
+    zoom: 0.433;
+  }
+}
+@media screen and (max-width: 420px) {
+  .handbook-root .roadmap .roadmap__map {
+    zoom: 0.363;
+  }
+}
+@media screen and (max-width: 360px) {
+  .handbook-root .roadmap .roadmap__map {
+    zoom: 0.293;
+  }
+}
+
+/* ==========================================================================
    8. INTERNAL-SCROLL TABLES, DIAGRAMS & STATUS PILLS
    ========================================================================== */
 .handbook-root .scroll-hint {
@@ -2801,7 +3103,7 @@ body:has(.handbook-root) {
     padding: 8px 0 4px !important;
   }
 
-  /* Hero: compact 2-column print header so Hero + Contents + Overview share Page 1 */
+  /* Hero: compact 2-column print header so Hero + Contents share Page 1 */
   .handbook-root .hero {
     padding: 0 0 14px !important;
     margin-bottom: 4px;
@@ -3477,5 +3779,91 @@ body:has(.handbook-root) {
     line-height: 1.44 !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+}
+
+/* Roadmap and Summary on paper: each starts a new page */
+@media print {
+  .handbook-root #sec-roadmap,
+  .handbook-root #sec-summary {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 0;
+  }
+  .handbook-root .roadmap .roadmap__map {
+    margin-top: 10px;
+    padding: 6px 14px 16px;
+  }
+  .handbook-root .roadmap__legend {
+    margin-top: 6px !important;
+    font-size: 7pt !important;
+  }
+  .handbook-root .roadmap__stage + .roadmap__stage {
+    margin-top: 12px;
+  }
+  .handbook-root .roadmap .roadmap__stage > h3 {
+    margin-bottom: 8px;
+    font-size: 10pt !important;
+  }
+  .handbook-root .roadmap__stage > ol {
+    gap: 10px;
+  }
+  .handbook-root .roadmap__stop {
+    grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+    break-inside: avoid;
+  }
+  .handbook-root .roadmap__name {
+    padding: 5px 8px;
+    font-size: 7.6pt;
+  }
+  .handbook-root .roadmap__topic {
+    padding: 2px 9px;
+    font-size: 6.8pt;
+  }
+  .handbook-root .roadmap i {
+    width: 8px;
+    height: 8px;
+  }
+  .handbook-root .roadmap__topic i {
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+  }
+  .handbook-root .roadmap__branch--right .roadmap__fan .roadmap__topic i,
+  .handbook-root .roadmap__group li:nth-child(even) .roadmap__topic i {
+    right: -5px;
+  }
+  .handbook-root .roadmap__topic--old i {
+    font-size: 7px;
+    line-height: 10px;
+  }
+  .handbook-root .roadmap__checkpoint::after {
+    width: 103px;
+  }
+  .handbook-root .roadmap__branch svg {
+    width: 28px;
+  }
+  .handbook-root .roadmap .roadmap__fan {
+    gap: 3px;
+    min-width: 0;
+  }
+  .handbook-root .roadmap__group {
+    max-width: none;
+    padding: 4px 6px 6px;
+  }
+  .handbook-root .roadmap__group h5 {
+    margin-bottom: 4px;
+    font-size: 7pt;
+  }
+  .handbook-root .roadmap .roadmap__group ul {
+    gap: 3px;
+  }
+  .handbook-root .roadmap .roadmap__checkpoint {
+    width: calc(50% - 75px - 28px);
+    margin-top: 10px;
+    padding: 5px 10px;
+    font-size: 7.2pt !important;
+    break-inside: avoid;
   }
 }

@@ -1,6 +1,7 @@
 import { ClockIcon } from "../../components/Icons";
 import { HeroGlyphs } from "../../components/HeroGlyphs";
 import { TopicOverview } from "../../components/TopicOverview";
+import { TopicRoadmap } from "../../components/TopicRoadmap";
 import { getHandbookBySlug } from "../../registry";
 
 export function IdentityApiSecurityHandbook() {
@@ -88,320 +89,248 @@ export function IdentityApiSecurityHandbook() {
       </header>
 
       <main>
-        {/* TOPIC OVERVIEW */}
-        <TopicOverview
+        <TopicRoadmap
           topic="Identity & API security"
-          lead="An API has to know who is calling, what the app may do, and whether the data is theirs. Each question needs its own answer."
-          basics={{
-            goalsTitle: "The questions it answers",
-            goals: [
-              ["Authentication", "Who are you?"],
-              ["Federation", "Who vouches for you?"],
-              ["Delegation", "What may this app do for you?"],
-              ["Authorization", "Are you allowed to do this, to this record?"],
-            ],
-            ideasTitle: "The ideas behind it",
-            ideas: [
-              {
-                icon: "cookie",
-                name: "Session",
-                text: "You sign in once. The server remembers you and gives your browser a cookie.",
-                but: "every app still needs its own password for you.",
-              },
-              {
-                icon: "provider",
-                name: "Single sign-on",
-                text: "Apps send you to one identity provider and trust its signed answer.",
-                but: "the app still can't call an API for you.",
-              },
-              {
-                icon: "token",
-                name: "Access token",
-                text: "A signed, short-lived pass. It lets an app call an API for you, within set scopes.",
-                but: "it names actions, not which records are yours.",
-              },
-              {
-                icon: "badge",
-                name: "Ownership check",
-                text: "The service that holds the data compares the record's owner with you.",
-                but: "every endpoint has to do it, every time.",
-              },
-            ],
-          }}
-          parts={[
+          lead="What to learn, and in what order. Follow the line down. Every box opens the part of this handbook that explains it."
+          stages={[
             {
-              name: "Sign-in",
-              text: "You prove who you are once, at one trusted place, and other apps can reuse that session. The app never sees your password.",
-              from: ["you", "You"],
-              to: ["provider", "Identity Provider"],
-              way: "to",
-              sent: ["passkey", "passkey or password"],
-              practice: {
-                idea: "Use the code flow with PKCE in every app",
-                why: "A stolen code is useless without the verifier, and only your app has that.",
-                names: "response_type=code, code_challenge_method=S256",
-              },
-              pitfall: {
-                idea: "Asking for the password in your own app",
-                why: "Your app can now leak it, and passkeys, MFA and single sign-on stop working. Redirect to the provider.",
-                names: "grant_type=password",
-              },
-              real: {
-                title: "Inside the sign-in",
-                lines: [
-                  {
-                    code: ["response_type   ", "code"],
-                    means: "Asks for a one-time code, so no token lands in the URL.",
+              name: "The basics",
+              stops: [
+                {
+                  name: "Three questions",
+                  at: "sec-1-1",
+                  left: {
+                    title: "Who is involved",
+                    topics: [
+                      ["Identity Provider", "sec-1-2"],
+                      ["Client", "sec-1-2"],
+                      ["Resource Server", "sec-1-2"],
+                    ],
                   },
-                  {
-                    code: ["code_challenge  ", "R6gnYZtw9abrXGWlLwAkvpYsQH1m0wmOWoDavtwLBiY"],
-                    means: "Sent now: the SHA-256 of the verifier.",
+                  right: {
+                    topics: [
+                      ["Authentication", "sec-1-1"],
+                      ["Delegation", "sec-1-1"],
+                      ["Authorization", "sec-1-1"],
+                    ],
                   },
-                  {
-                    code: ["code_verifier   ", "8Sl9zZgCQDLrqJ5u__60rbSVhKDRLnv9KHt-WwuCs8k"],
-                    means: "Sent later with the code. The provider hashes it to compare.",
+                },
+                {
+                  name: "Protocols",
+                  at: "sec-1-2",
+                  right: {
+                    title: "Standards",
+                    topics: [
+                      ["OAuth 2.0", "sec-1-2"],
+                      ["OpenID Connect", "sec-1-2"],
+                      ["SAML 2.0", "sec-1-2", "later"],
+                      ["LDAP", "sec-1-2", "later"],
+                      ["SCIM 2.0", "sec-1-2", "later"],
+                    ],
                   },
-                ],
-              },
+                },
+              ],
+              checkpoint:
+                "At this point you can tell signing a user in apart from letting an app call an API for them.",
             },
             {
-              name: "Access token",
-              text: "The app swaps the sign-in code for a signed token. It says who you are, which API it is for, what is allowed and when it expires.",
-              from: ["provider", "Identity Provider"],
-              to: ["app", "App"],
-              way: "to",
-              sent: ["token", "access token"],
-              practice: {
-                idea: "Let access tokens expire in 5–15 minutes",
-                why: "A signed token is hard to cancel, so a short life limits a thief. Renew with a refresh token that changes on each use.",
-                names: "expires_in=600, refresh token rotation",
-              },
-              pitfall: {
-                idea: "Keeping tokens in localStorage",
-                why: "One injected script can read them and send them away. Keep them on your server and give the browser a cookie.",
-                names: "BFF, Set-Cookie: HttpOnly; Secure; SameSite=Lax",
-              },
-              real: {
-                title: "Inside the token",
-                lines: [
-                  {
-                    code: ["iss  ", "https://id.northbank.test"],
-                    means: "Who signed you in.",
+              name: "Signing in",
+              stops: [
+                {
+                  name: "OAuth 2.0 grants",
+                  at: "sec-2-2",
+                  left: {
+                    title: "Grants",
+                    topics: [
+                      ["Authorization Code + PKCE", "sec-2-2"],
+                      ["Client Credentials", "sec-2-2"],
+                      ["Refresh Token Rotation", "sec-2-2"],
+                      ["Token Exchange", "sec-2-2", "later"],
+                      ["Device Authorization", "sec-2-2", "later"],
+                      ["Implicit", "sec-2-2", "old"],
+                      ["Password (ROPC)", "sec-2-2", "old"],
+                    ],
                   },
-                  {
-                    code: ["sub  ", "user-1842"],
-                    means: "Which user you are.",
+                },
+                {
+                  name: "PKCE",
+                  at: "sec-2-1",
+                  right: {
+                    topics: [
+                      ["code_verifier", "sec-2-1"],
+                      ["code_challenge", "sec-2"],
+                      ["state", "sec-2-2"],
+                      ["Exact redirect_uri", "sec-2-2"],
+                    ],
                   },
-                  {
-                    code: ["iat  ", "1797397200"],
-                    means: "When it was issued, in seconds since 1970.",
+                },
+                {
+                  name: "OpenID Connect",
+                  at: "sec-3-1",
+                  left: {
+                    topics: [
+                      ["ID Token", "sec-3-1"],
+                      ["/.well-known discovery", "sec-3-1"],
+                      ["UserInfo", "sec-3-1", "later"],
+                    ],
                   },
-                  {
-                    code: ["exp  ", "1797397800"],
-                    means: "600 seconds later, it stops working.",
+                },
+                {
+                  name: "Sessions",
+                  at: "sec-3",
+                  left: {
+                    topics: [
+                      ["Single sign-on", "sec-3"],
+                      ["BFF pattern", "sec-3-2"],
+                      ["HttpOnly cookie", "sec-3-2"],
+                      ["Tokens in localStorage", "sec-3-2", "old"],
+                    ],
                   },
-                ],
-              },
+                  right: {
+                    title: "Signing out",
+                    topics: [
+                      ["Back-Channel Logout", "sec-3-2"],
+                      ["RP-Initiated Logout", "sec-3-2"],
+                      ["Front-Channel Logout", "sec-3-2", "old"],
+                    ],
+                  },
+                },
+              ],
+              checkpoint:
+                "At this point you can add sign-in to an app without the app ever seeing a password.",
             },
             {
-              name: "Gateway check",
-              text: "The gateway checks the signature with the provider's public key, without calling the provider each time. Then it checks expiry, audience, scope and limits.",
-              from: ["app", "App"],
-              to: ["gateway", "Gateway"],
-              way: "to",
-              sent: ["gateway", "request + token"],
-              practice: {
-                idea: "Check who the token is for, not only its signature",
-                why: "A token made for another API is validly signed too. Without the aud check, yours would accept it.",
-                names: "iss, aud, exp, then scope",
-              },
-              pitfall: {
-                idea: "Trusting the alg written in the token",
-                why: "An attacker can set it to none, or sign with your public key as an HS256 secret. Fix it in your config.",
-                names: "algorithms: [\"RS256\"]",
-              },
-              real: {
-                title: "What the gateway reads from the token",
-                lines: [
-                  {
-                    code: ["kid    ", "northbank-2026-12"],
-                    means: "Which public key to check the signature with.",
+              name: "Tokens",
+              stops: [
+                {
+                  name: "JWT",
+                  at: "sec-4-1",
+                  left: {
+                    topics: [
+                      ["Header", "sec-4-1"],
+                      ["Payload claims", "sec-4-1"],
+                      ["Signature", "sec-4-1"],
+                    ],
                   },
-                  {
-                    code: ["aud    ", "accounts-api"],
-                    means: "Must be this API's own name.",
+                  right: {
+                    title: "Check, in this order",
+                    topics: [
+                      ["alg allowlist", "sec-4-1"],
+                      ["kid and JWKS", "sec-4-1"],
+                      ["iss and aud", "sec-4-1"],
+                      ["exp and nbf", "sec-4-1"],
+                      ["scope and typ", "sec-4-1"],
+                    ],
                   },
-                  {
-                    code: ["scope  ", "accounts:read"],
-                    means: "Enough for GET, not for POST or DELETE.",
+                },
+                {
+                  name: "Token formats",
+                  at: "sec-4-2",
+                  right: {
+                    topics: [
+                      ["Self-contained JWT", "sec-4-2"],
+                      ["Opaque token", "sec-4-2", "later"],
+                      ["Phantom Token", "sec-4-2", "later"],
+                      ["JWE", "sec-4-2", "later"],
+                    ],
                   },
-                ],
-              },
+                },
+                {
+                  name: "Token lifetime",
+                  at: "sec-8",
+                  left: {
+                    topics: [
+                      ["5–15 min access tokens", "sec-8"],
+                      ["Reuse detection", "sec-2-2"],
+                      ["JWKS key rotation", "sec-8"],
+                    ],
+                  },
+                },
+              ],
+              checkpoint:
+                "At this point you can check a token properly, not just decode it.",
             },
             {
-              name: "Ownership check",
-              text: "The gateway passes your identity on, signed. The service checks that signature, then checks that this record is really yours.",
-              from: ["gateway", "Gateway"],
-              to: ["service", "Service"],
-              way: "to",
-              sent: ["badge", "signed identity"],
-              practice: {
-                idea: "Put the owner in the query itself",
-                why: "Nobody can forget the check, and someone else's record simply isn't found.",
-                names: "WHERE id = :id AND owner = :sub",
-              },
-              pitfall: {
-                idea: "Stopping at the scope check",
-                why: "accounts:read lets you read accounts, not everyone's. Change 42 to 43 in the URL and you see a stranger's.",
-                names: "BOLA / IDOR, first on the OWASP API Top 10",
-              },
-              real: {
-                title: "What the service compares",
-                lines: [
-                  {
-                    code: ["X-JWT-Assertion  sub    ", "user-1842"],
-                    means: "Who is asking, signed by the gateway.",
+              name: "Running it with WSO2",
+              stops: [
+                {
+                  name: "Identity Server",
+                  at: "sec-5",
+                  left: {
+                    title: "Building blocks",
+                    topics: [
+                      ["Applications", "sec-5-1"],
+                      ["User stores", "sec-5-1"],
+                      ["Federated IdPs", "sec-5-1"],
+                      ["Claim dialects", "sec-5-1"],
+                    ],
                   },
-                  {
-                    code: ["/accounts/42     owner  ", "user-1842"],
-                    means: "Who the record belongs to. If they differ, answer 404.",
+                  right: {
+                    topics: [
+                      ["Adaptive authentication", "sec-5-2"],
+                      ["Passkeys", "sec-5-2"],
+                      ["amr and acr", "sec-5-2", "later"],
+                      ["Organizations", "sec-5-2", "later"],
+                    ],
                   },
-                ],
-              },
+                },
+                {
+                  name: "API Manager",
+                  at: "sec-6",
+                  left: {
+                    topics: [
+                      ["API Gateway", "sec-6-1"],
+                      ["Throttling", "sec-6"],
+                      ["Mediation", "sec-6-2", "later"],
+                    ],
+                  },
+                  right: {
+                    title: "Control plane",
+                    topics: [
+                      ["Publisher", "sec-6-1"],
+                      ["Developer Portal", "sec-6-1"],
+                      ["Key Manager", "sec-6-1"],
+                      ["Traffic Manager", "sec-6-1", "later"],
+                    ],
+                  },
+                },
+                {
+                  name: "Gateway to service",
+                  at: "sec-7-1",
+                  right: {
+                    topics: [
+                      ["X-JWT-Assertion", "sec-6-2"],
+                      ["mTLS between services", "sec-8"],
+                      ["Ownership check", "sec-1-1"],
+                    ],
+                  },
+                },
+                {
+                  name: "Stronger tokens",
+                  at: "sec-7-2",
+                  left: {
+                    topics: [
+                      ["DPoP", "sec-7-2", "later"],
+                      ["OAuth 2.0 mTLS", "sec-7-2", "later"],
+                      ["Device Attestation", "sec-7-2", "later"],
+                    ],
+                  },
+                },
+                {
+                  name: "Defaults and checklist",
+                  at: "sec-8",
+                  right: {
+                    topics: [
+                      ["Quick-pick defaults", "sec-8"],
+                      ["Security checklist", "sec-9"],
+                    ],
+                  },
+                },
+              ],
+              checkpoint:
+                "At this point you can trace one request from sign-in to the database, and say who checks what.",
             },
           ]}
-          changes={[
-            {
-              job: "Proving it's you",
-              before: "Password + SMS code",
-              now: "Passkey",
-              why: "It only works on the real site, so a fake one gets nothing.",
-            },
-            {
-              job: "Giving an app access",
-              before: "Sharing your password",
-              now: "OAuth 2.0 scopes",
-              why: "The app gets limited access, and you can take it back.",
-            },
-            {
-              job: "Signing in to an app",
-              before: "Implicit flow",
-              now: "Authorization Code + PKCE",
-              why: "Tokens no longer show up in the URL.",
-            },
-            {
-              job: "Single sign-on",
-              before: "SAML 2.0 (XML)",
-              now: "OpenID Connect (JSON)",
-              why: "Easier for mobile and web apps. SAML still runs in many companies.",
-            },
-            {
-              job: "Keeping browser tokens",
-              before: "localStorage",
-              now: "BFF + HttpOnly cookie",
-              why: "Page scripts can't read the token.",
-            },
-            {
-              job: "Calls between services",
-              before: "Trusted once inside",
-              now: "mTLS + signed identity",
-              why: "One broken service no longer opens the rest.",
-            },
-          ]}
-          compare={{
-            title: "What each token is for",
-            head: [
-              "Token",
-              "In plain words",
-              "Who reads it",
-              "Send to an API",
-              "How long it lives",
-              "Good to know",
-            ],
-            rows: [
-              [
-                "ID Token",
-                "Who signed in, when and how",
-                "The app",
-                "No",
-                "Short",
-                "Always a JWT. aud is the app's client_id",
-              ],
-              [
-                "Access Token",
-                "What the app may do",
-                "The API",
-                "Yes",
-                "5–15 min",
-                "JWT or opaque. aud is the API",
-              ],
-              [
-                "Refresh Token",
-                "Gets a new access token",
-                "Identity Provider",
-                "No",
-                "7–30 days idle",
-                "Use once, then replace. Reuse means theft",
-              ],
-              [
-                "SSO session",
-                "Keeps you signed in across apps",
-                "Identity Provider",
-                "No",
-                "Until sign-out or timeout",
-                "Signing out of one app does not end it",
-              ],
-              [
-                "X-JWT-Assertion",
-                "Your identity, past the gateway",
-                "The service",
-                "Inside only",
-                "Set by the gateway",
-                "Signed by the gateway, so verify it",
-              ],
-            ],
-          }}
-          lists={[
-            {
-              title: "Words you will meet",
-              rows: [
-                ["Claim", "One fact in a token, like your user ID."],
-                ["Scope", "An action the app may do, like accounts:read."],
-                ["Audience", "The API a token is meant for (aud)."],
-                ["Bearer", "Whoever holds the token can use it."],
-                ["JWKS", "Where the provider publishes its public keys."],
-              ],
-            },
-            {
-              title: "Easy to mix up",
-              rows: [
-                ["OAuth 2.0", "Lets an app call APIs. It is not sign-in."],
-                ["OpenID Connect", "Adds sign-in on top of OAuth 2.0."],
-                ["SAML 2.0", "Enterprise sign-in, in XML."],
-                ["JWS", "Signed, but anyone can read it."],
-                ["JWE", "Encrypted, so the claims are hidden."],
-              ],
-            },
-            {
-              title: "Check a JWT, in order",
-              ordered: true,
-              rows: [
-                ["alg", "On your own allowlist"],
-                ["kid", "Find the key in JWKS"],
-                ["Signature", "Valid for that key"],
-                ["iss, aud", "Right issuer, meant for you"],
-                ["exp, nbf", "Within 30–60s of clock skew"],
-                ["scope, typ", "Allowed, and at+jwt"],
-              ],
-            },
-          ]}
-          never={[
-            "Send an ID Token to an API",
-            "Put personal data or secrets in a signed JWT",
-            "Allow wildcard redirect URIs",
-            "Trust a user ID sent in a plain header",
-          ]}
-          takeaway="Signing in proves who you are. A token says what an app may do for you. Only the service that owns the data can say which records are yours."
         />
 
         <div className="container">
@@ -2801,6 +2730,322 @@ export function IdentityApiSecurityHandbook() {
           </div>
         </section>
         </div>
+
+        {/* SUMMARY */}
+        <TopicOverview
+          topic="Identity & API security"
+          lead="An API has to know who is calling, what the app may do, and whether the data is theirs. Each question needs its own answer."
+          basics={{
+            goalsTitle: "The questions it answers",
+            goals: [
+              ["Authentication", "Who are you?"],
+              ["Federation", "Who vouches for you?"],
+              ["Delegation", "What may this app do for you?"],
+              ["Authorization", "Are you allowed to do this, to this record?"],
+            ],
+            ideasTitle: "The ideas behind it",
+            ideas: [
+              {
+                icon: "cookie",
+                name: "Session",
+                text: "You sign in once. The server remembers you and gives your browser a cookie.",
+                but: "every app still needs its own password for you.",
+              },
+              {
+                icon: "provider",
+                name: "Single sign-on",
+                text: "Apps send you to one identity provider and trust its signed answer.",
+                but: "the app still can't call an API for you.",
+              },
+              {
+                icon: "token",
+                name: "Access token",
+                text: "A signed, short-lived pass. It lets an app call an API for you, within set scopes.",
+                but: "it names actions, not which records are yours.",
+              },
+              {
+                icon: "badge",
+                name: "Ownership check",
+                text: "The service that holds the data compares the record's owner with you.",
+                but: "every endpoint has to do it, every time.",
+              },
+            ],
+          }}
+          parts={[
+            {
+              name: "Sign-in",
+              text: "You prove who you are once, at one trusted place, and other apps can reuse that session. The app never sees your password.",
+              from: ["you", "You"],
+              to: ["provider", "Identity Provider"],
+              way: "to",
+              sent: ["passkey", "passkey or password"],
+              practice: {
+                idea: "Use the code flow with PKCE in every app",
+                why: "A stolen code is useless without the verifier, and only your app has that.",
+                names: "response_type=code, code_challenge_method=S256",
+              },
+              pitfall: {
+                idea: "Asking for the password in your own app",
+                why: "Your app can now leak it, and passkeys, MFA and single sign-on stop working. Redirect to the provider.",
+                names: "grant_type=password",
+              },
+              real: {
+                title: "Inside the sign-in",
+                lines: [
+                  {
+                    code: ["response_type   ", "code"],
+                    means: "Asks for a one-time code, so no token lands in the URL.",
+                  },
+                  {
+                    code: ["code_challenge  ", "R6gnYZtw9abrXGWlLwAkvpYsQH1m0wmOWoDavtwLBiY"],
+                    means: "Sent now: the SHA-256 of the verifier.",
+                  },
+                  {
+                    code: ["code_verifier   ", "8Sl9zZgCQDLrqJ5u__60rbSVhKDRLnv9KHt-WwuCs8k"],
+                    means: "Sent later with the code. The provider hashes it to compare.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Access token",
+              text: "The app swaps the sign-in code for a signed token. It says who you are, which API it is for, what is allowed and when it expires.",
+              from: ["provider", "Identity Provider"],
+              to: ["app", "App"],
+              way: "to",
+              sent: ["token", "access token"],
+              practice: {
+                idea: "Let access tokens expire in 5–15 minutes",
+                why: "A signed token is hard to cancel, so a short life limits a thief. Renew with a refresh token that changes on each use.",
+                names: "expires_in=600, refresh token rotation",
+              },
+              pitfall: {
+                idea: "Keeping tokens in localStorage",
+                why: "One injected script can read them and send them away. Keep them on your server and give the browser a cookie.",
+                names: "BFF, Set-Cookie: HttpOnly; Secure; SameSite=Lax",
+              },
+              real: {
+                title: "Inside the token",
+                lines: [
+                  {
+                    code: ["iss  ", "https://id.northbank.test"],
+                    means: "Who signed you in.",
+                  },
+                  {
+                    code: ["sub  ", "user-1842"],
+                    means: "Which user you are.",
+                  },
+                  {
+                    code: ["iat  ", "1797397200"],
+                    means: "When it was issued, in seconds since 1970.",
+                  },
+                  {
+                    code: ["exp  ", "1797397800"],
+                    means: "600 seconds later, it stops working.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Gateway check",
+              text: "The gateway checks the signature with the provider's public key, without calling the provider each time. Then it checks expiry, audience, scope and limits.",
+              from: ["app", "App"],
+              to: ["gateway", "Gateway"],
+              way: "to",
+              sent: ["gateway", "request + token"],
+              practice: {
+                idea: "Check who the token is for, not only its signature",
+                why: "A token made for another API is validly signed too. Without the aud check, yours would accept it.",
+                names: "iss, aud, exp, then scope",
+              },
+              pitfall: {
+                idea: "Trusting the alg written in the token",
+                why: "An attacker can set it to none, or sign with your public key as an HS256 secret. Fix it in your config.",
+                names: "algorithms: [\"RS256\"]",
+              },
+              real: {
+                title: "What the gateway reads from the token",
+                lines: [
+                  {
+                    code: ["kid    ", "northbank-2026-12"],
+                    means: "Which public key to check the signature with.",
+                  },
+                  {
+                    code: ["aud    ", "accounts-api"],
+                    means: "Must be this API's own name.",
+                  },
+                  {
+                    code: ["scope  ", "accounts:read"],
+                    means: "Enough for GET, not for POST or DELETE.",
+                  },
+                ],
+              },
+            },
+            {
+              name: "Ownership check",
+              text: "The gateway passes your identity on, signed. The service checks that signature, then checks that this record is really yours.",
+              from: ["gateway", "Gateway"],
+              to: ["service", "Service"],
+              way: "to",
+              sent: ["badge", "signed identity"],
+              practice: {
+                idea: "Put the owner in the query itself",
+                why: "Nobody can forget the check, and someone else's record simply isn't found.",
+                names: "WHERE id = :id AND owner = :sub",
+              },
+              pitfall: {
+                idea: "Stopping at the scope check",
+                why: "accounts:read lets you read accounts, not everyone's. Change 42 to 43 in the URL and you see a stranger's.",
+                names: "BOLA / IDOR, first on the OWASP API Top 10",
+              },
+              real: {
+                title: "What the service compares",
+                lines: [
+                  {
+                    code: ["X-JWT-Assertion  sub    ", "user-1842"],
+                    means: "Who is asking, signed by the gateway.",
+                  },
+                  {
+                    code: ["/accounts/42     owner  ", "user-1842"],
+                    means: "Who the record belongs to. If they differ, answer 404.",
+                  },
+                ],
+              },
+            },
+          ]}
+          changes={[
+            {
+              job: "Proving it's you",
+              before: "Password + SMS code",
+              now: "Passkey",
+              why: "It only works on the real site, so a fake one gets nothing.",
+            },
+            {
+              job: "Giving an app access",
+              before: "Sharing your password",
+              now: "OAuth 2.0 scopes",
+              why: "The app gets limited access, and you can take it back.",
+            },
+            {
+              job: "Signing in to an app",
+              before: "Implicit flow",
+              now: "Authorization Code + PKCE",
+              why: "Tokens no longer show up in the URL.",
+            },
+            {
+              job: "Single sign-on",
+              before: "SAML 2.0 (XML)",
+              now: "OpenID Connect (JSON)",
+              why: "Easier for mobile and web apps. SAML still runs in many companies.",
+            },
+            {
+              job: "Keeping browser tokens",
+              before: "localStorage",
+              now: "BFF + HttpOnly cookie",
+              why: "Page scripts can't read the token.",
+            },
+            {
+              job: "Calls between services",
+              before: "Trusted once inside",
+              now: "mTLS + signed identity",
+              why: "One broken service no longer opens the rest.",
+            },
+          ]}
+          compare={{
+            title: "What each token is for",
+            head: [
+              "Token",
+              "In plain words",
+              "Who reads it",
+              "Send to an API",
+              "How long it lives",
+              "Good to know",
+            ],
+            rows: [
+              [
+                "ID Token",
+                "Who signed in, when and how",
+                "The app",
+                "No",
+                "Short",
+                "Always a JWT. aud is the app's client_id",
+              ],
+              [
+                "Access Token",
+                "What the app may do",
+                "The API",
+                "Yes",
+                "5–15 min",
+                "JWT or opaque. aud is the API",
+              ],
+              [
+                "Refresh Token",
+                "Gets a new access token",
+                "Identity Provider",
+                "No",
+                "7–30 days idle",
+                "Use once, then replace. Reuse means theft",
+              ],
+              [
+                "SSO session",
+                "Keeps you signed in across apps",
+                "Identity Provider",
+                "No",
+                "Until sign-out or timeout",
+                "Signing out of one app does not end it",
+              ],
+              [
+                "X-JWT-Assertion",
+                "Your identity, past the gateway",
+                "The service",
+                "Inside only",
+                "Set by the gateway",
+                "Signed by the gateway, so verify it",
+              ],
+            ],
+          }}
+          lists={[
+            {
+              title: "Words you will meet",
+              rows: [
+                ["Claim", "One fact in a token, like your user ID."],
+                ["Scope", "An action the app may do, like accounts:read."],
+                ["Audience", "The API a token is meant for (aud)."],
+                ["Bearer", "Whoever holds the token can use it."],
+                ["JWKS", "Where the provider publishes its public keys."],
+              ],
+            },
+            {
+              title: "Easy to mix up",
+              rows: [
+                ["OAuth 2.0", "Lets an app call APIs. It is not sign-in."],
+                ["OpenID Connect", "Adds sign-in on top of OAuth 2.0."],
+                ["SAML 2.0", "Enterprise sign-in, in XML."],
+                ["JWS", "Signed, but anyone can read it."],
+                ["JWE", "Encrypted, so the claims are hidden."],
+              ],
+            },
+            {
+              title: "Check a JWT, in order",
+              ordered: true,
+              rows: [
+                ["alg", "On your own allowlist"],
+                ["kid", "Find the key in JWKS"],
+                ["Signature", "Valid for that key"],
+                ["iss, aud", "Right issuer, meant for you"],
+                ["exp, nbf", "Within 30–60s of clock skew"],
+                ["scope, typ", "Allowed, and at+jwt"],
+              ],
+            },
+          ]}
+          never={[
+            "Send an ID Token to an API",
+            "Put personal data or secrets in a signed JWT",
+            "Allow wildcard redirect URIs",
+            "Trust a user ID sent in a plain header",
+          ]}
+          takeaway="Signing in proves who you are. A token says what an app may do for you. Only the service that owns the data can say which records are yours."
+        />
       </main>
     </>
   );

@@ -8,7 +8,7 @@ export const HANDBOOKS: HandbookMeta[] = [
     title: "Cryptography Handbook",
     shortTitle: "Cryptography",
     category: "Security",
-    readingTimeMinutes: 19,
+    readingTimeMinutes: 21,
     tags: ["Hashing", "AES-GCM", "RSA", "ECC", "Post-Quantum", "PKI", "TLS 1.3"],
     description:
       "A practical technical reference covering security properties, encoding vs. hashing vs. encryption, key spaces, symmetric ciphers and modes, RSA and DSA math, Diffie-Hellman forward secrecy, elliptic curves, post-quantum standards, PKI, and TLS 1.3.",
@@ -19,7 +19,7 @@ export const HANDBOOKS: HandbookMeta[] = [
     title: "Identity & API Security Handbook",
     shortTitle: "Identity & API",
     category: "Security",
-    readingTimeMinutes: 18,
+    readingTimeMinutes: 19,
     tags: [
       "OAuth 2.0",
       "OIDC",

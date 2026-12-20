@@ -93,11 +93,11 @@ export function TopicOverview({
   takeaway,
 }: TopicOverviewProps) {
   return (
-    <section id="sec-overview" className="overview container">
+    <section id="sec-summary" className="overview container">
       <div className="sheet">
         <div className="sheet__head">
           <h2>
-            <mark>{topic}</mark> overview
+            <mark>{topic}</mark> summary
           </h2>
           <p>{lead}</p>
         </div>

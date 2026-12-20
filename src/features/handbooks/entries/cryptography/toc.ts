@@ -9,11 +9,11 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
     keywords: ["overview", "reference", "handbook", "cryptography"],
   },
   {
-    id: "sec-overview",
-    label: "Overview: The Toolbox",
-    shortLabel: "Overview",
+    id: "sec-roadmap",
+    label: "Roadmap: What to Learn, in Order",
+    shortLabel: "Roadmap",
     level: 2,
-    keywords: ["mental mode", "toolbox", "tls", "ipsec", "ssh"],
+    keywords: ["roadmap", "learning path", "learn", "order", "beginner"],
   },
   {
     id: "sec-1",
@@ -206,5 +206,12 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
     shortLabel: "Security Checklist",
     level: 2,
     keywords: ["checklist", "guardrails", "best practices", "ecb", "nonce reuse", "jwt", "mac-then-encrypt", "static rsa", "argon2id", "libsodium", "tink"],
+  },
+  {
+    id: "sec-summary",
+    label: "Summary: The Toolbox",
+    shortLabel: "Summary",
+    level: 2,
+    keywords: ["summary", "recap", "takeaways", "mental model", "toolbox", "tls", "ipsec", "ssh"],
   },
 ];
