@@ -26,16 +26,26 @@ export function SmartFloatingToc({
     }
   }, []);
 
-  const handleMouseEnter = () => {
+  const shouldUseHover = (event: React.PointerEvent<HTMLElement>) =>
+    event.pointerType === "mouse" && window.innerWidth > 960;
+
+  const handlePointerEnter = (event: React.PointerEvent<HTMLElement>) => {
+    if (!shouldUseHover(event)) return;
     clearCloseTimer();
     setIsOpen(true);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (event: React.PointerEvent<HTMLElement>) => {
+    if (!shouldUseHover(event)) return;
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
       setIsOpen(false);
     }, 160);
+  };
+
+  const handleToggle = () => {
+    clearCloseTimer();
+    setIsOpen((prev) => !prev);
   };
 
   useEffect(() => {
@@ -45,7 +55,7 @@ export function SmartFloatingToc({
       if (event.key === "Escape") setIsOpen(false);
     };
 
-    const onPointerDown = (event: MouseEvent) => {
+    const onPointerDown = (event: PointerEvent) => {
       if (
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
@@ -55,10 +65,10 @@ export function SmartFloatingToc({
     };
 
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("pointerdown", onPointerDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [isOpen]);
 
@@ -104,7 +114,10 @@ export function SmartFloatingToc({
 
     window.history.replaceState(null, "", `#${id}`);
 
-    if (window.innerWidth <= 960) {
+    if (
+      window.innerWidth <= 960 ||
+      !window.matchMedia("(hover: hover)").matches
+    ) {
       setIsOpen(false);
     }
   };
@@ -114,8 +127,8 @@ export function SmartFloatingToc({
       ref={containerRef}
       className={`hb-toc${isOpen ? " hb-toc--open" : ""}`}
       aria-label="Handbook outline navigation"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       {/* Collapsed vertical minimap tick rail (desktop) */}
       <button
@@ -124,8 +137,12 @@ export function SmartFloatingToc({
         aria-label="Open handbook table of contents"
         aria-expanded={isOpen}
         aria-controls="hbFloatingTocPanel"
-        onClick={() => setIsOpen((prev) => !prev)}
-        onFocus={() => setIsOpen(true)}
+        onClick={handleToggle}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) {
+            setIsOpen(true);
+          }
+        }}
       >
         {toc.map((item) => {
           const isActive = item.id === activeId;
@@ -148,7 +165,7 @@ export function SmartFloatingToc({
         aria-label="Toggle handbook outline"
         aria-expanded={isOpen}
         aria-controls="hbFloatingTocPanel"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={handleToggle}
       >
         <span className="hb-toc-mobile-fab__bars" aria-hidden="true">
           <span style={{ width: 14 }} />
