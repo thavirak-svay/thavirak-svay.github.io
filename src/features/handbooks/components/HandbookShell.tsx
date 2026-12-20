@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import type { HandbookMeta } from "../types";
 import { useActiveHeading } from "../hooks/useActiveHeading";
-import { ChapterRail } from "./ChapterRail";
 import { HandbooksTopNav } from "./HandbooksTopNav";
 import { SmartFloatingToc } from "./SmartFloatingToc";
 
@@ -23,11 +22,6 @@ export function HandbookShell({ handbook, children }: HandbookShellProps) {
         onSelectHeading={selectHeading}
       />
       <SmartFloatingToc
-        toc={handbook.toc}
-        activeId={activeId}
-        onSelect={selectHeading}
-      />
-      <ChapterRail
         toc={handbook.toc}
         activeId={activeId}
         onSelect={selectHeading}
