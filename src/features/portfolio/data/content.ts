@@ -16,7 +16,7 @@ export const experienceYears = () =>
   );
 
 const siteBio =
-  "Building platform infrastructure, account security, and real-time event streaming at Wing Bank. Started in frontend before moving into backend systems across banking, e-commerce, and healthcare. Writes engineering handbooks on cryptography and API security.";
+  "Builds platform infrastructure, account security, and real-time event streaming at Wing Bank. Started in frontend before moving into backend systems across banking, e-commerce, and healthcare. Keeps production services observable and predictable under load. Uses AI coding agents in the engineering workflow for design and debugging.";
 
 export const profile = {
   name: "Thavirak Svay",
@@ -27,7 +27,7 @@ export const profile = {
   // which its work history already covers, to stay on one A4 page.
   summary: (years?: number) =>
     years
-      ? `Backend developer with ${years}+ years of experience building platform infrastructure, account security, and real-time event streaming at Wing Bank. Background spans backend and full-stack systems across banking, e-commerce, and healthcare.`
+      ? `Backend developer with ${years}+ years of experience building platform infrastructure, account security, and real-time event streaming at Wing Bank. Keeps production services observable and predictable under load. Uses AI coding agents in the engineering workflow for design and debugging.`
       : siteBio,
 };
 
@@ -58,21 +58,21 @@ export const experiences: Job[] = [
         title: "Backend Developer, Platform Team",
         period: "February 2024 – Present",
         items: [
-          "Maintain and extend the internal Java and Spring Boot framework that all of Wing Bank's microservices run on.",
-          "Build account security microservices and update their authentication and authorization flows whenever the bank launches a new account type or product.",
-          "Develop distributed Server-Sent Events (SSE) services that consume Apache Kafka events, stream real-time updates to the Wing mobile app, and scale horizontally with traffic.",
+          "Maintain and extend Wing Bank's internal microservice framework in Java and Spring Boot.",
+          "Build account security microservices and adapt authentication and authorization flows for new account types and banking products.",
+          "Develop distributed Server-Sent Events services that consume Apache Kafka topics, stream live updates to the Wing mobile app, and scale horizontally with traffic.",
           "Implement device attestation so only requests from genuine devices reach the API gateway and microservices.",
-          "Use WSO2 API Manager for gateway routing and rate limiting, and WSO2 Identity Server for OAuth 2.0 and OpenID Connect authentication.",
+          "Configure WSO2 API Manager for gateway routing and rate limiting, and WSO2 Identity Server for OAuth 2.0 and OpenID Connect authentication.",
         ],
       },
       {
         title: "Full-Stack Developer, Wing Commerce",
         period: "October 2022 – February 2024",
         items: [
-          "Built the NestJS and Firebase backends for WingShopping (online store) and WingTicketing (ticket booking), covering product catalogs, checkout, booking flows, and third-party API integrations.",
-          "Developed Java and Spring Boot order and payment services for Wing Unified, a shared commerce platform handling order management, transaction processing, and multi-provider payments.",
-          "Built the bank's configuration management database (CMDB) with a Spring Boot backend and Next.js frontend, automating inventory sync across servers, apps, databases, and network devices from monitoring tools.",
-          "Shipped React features for WingMall, Wing's food delivery platform, as part of a Scrum team.",
+          "Built the bank's internal CMDB in Spring Boot and Next.js to sync server, application, database, and network inventory from monitoring tools.",
+          "Developed order and payment services in Java and Spring Boot for Wing Unified, a shared commerce platform supporting transaction processing and multi-provider payments.",
+          "Delivered backends in NestJS and Firebase for WingShopping and WingTicketing, covering product catalogs, checkout, ticket booking, and third-party API integrations.",
+          "Enhanced the web portal in React for WingMall, Wing's food delivery platform.",
           "Built serverless APIs and event-driven triggers for the WingMall web and mobile apps using Cloud Functions for Firebase.",
           "Designed Cloud Firestore data models and wrote Firebase Security Rules to enforce authorization on application data.",
         ],
@@ -98,9 +98,8 @@ export const experiences: Job[] = [
       {
         title: "Web Developer",
         items: [
-          "Built the Nuxt frontend of a global identity verification platform for politically exposed person (PEP) screening, integrating KYC and AML data providers.",
-          "Developed Go microservices backed by Dgraph for graph data and Elasticsearch for search.",
-          "Integrated third-party services for billing, external data providers, and CRM.",
+          "Built the web frontend in Nuxt for a global identity verification and politically exposed person screening platform.",
+          "Developed microservices in Go backed by Dgraph for entity relationships, Elasticsearch for screening search, and external KYC and AML data providers.",
         ],
       },
     ],
@@ -114,12 +113,13 @@ export const experiences: Job[] = [
       {
         title: "Frontend Developer",
         items: [
-          "Built React frontends for business systems in healthcare, payroll, and GPS fleet tracking alongside designers and the API team.",
-          "Developed Node.js and Express APIs along with chatbots for Telegram and Facebook Messenger.",
+          "Built the web frontend for an electronic medical records system covering patient records, appointments, and role-based access.",
+          "Developed the web interface for a payroll management system handling salary calculation, leave tracking, and performance reviews.",
+          "Built real-time GPS fleet tracking dashboards for vehicle monitoring, zone management, and driver records.",
         ],
       },
     ],
-    stack: ["React", "JavaScript", "Node.js", "Express"],
+    stack: ["React", "JavaScript"],
   },
 ];
 export const education = [
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     title: "Internal service framework",
     company: "Wing Bank",
     summary:
-      "Wing Bank's shared Java and Spring Boot foundation for microservices, maintained and extended by the platform team.",
+      "Shared microservice framework in Java and Spring Boot that powers Wing Bank's backend services.",
     tags: ["Java", "Spring Boot"],
   },
   {
@@ -157,21 +157,21 @@ export const projects: Project[] = [
     title: "CMDB",
     company: "Wing Bank",
     summary:
-      "Configuration management database built end to end in Spring Boot and Next.js, syncing servers, applications, databases, and network devices from monitoring tools.",
+      "Internal configuration management database in Spring Boot and Next.js that syncs server, application, database, and network inventory from monitoring tools.",
     tags: ["Java", "Spring Boot", "Next.js"],
   },
   {
     title: "Wing commerce platforms",
     company: "Wing Commerce",
     summary:
-      "Full-stack delivery across WingMall (food delivery), WingShopping (online retail), WingTicketing (bookings), and Wing Unified (shared order and payment services).",
+      "Commerce backends and web apps across WingMall for food delivery, WingShopping for online retail, WingTicketing for bookings, and Wing Unified for shared orders and payments.",
     tags: ["React", "NestJS", "Firebase", "Java", "Spring Boot"],
   },
   {
     title: "Engineering handbooks",
     company: "Personal",
     summary:
-      "Standalone technical guides on Cryptography and Identity and API Security, with worked math examples, sequence diagrams, and production defaults.",
+      "Standalone engineering guides covering cryptography, identity, and API security, with worked examples, sequence diagrams, and production defaults.",
     tags: ["Cryptography", "OAuth 2.0", "OIDC", "WSO2"],
     href: "/handbooks/",
   },
@@ -180,7 +180,7 @@ export const stack = [
   { category: "Languages", items: ["Java", "Go", "TypeScript", "JavaScript"] },
   {
     category: "Backend",
-    items: ["Spring Boot", "NestJS", "Node.js", "Express"],
+    items: ["Spring Boot", "NestJS", "Node.js", "Express", "Firebase"],
   },
   {
     category: "Data and messaging",
@@ -188,7 +188,6 @@ export const stack = [
       "PostgreSQL",
       "Oracle Database",
       "Apache Kafka",
-      "Firebase",
       "Cloud Firestore",
       "Elasticsearch",
       "Dgraph",

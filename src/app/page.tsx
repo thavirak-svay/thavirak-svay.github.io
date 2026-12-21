@@ -108,7 +108,10 @@ export default function Home() {
                       label: "Tech stack",
                       value: "Java, Spring Boot, Kafka, WSO2, NestJS",
                     },
-                    { label: "Domains", value: "Banking, Fintech, E-commerce" },
+                    {
+                      label: "Domains",
+                      value: "Banking, E-commerce, Healthcare",
+                    },
                   ].map((f) => (
                     <div key={f.label}>
                       <dt className="text-[0.78rem] text-(--muted)">

@@ -7,9 +7,13 @@
 
 /* Refract Design System Tokens (unified across portfolio & handbooks) */
 :root {
-  --font-display: var(--font-farro), "Farro", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-funnel-sans), "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-google-sans-code), "Google Sans Code", ui-monospace, SFMono-Regular, monospace;
+  --font-display:
+    var(--font-farro), "Farro", ui-sans-serif, system-ui, sans-serif;
+  --font-body:
+    var(--font-funnel-sans), "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-google-sans-code), "Google Sans Code", ui-monospace,
+    SFMono-Regular, monospace;
 
   /* Ink */
   --text: #0f2133;
@@ -295,6 +299,54 @@ section[id] {
   pointer-events: none;
 }
 
+.handbook-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    rgba(143, 211, 247, 0.22) 50%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+@keyframes handbook-sheen {
+  0%,
+  72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes handbook-arrow-nudge {
+  0%,
+  74%,
+  100% {
+    transform: translate(0, 0);
+  }
+  84% {
+    transform: translate(1.5px, -1.5px);
+  }
+  92% {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .handbook-bar::after {
+    animation: handbook-sheen 5.5s var(--ease-out) 1s infinite;
+  }
+  .handbook-bar__arrow {
+    animation: handbook-arrow-nudge 5.5s var(--ease-out) 1s infinite;
+  }
+}
+
 .handbook-bar > * {
   position: relative;
   z-index: 1;
@@ -318,7 +370,8 @@ section[id] {
   background: rgba(251, 254, 254, 0.08);
   transition:
     color var(--dur-move) ease,
-    background-color var(--dur-move) ease;
+    background-color var(--dur-move) ease,
+    transform var(--dur-move) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -329,12 +382,18 @@ section[id] {
   .handbook-bar:hover::before {
     transform: translateX(0);
   }
+  .handbook-bar:hover::after {
+    animation: none;
+    opacity: 0;
+  }
   .handbook-bar:hover .handbook-bar__icon {
     color: var(--accent-ink);
   }
   .handbook-bar:hover .handbook-bar__arrow {
+    animation: none;
     background: var(--white);
     color: var(--accent);
+    transform: translate(1.5px, -1.5px);
   }
 }
 
