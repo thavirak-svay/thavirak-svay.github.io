@@ -385,7 +385,7 @@ export function IdentityApiSecurityHandbook() {
                         Authorization (AuthZ · RBAC / ABAC)
                       </div>
                       <div className="mm-node-desc">
-                        &quot;May you act on account #4821?&quot; — enforced by
+                        &quot;May you edit project #4821?&quot; — enforced by
                         the owning service
                       </div>
                     </div>
@@ -479,7 +479,7 @@ export function IdentityApiSecurityHandbook() {
                           <strong>Fine-Grained AuthZ</strong>
                         </td>
                         <td>
-                          Does user <code>sub</code> own this account or hold
+                          Does user <code>sub</code> own this record or hold
                           role <code>approver</code>?
                         </td>
                         <td>Resource Server (Microservice)</td>
@@ -1347,7 +1347,8 @@ export function IdentityApiSecurityHandbook() {
                   <code>Base64Url</code> segments:{" "}
                   <code>header.payload.signature</code>. Because header and
                   payload are encoded, not encrypted, keep PII, secrets, and
-                  internal account numbers out of tokens that clients can see.
+                  internal record identifiers out of tokens that clients can
+                  see.
                 </p>
 
                 <div
@@ -1364,10 +1365,10 @@ export function IdentityApiSecurityHandbook() {
 
 // Payload
 {
-  "iss": "https://id.bank.example/oauth2/token",
+  "iss": "https://id.example.com/oauth2/token",
   "sub": "usr_91f4c2a8",
-  "aud": "https://api.bank.example/accounts",
-  "scope": "accounts:read transfers:write",
+  "aud": "https://api.example.com/projects",
+  "scope": "projects:read documents:write",
   "iat": 1776247200,
   "exp": 1776247500,
   "jti": "tok_7b3e90a1"
@@ -1650,7 +1651,7 @@ export function IdentityApiSecurityHandbook() {
                         </td>
                         <td>Hidden outside, rich inside</td>
                         <td>
-                          Banking &amp; fintech architectures with API Gateway
+                          High-assurance API architectures behind an API Gateway
                         </td>
                       </tr>
                       <tr>
@@ -1836,7 +1837,7 @@ export function IdentityApiSecurityHandbook() {
                         </td>
                         <td>
                           Translates internal attributes (e.g.,{" "}
-                          <code>cif_id</code>, <code>kyc_tier</code>) into JWT
+                          <code>org_id</code>, <code>plan_tier</code>) into JWT
                           claims governed by OIDC scopes.
                         </td>
                         <td>
@@ -1868,13 +1869,13 @@ export function IdentityApiSecurityHandbook() {
                       <strong>Step 2 (conditional):</strong> Trigger{" "}
                       <code>TOTP</code>, push notification, or SMS or email OTP
                       when device fingerprint, IP reputation, user role, or
-                      transaction risk crosses a threshold.
+                      action risk crosses a threshold.
                     </li>
                     <li>
                       <strong>Token claims:</strong> Reflect completed factors
                       in <code>amr</code> and assurance level in{" "}
-                      <code>acr</code> so downstream financial APIs can require
-                      strong auth for high-value transfers.
+                      <code>acr</code> so downstream APIs can require strong
+                      auth for sensitive operations.
                     </li>
                   </ul>
                 </div>
@@ -2490,7 +2491,7 @@ export function IdentityApiSecurityHandbook() {
                       fontSize="9.6"
                       fill="#0f2133"
                     >
-                      3. POST /v1/transfers (Bearer &lt;JWT&gt; + Device
+                      3. POST /v1/documents (Bearer &lt;JWT&gt; + Device
                       Attestation)
                     </text>
 
@@ -2601,7 +2602,7 @@ export function IdentityApiSecurityHandbook() {
                   </svg>
                 </div>
                 <div className="diagram-caption">
-                  Figure 7.1. End-to-end banking API request. WSO2 IS issues
+                  Figure 7.1. End-to-end protected API request. WSO2 IS issues
                   tokens, WSO2 APIM validates at the edge, and the Spring Boot
                   microservice verifies gateway trust and record ownership
                   before returning through the gateway.
@@ -2629,8 +2630,8 @@ SecurityFilterChain apiSecurity(HttpSecurity http, JwtDecoder apimGatewayJwtDeco
 }
 
 // Inside controller or service: scope query to caller (prevents BOLA/IDOR)
-Account getAccount(String accountId, @AuthenticationPrincipal Jwt jwt) {
-  return accountRepo.findByIdAndOwnerId(accountId, jwt.getSubject())
+Document getDocument(String docId, @AuthenticationPrincipal Jwt jwt) {
+  return documentRepo.findByIdAndOwnerId(docId, jwt.getSubject())
     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 }`}</code>
                   </pre>
@@ -2645,16 +2646,16 @@ Account getAccount(String accountId, @AuthenticationPrincipal Jwt jwt) {
                   </h3>
                   <p>
                     Standard bearer tokens work for whoever holds the string.
-                    High-assurance financial APIs bind tokens to a cryptographic
-                    client key in the JWT <code>cnf</code> (confirmation) claim:
+                    High-assurance APIs bind tokens to a cryptographic client
+                    key in the JWT <code>cnf</code> (confirmation) claim:
                   </p>
                   <ul>
                     <li>
                       <strong>OAuth 2.0 mTLS (RFC 8705).</strong> The
                       authorization server binds the access token to the
                       client&apos;s X.509 certificate thumbprint (
-                      <code>cnf.x5t#S256</code>). Use this for open banking and
-                      B2B partners.
+                      <code>cnf.x5t#S256</code>). Use this for regulated B2B
+                      integrations and partner APIs.
                     </li>
                     <li>
                       <strong>DPoP (RFC 9449).</strong> The client generates an
@@ -2675,7 +2676,7 @@ Account getAccount(String accountId, @AuthenticationPrincipal Jwt jwt) {
                     proves that an untampered app on a real device sent the
                     request. Verify attestation tokens at the API gateway or a
                     dedicated security service before issuing sensitive tokens
-                    or allowing high-risk transactions.
+                    or allowing high-risk operations.
                   </p>
                 </div>
               </div>
@@ -2865,9 +2866,9 @@ Account getAccount(String accountId, @AuthenticationPrincipal Jwt jwt) {
                     4. Enforce resource ownership inside each microservice
                   </strong>
                   Gateway scope checks prove that the client may call{" "}
-                  <code>/accounts</code>. The microservice must still check that{" "}
-                  <code>sub</code> may access that specific account ID, which
-                  prevents IDOR.
+                  <code>/documents</code>. The microservice must still check
+                  that <code>sub</code> may access that specific document ID,
+                  which prevents IDOR.
                 </li>
                 <li>
                   <strong>
@@ -2896,9 +2897,9 @@ Account getAccount(String accountId, @AuthenticationPrincipal Jwt jwt) {
                   <strong>
                     8. Use granular scopes and environment-isolated Key Managers
                   </strong>
-                  Keep development, staging (UAT), and production issuers and
-                  signing keys separate, and scope tokens narrowly (such as{" "}
-                  <code>accounts:read</code> and <code>transfers:write</code>).
+                  Keep development, staging, and production issuers and signing
+                  keys separate, and scope tokens narrowly (such as{" "}
+                  <code>projects:read</code> and <code>documents:write</code>).
                 </li>
               </ul>
             </div>
@@ -3097,7 +3098,7 @@ Account getAccount(String accountId, @AuthenticationPrincipal Jwt jwt) {
               title: "Words you will meet",
               rows: [
                 ["Claim", "One fact in a token, such as your user ID."],
-                ["Scope", "An action the app may do, such as accounts:read."],
+                ["Scope", "An action the app may do, such as projects:read."],
                 ["Audience", "The API a token is meant for (aud)."],
                 ["Bearer", "Whoever holds the token can use it."],
                 ["JWKS", "Where the provider publishes its public keys."],
