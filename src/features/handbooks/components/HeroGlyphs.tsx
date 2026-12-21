@@ -1,4 +1,12 @@
-import { siJsonwebtokens, siOpenid } from "simple-icons";
+import {
+  siDocker,
+  siGitlab,
+  siHelm,
+  siJsonwebtokens,
+  siKubernetes,
+  siOpenid,
+  siVault,
+} from "simple-icons";
 import {
   LogoField,
   type Logo,
@@ -35,6 +43,13 @@ const GLYPHS = {
     KEY,
     icon(siJsonwebtokens),
     SHIELD,
+  ],
+  "ci-cd": [
+    icon(siGitlab),
+    icon(siKubernetes),
+    icon(siHelm),
+    icon(siDocker),
+    icon(siVault),
   ],
 };
 

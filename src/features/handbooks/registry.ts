@@ -1,5 +1,6 @@
 import type { HandbookMeta } from "./types";
 import { CRYPTOGRAPHY_TOC } from "./entries/cryptography/toc";
+import { CI_CD_TOC } from "./entries/ci-cd/toc";
 import { IDENTITY_API_TOC } from "./entries/identity-api-security/toc";
 
 export const HANDBOOKS: HandbookMeta[] = [
@@ -41,6 +42,25 @@ export const HANDBOOKS: HandbookMeta[] = [
     description:
       "A reference for engineers who build sign-in and protect APIs. It follows one request from the user to the service, and shows what to configure in WSO2 Identity Server and API Manager.",
     toc: IDENTITY_API_TOC,
+  },
+  {
+    slug: "ci-cd",
+    title: "CI/CD Handbook",
+    shortTitle: "CI/CD",
+    category: "Delivery",
+    readingTimeMinutes: 32,
+    tags: [
+      "GitLab CI",
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "GitOps",
+      "Vault",
+      "Gateway API",
+    ],
+    description:
+      "A reference for engineers who ship services to Kubernetes. It traces one change from merge request to production using GitLab CI, Helm, and Vault, and lists the settings to keep deploys reversible.",
+    toc: CI_CD_TOC,
   },
 ];
 

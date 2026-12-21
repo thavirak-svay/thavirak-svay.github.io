@@ -66,6 +66,38 @@ const ICONS = {
       <path d="M17 35a7 7 0 0 1 14 0" />
     </>
   ),
+  pipeline: (
+    <>
+      <circle cx="10" cy="24" r="5" className="fill" />
+      <circle cx="24" cy="14" r="4.5" className="fill" />
+      <circle cx="24" cy="34" r="4.5" className="fill" />
+      <circle cx="38" cy="24" r="5" className="fill" />
+      <path d="M14.5 21.5L20 17M14.5 26.5L20 31M28 17l5.5 4.5M28 31l5.5-4.5" />
+    </>
+  ),
+  container: (
+    <>
+      <path d="M24 5l16 8v22l-16 8-16-8V13z" className="fill" />
+      <path d="M8 13l16 8 16-8M24 21v22" />
+      <path d="M16 9l16 8" />
+    </>
+  ),
+  cluster: (
+    <>
+      <rect x="6" y="7" width="36" height="10" rx="3" className="fill" />
+      <rect x="6" y="19" width="36" height="10" rx="3" className="fill" />
+      <rect x="6" y="31" width="36" height="10" rx="3" className="fill" />
+      <path d="M13 12h.1M13 24h.1M13 36h.1" strokeWidth="3.5" />
+      <path d="M20 12h15M20 24h15M20 36h15" />
+    </>
+  ),
+  rollback: (
+    <>
+      <path d="M10 24a14 14 0 1 0 4-9.9L8 20" />
+      <path d="M8 12v8h8" />
+      <circle cx="24" cy="24" r="5.5" className="fill" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type OverviewIconName = keyof typeof ICONS;

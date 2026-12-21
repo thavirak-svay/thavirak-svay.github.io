@@ -1,4 +1,5 @@
 import { CryptographyHandbook } from "./entries/cryptography/CryptographyHandbook";
+import { CiCdHandbook } from "./entries/ci-cd/CiCdHandbook";
 import { IdentityApiSecurityHandbook } from "./entries/identity-api-security/IdentityApiSecurityHandbook";
 
 interface HandbookContentProps {
@@ -11,6 +12,8 @@ export function HandbookContent({ slug }: HandbookContentProps) {
       return <CryptographyHandbook />;
     case "identity-api-security":
       return <IdentityApiSecurityHandbook />;
+    case "ci-cd":
+      return <CiCdHandbook />;
     default:
       return null;
   }
