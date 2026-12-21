@@ -2,6 +2,7 @@ import type { HandbookMeta } from "./types";
 import { CRYPTOGRAPHY_TOC } from "./entries/cryptography/toc";
 import { CI_CD_TOC } from "./entries/ci-cd/toc";
 import { IDENTITY_API_TOC } from "./entries/identity-api-security/toc";
+import { MONITORING_OBSERVABILITY_TOC } from "./entries/monitoring-observability/toc";
 
 export const HANDBOOKS: HandbookMeta[] = [
   {
@@ -61,6 +62,25 @@ export const HANDBOOKS: HandbookMeta[] = [
     description:
       "A reference for engineers who ship services to Kubernetes. It traces one change from merge request to production using GitLab CI, Helm, and Vault, and lists the settings to keep deploys reversible.",
     toc: CI_CD_TOC,
+  },
+  {
+    slug: "monitoring-observability",
+    title: "Monitoring & Observability Handbook",
+    shortTitle: "Observability",
+    category: "Operations",
+    readingTimeMinutes: 24,
+    tags: [
+      "Grafana",
+      "Elasticsearch",
+      "Coroot",
+      "Headlamp",
+      "Prometheus",
+      "OpenTelemetry",
+      "eBPF",
+    ],
+    description:
+      "A reference for engineers who operate services on Kubernetes. It connects metrics, logs, traces, and profiles across Grafana, Elasticsearch, Coroot, and Headlamp so on-call can move from an alert to root cause in minutes.",
+    toc: MONITORING_OBSERVABILITY_TOC,
   },
 ];
 

@@ -1,10 +1,14 @@
 import {
   siDocker,
+  siElasticsearch,
   siGitlab,
+  siGrafana,
   siHelm,
   siJsonwebtokens,
   siKubernetes,
   siOpenid,
+  siOpentelemetry,
+  siPrometheus,
   siVault,
 } from "simple-icons";
 import {
@@ -50,6 +54,13 @@ const GLYPHS = {
     icon(siHelm),
     icon(siDocker),
     icon(siVault),
+  ],
+  "monitoring-observability": [
+    icon(siGrafana),
+    icon(siElasticsearch),
+    icon(siPrometheus),
+    icon(siOpentelemetry),
+    icon(siKubernetes),
   ],
 };
 

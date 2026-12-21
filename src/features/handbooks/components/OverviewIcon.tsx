@@ -98,6 +98,35 @@ const ICONS = {
       <circle cx="24" cy="24" r="5.5" className="fill" />
     </>
   ),
+  gauge: (
+    <>
+      <path d="M8 34a16 16 0 1 1 32 0z" className="fill" />
+      <path d="M24 34l9-11" />
+      <circle cx="24" cy="34" r="3" />
+    </>
+  ),
+  logs: (
+    <>
+      <rect x="7" y="6" width="34" height="36" rx="4" className="fill" />
+      <path d="M14 15h20M14 23h14M14 31h18" />
+    </>
+  ),
+  trace: (
+    <>
+      <rect x="6" y="9" width="22" height="7" rx="3" className="fill" />
+      <rect x="16" y="21" width="18" height="7" rx="3" className="fill" />
+      <rect x="24" y="33" width="18" height="7" rx="3" className="fill" />
+      <path d="M16 16v9M24 28v9" />
+    </>
+  ),
+  radar: (
+    <>
+      <circle cx="24" cy="24" r="18" className="fill" />
+      <circle cx="24" cy="24" r="10" />
+      <path d="M24 24l12-12" />
+      <circle cx="24" cy="24" r="2.5" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type OverviewIconName = keyof typeof ICONS;
