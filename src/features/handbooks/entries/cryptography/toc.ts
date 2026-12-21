@@ -164,7 +164,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   },
   {
     id: "sec-3-2",
-    label: "3.2 Block cipher modes & nonce rules",
+    label: "3.2 Cipher modes, AEAD, and nonce rules",
     level: 3,
     keywords: [
       "ecb",
@@ -260,7 +260,7 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
   },
   {
     id: "sec-4-3",
-    label: "4.3 Digital signatures — RSA & DSA",
+    label: "4.3 Digital signatures: RSA, ECDSA, and Ed25519",
     level: 3,
     keywords: [
       "rsa signature",
@@ -468,8 +468,6 @@ export const CRYPTOGRAPHY_TOC: TocItem[] = [
       "mental model",
       "toolbox",
       "tls",
-      "ipsec",
-      "ssh",
     ],
   },
 ];

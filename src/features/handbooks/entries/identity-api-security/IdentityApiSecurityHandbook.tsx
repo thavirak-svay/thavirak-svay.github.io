@@ -659,17 +659,18 @@ export function IdentityApiSecurityHandbook() {
               <div id="sec-2-1" className="card">
                 <h3>2.1 Authorization code + PKCE walkthrough</h3>
                 <p>
-                  <strong>PKCE (RFC 7636)</strong> binds the authorization
-                  request to the token exchange. If a malicious app intercepts
-                  the redirect <code>code</code>, it cannot redeem it without
-                  the original high-entropy <code>code_verifier</code>. OAuth
-                  2.1 mandates PKCE for both public and confidential clients.
+                  <strong>PKCE</strong> (Proof Key for Code Exchange, RFC 7636)
+                  binds the authorization request to the token exchange. If a
+                  malicious app intercepts the redirect <code>code</code>, it
+                  cannot redeem it without the original high-entropy{" "}
+                  <code>code_verifier</code>. RFC 9700 and the OAuth 2.1 draft
+                  require PKCE for both public and confidential clients.
                 </p>
 
                 <div className="scroll-hint">← Swipe to scroll →</div>
                 <div className="diagram-wrap" style={{ marginTop: 12 }}>
                   <svg
-                    viewBox="0 0 880 264"
+                    viewBox="0 0 880 314"
                     xmlns="http://www.w3.org/2000/svg"
                     role="img"
                     aria-label="OAuth 2.0 Authorization Code with PKCE sequence diagram"
@@ -749,7 +750,7 @@ export function IdentityApiSecurityHandbook() {
                       x1="96"
                       y1="46"
                       x2="96"
-                      y2="254"
+                      y2="304"
                       stroke="#d9e0e5"
                       strokeDasharray="4 4"
                     />
@@ -757,7 +758,7 @@ export function IdentityApiSecurityHandbook() {
                       x1="440"
                       y1="46"
                       x2="440"
-                      y2="254"
+                      y2="304"
                       stroke="#d9e0e5"
                       strokeDasharray="4 4"
                     />
@@ -765,7 +766,7 @@ export function IdentityApiSecurityHandbook() {
                       x1="774"
                       y1="46"
                       x2="774"
-                      y2="254"
+                      y2="304"
                       stroke="#d9e0e5"
                       strokeDasharray="4 4"
                     />
@@ -773,136 +774,175 @@ export function IdentityApiSecurityHandbook() {
                     {/* Step 1 */}
                     <rect
                       x="14"
-                      y="62"
-                      width="246"
-                      height="30"
+                      y="60"
+                      width="298"
+                      height="28"
                       rx="6"
                       fill="#e1f2f8"
                       stroke="#006b99"
                     />
                     <text
-                      x="137"
-                      y="81"
+                      x="163"
+                      y="78"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="10"
+                      fontSize="9.8"
                       fill="#0f2133"
                     >
-                      1. verifier → S256(verifier) = challenge
+                      1. challenge = BASE64URL(SHA256(verifier))
                     </text>
 
-                    {/* Step 2 */}
+                    {/* Step 2a & 2b (front-channel via System Browser) */}
                     <line
                       x1="96"
-                      y1="114"
-                      x2="766"
-                      y2="114"
+                      y1="110"
+                      x2="432"
+                      y2="110"
                       stroke="#006b99"
                       strokeWidth="1.5"
                       markerEnd="url(#iam-arr)"
                     />
                     <text
-                      x="440"
-                      y="107"
+                      x="264"
+                      y="103"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="10.5"
+                      fontSize="9.8"
                       fill="#0f2133"
                     >
-                      2. GET
-                      /oauth2/authorize?response_type=code&amp;code_challenge=...&amp;state=...
+                      2a. Open /oauth2/authorize
+                    </text>
+                    <line
+                      x1="440"
+                      y1="132"
+                      x2="766"
+                      y2="132"
+                      stroke="#006b99"
+                      strokeWidth="1.5"
+                      markerEnd="url(#iam-arr)"
+                    />
+                    <text
+                      x="603"
+                      y="125"
+                      textAnchor="middle"
+                      fontFamily="var(--font-mono)"
+                      fontSize="9.2"
+                      fill="#0f2133"
+                    >
+                      2b. response_type=code&amp;scope=openid&amp;...&amp;S256
                     </text>
 
                     {/* Step 3 */}
                     <rect
                       x="644"
-                      y="126"
+                      y="144"
                       width="224"
-                      height="28"
+                      height="26"
                       rx="6"
                       fill="#fbfaf6"
                       stroke="#d9e0e5"
                     />
                     <text
                       x="756"
-                      y="144"
+                      y="161"
                       textAnchor="middle"
                       fontFamily="Funnel Sans, sans-serif"
-                      fontSize="11"
+                      fontSize="10.8"
                       fill="#2b4156"
                     >
-                      3. User authenticates + MFA + consent
+                      3. User signs in + MFA + consent
                     </text>
 
-                    {/* Step 4 */}
+                    {/* Step 4a & 4b (front-channel redirect via System Browser) */}
                     <line
                       x1="774"
-                      y1="176"
-                      x2="104"
-                      y2="176"
+                      y1="192"
+                      x2="448"
+                      y2="192"
                       stroke="#006b99"
                       strokeWidth="1.5"
                       markerEnd="url(#iam-arr)"
                     />
                     <text
-                      x="440"
-                      y="169"
+                      x="611"
+                      y="185"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="10.5"
+                      fontSize="9.6"
                       fill="#2b4156"
                     >
-                      4. 302 Redirect → callback?code=abc123&amp;state=...
-                      (verify state)
+                      4a. 302 callback?code=abc123&amp;state=...
+                    </text>
+                    <line
+                      x1="440"
+                      y1="214"
+                      x2="104"
+                      y2="214"
+                      stroke="#006b99"
+                      strokeWidth="1.5"
+                      markerEnd="url(#iam-arr)"
+                    />
+                    <text
+                      x="272"
+                      y="207"
+                      textAnchor="middle"
+                      fontFamily="var(--font-mono)"
+                      fontSize="9.6"
+                      fill="#2b4156"
+                    >
+                      4b. Deliver code + verify state
                     </text>
 
-                    {/* Step 5 */}
+                    {/* Step 5 (direct back-channel) */}
                     <line
                       x1="96"
-                      y1="210"
+                      y1="252"
                       x2="766"
-                      y2="210"
+                      y2="252"
                       stroke="#006b99"
                       strokeWidth="1.5"
                       markerEnd="url(#iam-arr)"
                     />
                     <text
                       x="440"
-                      y="203"
+                      y="245"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="10.5"
+                      fontSize="10"
                       fill="#0f2133"
                     >
-                      5. POST /oauth2/token (code + code_verifier + client auth)
+                      5. Back-channel POST /oauth2/token (code + code_verifier +
+                      client auth)
                     </text>
 
-                    {/* Step 6 */}
+                    {/* Step 6 (direct back-channel) */}
                     <line
                       x1="774"
-                      y1="242"
+                      y1="286"
                       x2="104"
-                      y2="242"
+                      y2="286"
                       stroke="#006b99"
                       strokeWidth="1.5"
                       markerEnd="url(#iam-arr)"
                     />
                     <text
                       x="440"
-                      y="235"
+                      y="279"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="10.5"
+                      fontSize="9.8"
                       fill="#006b99"
                     >
-                      6. Verify SHA256(verifier) == challenge → access_token +
-                      id_token + refresh_token
+                      6. Verify BASE64URL(SHA256(verifier)) == challenge →
+                      access_token, id_token, refresh_token
                     </text>
                   </svg>
                 </div>
                 <div className="diagram-caption">
-                  Figure 2.1. Authorization Code + PKCE keeps tokens off browser
-                  history and redirect URLs.
+                  Figure 2.1. Front-channel redirects run through the system
+                  browser with code_challenge_method=S256, while the
+                  back-channel token exchange keeps tokens out of browser URLs
+                  and history.
                 </div>
               </div>
 
@@ -1000,7 +1040,7 @@ export function IdentityApiSecurityHandbook() {
                       </tr>
                       <tr>
                         <td>
-                          <strong>Implicit / ROPC (Password)</strong>
+                          <strong>Implicit and ROPC (password)</strong>
                         </td>
                         <td>
                           Legacy SPAs and direct username and password posts
@@ -1009,8 +1049,9 @@ export function IdentityApiSecurityHandbook() {
                           <span className="tag tag--bad">Deprecated</span>
                         </td>
                         <td>
-                          Removed in OAuth 2.1. It exposes tokens in URL
-                          fragments or bypasses MFA and SSO.
+                          Deprecated by RFC 9700 and removed in the OAuth 2.1
+                          draft. Exposes tokens in URL fragments or bypasses MFA
+                          and SSO.
                         </td>
                       </tr>
                     </tbody>
@@ -1099,11 +1140,14 @@ export function IdentityApiSecurityHandbook() {
               <div id="sec-3-1" className="card">
                 <h3>3.1 ID token vs. access token vs. UserInfo</h3>
                 <p>
-                  Including <code>scope=openid profile email</code> in an OAuth
-                  2.0 request activates OIDC. Always pull endpoints and signing
-                  keys dynamically from{" "}
-                  <code>/.well-known/openid-configuration</code> rather than
-                  hardcoding URLs.
+                  Adding <code>scope=openid</code> to an OAuth 2.0 request
+                  activates OIDC (optional scopes such as <code>profile</code>{" "}
+                  and <code>email</code> request extra claims). Always pull
+                  endpoints and signing keys dynamically from{" "}
+                  <code>&lt;issuer&gt;/.well-known/openid-configuration</code>{" "}
+                  (for WSO2 IS,{" "}
+                  <code>/oauth2/token/.well-known/openid-configuration</code>)
+                  instead of hardcoding URLs.
                 </p>
                 <div className="scroll-hint">← Swipe to scroll →</div>
                 <div className="table-wrap" style={{ marginTop: 12 }}>
@@ -1112,7 +1156,7 @@ export function IdentityApiSecurityHandbook() {
                       <tr>
                         <th>Artifact</th>
                         <th>
-                          Audience (<code>aud</code>)
+                          Target or audience (<code>aud</code>)
                         </th>
                         <th>Format</th>
                         <th>Purpose</th>
@@ -1121,26 +1165,27 @@ export function IdentityApiSecurityHandbook() {
                     <tbody>
                       <tr>
                         <td>
-                          <strong>ID Token</strong>
+                          <strong>ID token</strong>
                         </td>
                         <td>
                           The <code>client_id</code> of the app
                         </td>
                         <td>
-                          Always a signed JWT (<code>JWS</code>)
+                          Signed JWT (<code>JWS</code>), optionally encrypted as{" "}
+                          <code>JWE</code>
                         </td>
                         <td>
                           Proves who authenticated, when (<code>auth_time</code>
-                          ), and how (<code>amr</code>/<code>acr</code>). Never
-                          send to backend APIs as authorization.
+                          ), and how (<code>amr</code> and <code>acr</code>).
+                          Never send it to backend APIs for authorization.
                         </td>
                       </tr>
                       <tr>
                         <td>
-                          <strong>Access Token</strong>
+                          <strong>Access token</strong>
                         </td>
-                        <td>API / Resource Server URI</td>
-                        <td>JWT or Opaque string</td>
+                        <td>API or resource server URI</td>
+                        <td>JWT or opaque string</td>
                         <td>
                           Authorizes API calls within the granted{" "}
                           <code>scope</code> values. The client app treats it as
@@ -1149,13 +1194,13 @@ export function IdentityApiSecurityHandbook() {
                       </tr>
                       <tr>
                         <td>
-                          <strong>UserInfo Endpoint</strong>
+                          <strong>UserInfo endpoint</strong>
                         </td>
-                        <td>Client (called with access token)</td>
+                        <td>Client (called with an access token)</td>
                         <td>JSON over HTTPS</td>
                         <td>
                           Fetches fresh profile claims when you want to keep the
-                          ID Token small.
+                          ID token small.
                         </td>
                       </tr>
                     </tbody>
@@ -1178,22 +1223,29 @@ export function IdentityApiSecurityHandbook() {
                   </p>
                 </div>
                 <div className="callout">
-                  <h3>Three OIDC logout mechanisms</h3>
+                  <h4>Three OIDC logout mechanisms</h4>
+                  <p>
+                    Use discovery to find the provider&apos;s logout endpoints
+                    and pick the flow that fits your clients:
+                  </p>
                   <ul>
                     <li>
-                      <strong>RP-initiated logout:</strong> App redirects the
-                      browser to <code>/oidc/logout</code> with{" "}
-                      <code>id_token_hint</code> to clear the IdP session.
+                      <strong>RP-initiated logout.</strong> The app redirects
+                      the browser to the provider&apos;s{" "}
+                      <code>end_session_endpoint</code> (for WSO2 IS,{" "}
+                      <code>/oidc/logout</code>) with <code>id_token_hint</code>{" "}
+                      to clear the IdP session.
                     </li>
                     <li>
-                      <strong>Back-channel logout (preferred):</strong> IdP
-                      sends direct server-to-server HTTP POST with a signed{" "}
-                      <code>logout_token</code> JWT carrying <code>sid</code>.
+                      <strong>Back-channel logout (preferred).</strong> The IdP
+                      sends a direct server-to-server HTTP POST with a signed{" "}
+                      <code>logout_token</code> JWT that contains{" "}
+                      <code>sid</code>.
                     </li>
                     <li>
-                      <strong>Front-channel logout:</strong> IdP renders hidden
-                      browser iframes to clear cookies, which often breaks now
-                      that browsers block third-party cookies.
+                      <strong>Front-channel logout.</strong> The IdP renders
+                      hidden browser iframes to clear cookies, which often
+                      breaks now that browsers block third-party cookies.
                     </li>
                   </ul>
                 </div>
@@ -1294,7 +1346,7 @@ export function IdentityApiSecurityHandbook() {
                   A standard signed JWT (<code>JWS</code>) has three{" "}
                   <code>Base64Url</code> segments:{" "}
                   <code>header.payload.signature</code>. Because header and
-                  payload are encoded, not encrypted, keep PII, secrets and
+                  payload are encoded, not encrypted, keep PII, secrets, and
                   internal account numbers out of tokens that clients can see.
                 </p>
 
@@ -1304,7 +1356,7 @@ export function IdentityApiSecurityHandbook() {
                 >
                   <div className="callout">
                     <div className="callout__label">
-                      Decoded header + payload
+                      Decoded header and payload
                     </div>
                     <pre>
                       <code>{`// Header
@@ -1316,8 +1368,8 @@ export function IdentityApiSecurityHandbook() {
   "sub": "usr_91f4c2a8",
   "aud": "https://api.bank.example/accounts",
   "scope": "accounts:read transfers:write",
-  "iat": 1765770000,
-  "exp": 1765770300,
+  "iat": 1776247200,
+  "exp": 1776247500,
   "jti": "tok_7b3e90a1"
 }`}</code>
                     </pre>
@@ -1327,7 +1379,7 @@ export function IdentityApiSecurityHandbook() {
                     <ol>
                       <li>
                         <strong>
-                          Allowlist <code>alg</code>:
+                          Allowlist <code>alg</code>.
                         </strong>{" "}
                         Enforce <code>RS256</code> or <code>ES256</code> in
                         server config. Never trust the token header&apos;s{" "}
@@ -1337,33 +1389,34 @@ export function IdentityApiSecurityHandbook() {
                       </li>
                       <li>
                         <strong>
-                          Resolve <code>kid</code> via JWKS:
+                          Resolve <code>kid</code> in JWKS.
                         </strong>{" "}
                         Look up the matching public key in the IdP&apos;s cached{" "}
                         <code>/oauth2/jwks</code> endpoint.
                       </li>
                       <li>
-                        <strong>Verify signature:</strong> Cryptographically
-                        check the signature over <code>header.payload</code>.
+                        <strong>Verify the signature.</strong> Check the
+                        signature over <code>header.payload</code> with that
+                        public key.
                       </li>
                       <li>
                         <strong>
-                          Validate <code>iss</code> &amp; <code>aud</code>:
+                          Validate <code>iss</code> and <code>aud</code>.
                         </strong>{" "}
-                        Confirm exact issuer and that this API is an intended
-                        audience.
+                        Confirm the exact issuer and that this API is an
+                        intended audience.
                       </li>
                       <li>
-                        <strong>Validate time claims:</strong> Check{" "}
-                        <code>exp</code> and <code>nbf</code> with tight clock
-                        skew (≤ 30–60s).
+                        <strong>Validate time claims.</strong> Check{" "}
+                        <code>exp</code> and <code>nbf</code> with at most 30 to
+                        60 seconds of clock skew.
                       </li>
                       <li>
                         <strong>
-                          Check Scopes &amp; <code>typ</code>:
+                          Check scopes and <code>typ</code>.
                         </strong>{" "}
-                        Require <code>at+jwt</code> (RFC 9068) so ID tokens
-                        cannot be substituted for access tokens.
+                        Require <code>at+jwt</code> (RFC 9068) so a caller
+                        cannot substitute an ID token for an access token.
                       </li>
                     </ol>
                   </div>
@@ -1490,10 +1543,10 @@ export function IdentityApiSecurityHandbook() {
                       y="66"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="9.5"
+                      fontSize="9"
                       fill="#e1f2f8"
                     >
-                      sig + alg + iss + aud + exp
+                      alg → sig → iss/aud → exp/typ
                     </text>
 
                     <line
@@ -1660,8 +1713,8 @@ export function IdentityApiSecurityHandbook() {
                         Applications (service providers)
                       </div>
                       <div className="mm-node-desc">
-                        register OAuth2/OIDC clients, callback URLs, grant
-                        types, token TTLs, and requested claims
+                        register OAuth 2.0 and OIDC clients, callback URLs,
+                        grant types, token TTLs, and requested claims
                       </div>
                     </div>
                     <div className="mm-node">
@@ -1754,9 +1807,13 @@ export function IdentityApiSecurityHandbook() {
                           consuming tokens.
                         </td>
                         <td>
-                          Enable only required grants (Code + PKCE or client
-                          credentials), bind strict callback regexes, and set
-                          explicit audience values.
+                          Enable only required grants (authorization code with
+                          PKCE or client credentials), register exact callback
+                          URLs (if an older IS 5.x or 6.x deployment requires{" "}
+                          <code>regexp=</code> for multiple URLs, anchor every
+                          literal URL with <code>^</code> and <code>$</code> and
+                          never use wildcards), and set explicit audience
+                          values.
                         </td>
                       </tr>
                       <tr>
@@ -1994,8 +2051,9 @@ export function IdentityApiSecurityHandbook() {
               <div id="sec-6-2" className="card">
                 <h3>6.2 Gateway enforcement, mediation &amp; backend JWT</h3>
                 <p>
-                  Every request entering the WSO2 APIM Gateway passes through an
-                  ordered handler chain before touching a backend microservice:
+                  Every request that enters the WSO2 APIM Gateway passes through
+                  an ordered handler chain before it reaches a backend
+                  microservice:
                 </p>
                 <div className="scroll-hint">← Swipe to scroll →</div>
                 <div className="diagram-wrap" style={{ marginTop: 12 }}>
@@ -2022,23 +2080,23 @@ export function IdentityApiSecurityHandbook() {
                       fontSize="11.5"
                       fill="#0f2133"
                     >
-                      1. CORS &amp; TLS
+                      1. TLS &amp; CORS
                     </text>
                     <text
                       x="70"
                       y="69"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="9.5"
+                      fontSize="9.2"
                       fill="#586c7d"
                     >
-                      Edge hygiene
+                      Listener + CORS
                     </text>
 
                     <line
                       x1="132"
                       y1="55"
-                      x2="156"
+                      x2="154"
                       y2="55"
                       stroke="#006b99"
                       strokeWidth="1.5"
@@ -2046,39 +2104,38 @@ export function IdentityApiSecurityHandbook() {
                     />
 
                     <rect
-                      x="164"
+                      x="162"
                       y="24"
-                      width="150"
+                      width="180"
                       height="62"
                       rx="9"
-                      fill="#e1f2f8"
-                      stroke="#006b99"
+                      fill="#006b99"
                     />
                     <text
-                      x="239"
+                      x="252"
                       y="49"
                       textAnchor="middle"
                       fontFamily="Farro, sans-serif"
                       fontSize="11.5"
-                      fill="#0f2133"
+                      fill="#fcfcf9"
                     >
-                      2. Auth &amp; Scopes
+                      2. Auth, Scopes &amp; JWT
                     </text>
                     <text
-                      x="239"
+                      x="252"
                       y="69"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="9.5"
-                      fill="#2b4156"
+                      fontSize="9"
+                      fill="#e1f2f8"
                     >
-                      JWKS + Subscription
+                      JWKS + Inject X-JWT-Assertion
                     </text>
 
                     <line
-                      x1="314"
+                      x1="342"
                       y1="55"
-                      x2="338"
+                      x2="364"
                       y2="55"
                       stroke="#006b99"
                       strokeWidth="1.5"
@@ -2086,16 +2143,16 @@ export function IdentityApiSecurityHandbook() {
                     />
 
                     <rect
-                      x="346"
+                      x="372"
                       y="24"
-                      width="136"
+                      width="134"
                       height="62"
                       rx="9"
                       fill="#fffefc"
                       stroke="#d9e0e5"
                     />
                     <text
-                      x="414"
+                      x="439"
                       y="49"
                       textAnchor="middle"
                       fontFamily="Farro, sans-serif"
@@ -2105,20 +2162,20 @@ export function IdentityApiSecurityHandbook() {
                       3. Throttling
                     </text>
                     <text
-                      x="414"
+                      x="439"
                       y="69"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="9.5"
+                      fontSize="9.2"
                       fill="#586c7d"
                     >
-                      App / API / IP quota
+                      App, API, IP quota
                     </text>
 
                     <line
-                      x1="482"
+                      x1="506"
                       y1="55"
-                      x2="506"
+                      x2="528"
                       y2="55"
                       stroke="#006b99"
                       strokeWidth="1.5"
@@ -2126,38 +2183,39 @@ export function IdentityApiSecurityHandbook() {
                     />
 
                     <rect
-                      x="514"
+                      x="536"
                       y="24"
-                      width="152"
+                      width="134"
                       height="62"
                       rx="9"
-                      fill="#006b99"
+                      fill="#e1f2f8"
+                      stroke="#006b99"
                     />
                     <text
-                      x="590"
+                      x="603"
                       y="49"
                       textAnchor="middle"
                       fontFamily="Farro, sans-serif"
                       fontSize="11.5"
-                      fill="#fcfcf9"
+                      fill="#0f2133"
                     >
-                      4. Mediation &amp; JWT
+                      4. Mediation
                     </text>
                     <text
-                      x="590"
+                      x="603"
                       y="69"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="9.5"
-                      fill="#e1f2f8"
+                      fontSize="9.2"
+                      fill="#2b4156"
                     >
-                      Inject X-JWT-Assertion
+                      In-sequence policies
                     </text>
 
                     <line
-                      x1="666"
+                      x1="670"
                       y1="55"
-                      x2="690"
+                      x2="692"
                       y2="55"
                       stroke="#006b99"
                       strokeWidth="1.5"
@@ -2165,7 +2223,7 @@ export function IdentityApiSecurityHandbook() {
                     />
 
                     <rect
-                      x="698"
+                      x="700"
                       y="24"
                       width="172"
                       height="62"
@@ -2173,21 +2231,21 @@ export function IdentityApiSecurityHandbook() {
                       fill="#101b24"
                     />
                     <text
-                      x="784"
+                      x="786"
                       y="49"
                       textAnchor="middle"
                       fontFamily="Farro, sans-serif"
                       fontSize="11.5"
                       fill="#fbfaf6"
                     >
-                      5. Backend Service
+                      Backend Service
                     </text>
                     <text
-                      x="784"
+                      x="786"
                       y="69"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="9.5"
+                      fontSize="9.2"
                       fill="#8fd3f7"
                     >
                       mTLS + Domain AuthZ
@@ -2195,22 +2253,24 @@ export function IdentityApiSecurityHandbook() {
                   </svg>
                 </div>
                 <div className="diagram-caption">
-                  Figure 6.1. WSO2 APIM Gateway enforcement order from edge TLS
-                  to downstream microservice delivery.
+                  Figure 6.1. WSO2 APIM Gateway handler order: authentication
+                  validates the token and injects X-JWT-Assertion before
+                  throttling and mediation forward to the backend service.
                 </div>
 
                 <div className="callout" style={{ marginTop: 14 }}>
-                  <h3>Passing verified context to microservices</h3>
+                  <h4>Passing verified context to microservices</h4>
                   <p>
                     WSO2 APIM can strip the external{" "}
-                    <code>Authorization: Bearer</code> header. In its place, it
-                    injects a gateway-signed <code>X-JWT-Assertion</code> header
-                    with the verified end-user claims: <code>sub</code>,
-                    application ID, subscription tier and roles. Downstream
-                    services must verify the gateway&apos;s signature on{" "}
-                    <code>X-JWT-Assertion</code> (and enforce mTLS or network
-                    policies) so clients can never spoof internal headers
-                    directly.
+                    <code>Authorization: Bearer</code> header and inject a
+                    gateway-signed <code>X-JWT-Assertion</code> header carrying
+                    verified end-user claims: <code>sub</code>, application ID,
+                    subscription tier, and roles. Downstream services must
+                    verify <code>X-JWT-Assertion</code> with the{" "}
+                    <strong>WSO2 APIM Gateway&apos;s public key</strong> and
+                    expected issuer (<code>wso2.org/products/am</code> by
+                    default), not WSO2 IS&apos;s <code>/oauth2/jwks</code>, and
+                    require mTLS so clients cannot spoof internal headers.
                   </p>
                 </div>
               </div>
@@ -2238,20 +2298,21 @@ export function IdentityApiSecurityHandbook() {
               <div id="sec-7-1" className="card">
                 <h3>7.1 WSO2 IS as Key Manager &amp; full request sequence</h3>
                 <p>
-                  In this setup, <strong>WSO2 IS</strong> is the{" "}
-                  <strong>Key Manager</strong> registered inside the WSO2 APIM
-                  Admin Portal (configuring <code>/oauth2/token</code>,{" "}
-                  <code>/oauth2/revoke</code>, <code>/oauth2/introspect</code>,{" "}
-                  <code>/api/identity/oauth2/dcr/v1.1/register</code>, and{" "}
-                  <code>/oauth2/jwks</code>). APIM delegates OAuth app creation
-                  and token issuance to IS while Gateways validate JWTs locally
-                  and receive real-time revocation events over a message broker.
+                  Register WSO2 IS as the Key Manager inside the WSO2 APIM Admin
+                  Portal and configure five endpoints:{" "}
+                  <code>/oauth2/token</code>, <code>/oauth2/revoke</code>,{" "}
+                  <code>/oauth2/introspect</code>,{" "}
+                  <code>/api/identity/oauth2/dcr/v1.1/register</code> (Dynamic
+                  Client Registration), and <code>/oauth2/jwks</code>. APIM
+                  delegates OAuth application creation and token issuance to IS,
+                  while gateways validate JWTs locally and receive revocation
+                  events over a message broker.
                 </p>
 
                 <div className="scroll-hint">← Swipe to scroll →</div>
                 <div className="diagram-wrap" style={{ marginTop: 12 }}>
                   <svg
-                    viewBox="0 0 880 318"
+                    viewBox="0 0 880 344"
                     xmlns="http://www.w3.org/2000/svg"
                     role="img"
                     aria-label="End-to-end request lifecycle across Client, WSO2 IS, WSO2 APIM Gateway, and Spring Boot Microservice"
@@ -2340,7 +2401,7 @@ export function IdentityApiSecurityHandbook() {
                       x1="87"
                       y1="46"
                       x2="87"
-                      y2="306"
+                      y2="334"
                       stroke="#d9e0e5"
                       strokeDasharray="4 4"
                     />
@@ -2348,7 +2409,7 @@ export function IdentityApiSecurityHandbook() {
                       x1="328"
                       y1="46"
                       x2="328"
-                      y2="306"
+                      y2="334"
                       stroke="#d9e0e5"
                       strokeDasharray="4 4"
                     />
@@ -2356,7 +2417,7 @@ export function IdentityApiSecurityHandbook() {
                       x1="569"
                       y1="46"
                       x2="569"
-                      y2="306"
+                      y2="334"
                       stroke="#d9e0e5"
                       strokeDasharray="4 4"
                     />
@@ -2364,7 +2425,7 @@ export function IdentityApiSecurityHandbook() {
                       x1="794"
                       y1="46"
                       x2="794"
-                      y2="306"
+                      y2="334"
                       stroke="#d9e0e5"
                       strokeDasharray="4 4"
                     />
@@ -2426,11 +2487,11 @@ export function IdentityApiSecurityHandbook() {
                       y="139"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="10"
+                      fontSize="9.6"
                       fill="#0f2133"
                     >
-                      3. GET /v1/accounts (Authorization: Bearer &lt;JWT&gt; +
-                      Device Attestation)
+                      3. POST /v1/transfers (Bearer &lt;JWT&gt; + Device
+                      Attestation)
                     </text>
 
                     {/* 4. Gateway local validation */}
@@ -2495,33 +2556,84 @@ export function IdentityApiSecurityHandbook() {
                       6. Verify sig + owner(sub)
                     </text>
 
-                    {/* 7. Response */}
+                    {/* 7a. Response back to gateway */}
                     <line
                       x1="794"
-                      y1="286"
-                      x2="95"
-                      y2="286"
+                      y1="284"
+                      x2="577"
+                      y2="284"
                       stroke="#006b99"
                       strokeWidth="1.5"
                       markerEnd="url(#iam-arr)"
                     />
                     <text
-                      x="440"
-                      y="279"
+                      x="685"
+                      y="277"
                       textAnchor="middle"
                       fontFamily="var(--font-mono)"
-                      fontSize="10"
+                      fontSize="9.8"
                       fill="#006b99"
                     >
-                      7. 200 OK JSON Response (audit logged with correlation ID
-                      + jti)
+                      7a. 200 OK (mTLS)
+                    </text>
+
+                    {/* 7b. Gateway returns response to client */}
+                    <line
+                      x1="569"
+                      y1="316"
+                      x2="95"
+                      y2="316"
+                      stroke="#006b99"
+                      strokeWidth="1.5"
+                      markerEnd="url(#iam-arr)"
+                    />
+                    <text
+                      x="332"
+                      y="309"
+                      textAnchor="middle"
+                      fontFamily="var(--font-mono)"
+                      fontSize="9.6"
+                      fill="#006b99"
+                    >
+                      7b. 200 OK JSON (gateway audit log: correlation ID + token
+                      jti)
                     </text>
                   </svg>
                 </div>
                 <div className="diagram-caption">
-                  Figure 7.1. End-to-end banking API request: WSO2 IS mints
-                  identity, WSO2 APIM validates at the edge, and the
-                  microservice verifies gateway trust and resource ownership.
+                  Figure 7.1. End-to-end banking API request. WSO2 IS issues
+                  tokens, WSO2 APIM validates at the edge, and the Spring Boot
+                  microservice verifies gateway trust and record ownership
+                  before returning through the gateway.
+                </div>
+
+                <div className="callout" style={{ marginTop: 14 }}>
+                  <div className="callout__label">
+                    Spring Security: verify X-JWT-Assertion and record ownership
+                  </div>
+                  <p style={{ marginBottom: 10 }}>
+                    Enforce mTLS between the gateway and the Spring Boot
+                    service, read <code>X-JWT-Assertion</code> using WSO2 APIM
+                    Gateway&apos;s public key (not WSO2 IS&apos;s JWKS), and
+                    scope every database query to <code>jwt.getSubject()</code>:
+                  </p>
+                  <pre>
+                    <code>{`@Bean
+SecurityFilterChain apiSecurity(HttpSecurity http, JwtDecoder apimGatewayJwtDecoder) throws Exception {
+  return http
+    .oauth2ResourceServer(oauth -> oauth
+      .bearerTokenResolver(req -> req.getHeader("X-JWT-Assertion"))
+      .jwt(jwt -> jwt.decoder(apimGatewayJwtDecoder))) // validates APIM Gateway key + iss
+    .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+    .build();
+}
+
+// Inside controller or service: scope query to caller (prevents BOLA/IDOR)
+Account getAccount(String accountId, @AuthenticationPrincipal Jwt jwt) {
+  return accountRepo.findByIdAndOwnerId(accountId, jwt.getSubject())
+    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+}`}</code>
+                  </pre>
                 </div>
               </div>
 
@@ -2532,37 +2644,38 @@ export function IdentityApiSecurityHandbook() {
                     7.2 Sender-constrained tokens &amp; device attestation
                   </h3>
                   <p>
-                    Standard bearer tokens work for whoever possesses the
-                    string. High-assurance financial APIs bind tokens to a
-                    cryptographic client key via the JWT <code>cnf</code>{" "}
-                    (confirmation) claim:
+                    Standard bearer tokens work for whoever holds the string.
+                    High-assurance financial APIs bind tokens to a cryptographic
+                    client key in the JWT <code>cnf</code> (confirmation) claim:
                   </p>
                   <ul>
                     <li>
-                      <strong>OAuth 2.0 mTLS (RFC 8705):</strong> Binds the
-                      access token to the client&apos;s X.509 certificate
-                      thumbprint (<code>cnf.x5t#S256</code>). Suits open banking
-                      and B2B partners.
+                      <strong>OAuth 2.0 mTLS (RFC 8705).</strong> The
+                      authorization server binds the access token to the
+                      client&apos;s X.509 certificate thumbprint (
+                      <code>cnf.x5t#S256</code>). Use this for open banking and
+                      B2B partners.
                     </li>
                     <li>
-                      <strong>DPoP (RFC 9449):</strong> Client generates an
-                      ephemeral key pair and signs a per-request proof JWT (
-                      <code>DPoP</code> header) tied to HTTP method, URL, and
-                      token hash. Suits mobile apps and SPAs.
+                      <strong>DPoP (RFC 9449).</strong> The client generates an
+                      ephemeral key pair, binds the token with{" "}
+                      <code>cnf.jkt</code>, sends it with{" "}
+                      <code>Authorization: DPoP &lt;token&gt;</code>, and signs
+                      a per-request proof JWT in the <code>DPoP</code> header
+                      covering the HTTP method, URL, and token hash. Use this
+                      for mobile apps and SPAs.
                     </li>
                   </ul>
                 </div>
                 <div className="callout">
-                  <h3>Layering device attestation before the gateway</h3>
+                  <h4>Layering device attestation before the gateway</h4>
                   <p>
-                    User tokens prove <em>who</em> is calling.{" "}
-                    <strong>Device attestation</strong>, such as Apple{" "}
-                    <code>App Attest</code> or Google{" "}
-                    <code>Play Integrity</code>, proves that the request comes
-                    from an untampered app on a real device. Verify attestation
-                    tokens at the API Gateway or dedicated security service
-                    before issuing sensitive tokens or permitting high-risk
-                    transactions.
+                    User tokens prove <em>who</em> is calling. Device
+                    attestation (Apple App Attest or Google Play Integrity)
+                    proves that an untampered app on a real device sent the
+                    request. Verify attestation tokens at the API gateway or a
+                    dedicated security service before issuing sensitive tokens
+                    or allowing high-risk transactions.
                   </p>
                 </div>
               </div>
@@ -2578,7 +2691,7 @@ export function IdentityApiSecurityHandbook() {
               <div>
                 <h2>Production defaults</h2>
                 <p className="section__sub">
-                  Recommended defaults for OAuth 2.0, OIDC, JWTs, WSO2 IS and
+                  Recommended defaults for OAuth 2.0, OIDC, JWTs, WSO2 IS, and
                   WSO2 APIM.
                 </p>
               </div>
@@ -2598,23 +2711,23 @@ export function IdentityApiSecurityHandbook() {
                 <tbody>
                   <tr>
                     <td>
-                      <strong>Human Login Flow</strong>
+                      <strong>Human login flow</strong>
                     </td>
                     <td>
-                      <code>Auth Code + PKCE (S256)</code>
+                      Authorization code with PKCE (<code>S256</code>)
                     </td>
                     <td>Implicit, ROPC</td>
                     <td>
-                      Keeps tokens off browser URLs and supports MFA, SSO and
-                      passkeys.
+                      Keeps tokens out of browser URLs and supports MFA, SSO,
+                      and passkeys.
                     </td>
                   </tr>
                   <tr>
                     <td>
-                      <strong>Service-to-Service</strong>
+                      <strong>Service-to-service</strong>
                     </td>
                     <td>
-                      <code>Client Credentials</code> + mTLS /{" "}
+                      Client credentials with mTLS or{" "}
                       <code>private_key_jwt</code>
                     </td>
                     <td>Static long-lived API keys</td>
@@ -2624,7 +2737,7 @@ export function IdentityApiSecurityHandbook() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>JWT Signing Algorithm</strong>
+                      <strong>JWT signing algorithm</strong>
                     </td>
                     <td>
                       <code>RS256</code> or <code>ES256</code> (asymmetric JWKS)
@@ -2633,31 +2746,30 @@ export function IdentityApiSecurityHandbook() {
                       <code>HS256</code> across services, <code>alg: none</code>
                     </td>
                     <td>
-                      Public keys can be shared safely without granting services
-                      minting power.
+                      You can share public keys safely without letting services
+                      sign tokens.
                     </td>
                   </tr>
                   <tr>
                     <td>
-                      <strong>Access Token TTL</strong>
+                      <strong>Access token TTL</strong>
                     </td>
-                    <td className="num">
-                      <code>5–15 min</code>
-                    </td>
+                    <td className="num">5 to 15 minutes</td>
                     <td className="num">24h+ stateless JWTs</td>
                     <td>
-                      Limits blast radius and keeps revocation windows narrow.
+                      Limits exposure if a token leaks and keeps revocation
+                      windows narrow.
                     </td>
                   </tr>
                   <tr>
                     <td>
-                      <strong>Refresh Token Policy</strong>
+                      <strong>Refresh token policy</strong>
                     </td>
                     <td>
-                      Rotating single-use + reuse detection (<code>7–30d</code>{" "}
+                      Rotating single-use with reuse detection (7 to 30 days
                       idle)
                     </td>
-                    <td>Non-rotating eternal refresh tokens</td>
+                    <td>Non-rotating, non-expiring refresh tokens</td>
                     <td>
                       Detects stolen refresh token replay and terminates the
                       session family.
@@ -2665,26 +2777,24 @@ export function IdentityApiSecurityHandbook() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>SPA Token Handling</strong>
+                      <strong>SPA token handling</strong>
                     </td>
                     <td>
-                      <code>BFF</code> + <code>HttpOnly; Secure; SameSite</code>{" "}
+                      BFF with <code>HttpOnly; Secure; SameSite=Lax</code>{" "}
                       cookie
                     </td>
                     <td>
                       Tokens in <code>localStorage</code>
                     </td>
-                    <td>
-                      Prevents XSS scripts from exfiltrating bearer tokens.
-                    </td>
+                    <td>Prevents XSS scripts from reading bearer tokens.</td>
                   </tr>
                   <tr>
                     <td>
-                      <strong>JWKS Key Rotation</strong>
+                      <strong>JWKS key rotation</strong>
                     </td>
                     <td>
-                      Publish new <code>kid</code> → wait cache TTL → switch
-                      signer → retire old key
+                      Publish a new <code>kid</code>, wait for the cache TTL,
+                      switch the signer, and retire the old key
                     </td>
                     <td>In-place overwrite of active signing key</td>
                     <td>
@@ -2693,10 +2803,10 @@ export function IdentityApiSecurityHandbook() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>Gateway → Backend Trust</strong>
+                      <strong>Gateway-to-backend trust</strong>
                     </td>
                     <td>
-                      <code>mTLS</code> + signed <code>X-JWT-Assertion</code>
+                      mTLS and gateway-signed <code>X-JWT-Assertion</code>
                     </td>
                     <td>Plain unsigned user-ID headers</td>
                     <td>Adds a second check inside the service mesh or VPC.</td>
@@ -2726,7 +2836,8 @@ export function IdentityApiSecurityHandbook() {
               <ul className="checklist-panel__grid">
                 <li>
                   <strong>
-                    1. Enforce strict alg, iss, aud, and typ checks on every JWT
+                    1. Enforce strict <code>alg</code>, <code>iss</code>,{" "}
+                    <code>aud</code>, and <code>typ</code> checks on every JWT
                   </strong>
                   Pin allowed asymmetric algorithms (<code>RS256</code> or{" "}
                   <code>ES256</code>), verify exact issuer and audience, and
@@ -2734,7 +2845,8 @@ export function IdentityApiSecurityHandbook() {
                 </li>
                 <li>
                   <strong>
-                    2. Require PKCE (S256) and exact redirect URI matching
+                    2. Require PKCE (<code>S256</code>) and exact redirect URI
+                    matching
                   </strong>
                   Avoid wildcard redirect URIs in WSO2 IS applications and
                   verify the CSRF <code>state</code> parameter on every
@@ -2745,7 +2857,7 @@ export function IdentityApiSecurityHandbook() {
                     3. Keep PII and secrets out of public JWS payloads
                   </strong>
                   Standard JWTs are Base64Url-encoded, not encrypted. Store
-                  opaque IDs in claims or adopt the phantom token /{" "}
+                  opaque IDs in claims or adopt the phantom token or{" "}
                   <code>JWE</code> pattern for sensitive data.
                 </li>
                 <li>
@@ -2759,11 +2871,11 @@ export function IdentityApiSecurityHandbook() {
                 </li>
                 <li>
                   <strong>
-                    5. Authenticate the gateway-to-Backend hop with mTLS
+                    5. Authenticate the gateway-to-backend hop with mTLS
                   </strong>
                   Never trust unverified forwarded headers. Require mTLS and
-                  cryptographically validate <code>X-JWT-Assertion</code>{" "}
-                  signatures from WSO2 APIM.
+                  verify <code>X-JWT-Assertion</code> signatures with WSO2 APIM
+                  Gateway&apos;s public key.
                 </li>
                 <li>
                   <strong>
@@ -2774,9 +2886,9 @@ export function IdentityApiSecurityHandbook() {
                 </li>
                 <li>
                   <strong>
-                    7. Wire real-time revocation and Back-Channel Logout
+                    7. Wire real-time revocation and back-channel logout
                   </strong>
-                  Publish token revocation events from WSO2 IS to APIM Gateways
+                  Publish token revocation events from WSO2 IS to APIM gateways
                   and invalidate local sessions when users sign out or reset
                   passwords.
                 </li>
@@ -2784,9 +2896,9 @@ export function IdentityApiSecurityHandbook() {
                   <strong>
                     8. Use granular scopes and environment-isolated Key Managers
                   </strong>
-                  Keep dev, UAT, and production issuers and signing keys
-                  separate, and scope tokens narrowly (e.g.,{" "}
-                  <code>accounts:read</code> vs. <code>transfers:write</code>).
+                  Keep development, staging (UAT), and production issuers and
+                  signing keys separate, and scope tokens narrowly (such as{" "}
+                  <code>accounts:read</code> and <code>transfers:write</code>).
                 </li>
               </ul>
             </div>

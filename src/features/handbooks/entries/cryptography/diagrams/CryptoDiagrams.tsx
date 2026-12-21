@@ -431,7 +431,7 @@ export function AvalancheBirthdayDiagram() {
         fontSize="10.5"
         fill="#2b4156"
       >
-        8b47126e9f1c3a40e7d21f09a4c1...
+        9bbf02efd82322aadc5d06c9bcf3...
       </text>
       <text
         x="20"
@@ -440,7 +440,7 @@ export function AvalancheBirthdayDiagram() {
         fontSize="11.5"
         fill="#586c7d"
       >
-        1 letter changed → ~50% of all 256 bits flip unpredictably.
+        Changing 1 letter flips about 50% of all 256 bits.
       </text>
 
       <rect
@@ -988,7 +988,7 @@ export function SignatureFlowsDiagram() {
         fontSize="10.5"
         fill="#0f2133"
       >
-        Sign(Data, PrivKey)
+        Sign(H(Data), PrivKey)
       </text>
       <line
         x1="314"
@@ -1036,7 +1036,7 @@ export function SignatureFlowsDiagram() {
         fontSize="10.5"
         fill="#0f2133"
       >
-        Verify(Data, r, s, Pub)
+        Verify(H(Data), r, s, Pub)
       </text>
       <line
         x1="722"
@@ -1267,7 +1267,7 @@ export function DiffieHellmanDiagram() {
         fontSize="11"
         fill="#0f2133"
       >
-        Sends Public A = 2 →
+        3a. Sends Public A = 2 →
       </text>
       <line
         x1="628"
@@ -1286,7 +1286,7 @@ export function DiffieHellmanDiagram() {
         fontSize="11"
         fill="#0f2133"
       >
-        ← Sends Public B = 9
+        ← 3b. Sends Public B = 9
       </text>
 
       <rect
@@ -1361,8 +1361,22 @@ export function EllipticCurveDiagram() {
       >
         A. Point Addition (P + Q = R)
       </text>
-      <line x1="30" y1="104" x2="404" y2="104" stroke="#bfc8d1" strokeWidth="1" />
-      <line x1="150" y1="40" x2="150" y2="162" stroke="#bfc8d1" strokeWidth="1" />
+      <line
+        x1="30"
+        y1="104"
+        x2="404"
+        y2="104"
+        stroke="#bfc8d1"
+        strokeWidth="1"
+      />
+      <line
+        x1="150"
+        y1="40"
+        x2="150"
+        y2="162"
+        stroke="#bfc8d1"
+        strokeWidth="1"
+      />
       <path
         d="M 372 48 C 284 56, 224 84, 176 86 C 130 88, 114 70, 114 104 C 114 138, 130 120, 176 122 C 224 124, 284 152, 372 160"
         fill="none"
@@ -1447,9 +1461,9 @@ export function EllipticCurveDiagram() {
       >
         AES-128
       </text>
-      <rect x="556" y="54" width="24" height="16" rx="4" fill="#006b99" />
+      <rect x="556" y="54" width="10" height="16" rx="3" fill="#006b99" />
       <text
-        x="588"
+        x="574"
         y="66"
         fontFamily="var(--font-mono)"
         fontSize="11"
@@ -1466,9 +1480,9 @@ export function EllipticCurveDiagram() {
       >
         ECC
       </text>
-      <rect x="556" y="88" width="48" height="16" rx="4" fill="#006b99" />
+      <rect x="556" y="88" width="20" height="16" rx="4" fill="#006b99" />
       <text
-        x="612"
+        x="584"
         y="100"
         fontFamily="var(--font-mono)"
         fontSize="11"
@@ -1485,9 +1499,9 @@ export function EllipticCurveDiagram() {
       >
         RSA / DH
       </text>
-      <rect x="556" y="122" width="236" height="16" rx="4" fill="#0f2133" />
+      <rect x="556" y="122" width="240" height="16" rx="4" fill="#0f2133" />
       <text
-        x="800"
+        x="804"
         y="134"
         fontFamily="var(--font-mono)"
         fontSize="11"
@@ -1683,7 +1697,7 @@ export function TlsHandshakeDiagram() {
         fontWeight="600"
         fill="#0f2133"
       >
-        1. Key Share
+        1. Exchange key shares
       </text>
       <text
         x="105"
@@ -1693,7 +1707,7 @@ export function TlsHandshakeDiagram() {
         fontSize="10"
         fill="#006b99"
       >
-        X25519 / ML-KEM
+        X25519 + ML-KEM-768
       </text>
       <text
         x="105"
@@ -1703,7 +1717,7 @@ export function TlsHandshakeDiagram() {
         fontSize="10"
         fill="#586c7d"
       >
-        Forward-secret seed
+        Forward-secret shared secret
       </text>
 
       <line
@@ -1722,8 +1736,8 @@ export function TlsHandshakeDiagram() {
         width="194"
         height="68"
         rx="10"
-        fill="#fffefc"
-        stroke="#d9e0e5"
+        fill="#e1f2f8"
+        stroke="#006b99"
       />
       <text
         x="331"
@@ -1734,7 +1748,7 @@ export function TlsHandshakeDiagram() {
         fontWeight="600"
         fill="#0f2133"
       >
-        2. Authenticate
+        2. Derive handshake keys
       </text>
       <text
         x="331"
@@ -1742,9 +1756,9 @@ export function TlsHandshakeDiagram() {
         textAnchor="middle"
         fontFamily="var(--font-mono)"
         fontSize="10"
-        fill="#2b4156"
+        fill="#0f2133"
       >
-        Cert + ECDSA/Ed25519
+        HKDF (SHA-256 or SHA-384)
       </text>
       <text
         x="331"
@@ -1752,9 +1766,9 @@ export function TlsHandshakeDiagram() {
         textAnchor="middle"
         fontFamily="var(--font-body)"
         fontSize="10"
-        fill="#586c7d"
+        fill="#2b4156"
       >
-        Signs SHA-256 hash
+        Encrypts certificate flight
       </text>
 
       <line
@@ -1773,8 +1787,8 @@ export function TlsHandshakeDiagram() {
         width="184"
         height="68"
         rx="10"
-        fill="#e1f2f8"
-        stroke="#006b99"
+        fill="#fffefc"
+        stroke="#d9e0e5"
       />
       <text
         x="552"
@@ -1785,7 +1799,7 @@ export function TlsHandshakeDiagram() {
         fontWeight="600"
         fill="#0f2133"
       >
-        3. Derive Keys
+        3. Authenticate server
       </text>
       <text
         x="552"
@@ -1793,9 +1807,9 @@ export function TlsHandshakeDiagram() {
         textAnchor="middle"
         fontFamily="var(--font-mono)"
         fontSize="10"
-        fill="#0f2133"
+        fill="#2b4156"
       >
-        HKDF + HMAC
+        X.509 + ECDSA / Ed25519
       </text>
       <text
         x="552"
@@ -1803,9 +1817,9 @@ export function TlsHandshakeDiagram() {
         textAnchor="middle"
         fontFamily="var(--font-body)"
         fontSize="10"
-        fill="#2b4156"
+        fill="#586c7d"
       >
-        Traffic keys &amp; IVs
+        Signs transcript hash
       </text>
 
       <line
@@ -1828,7 +1842,7 @@ export function TlsHandshakeDiagram() {
         fontWeight="600"
         fill="#fcfcf9"
       >
-        4. Bulk AEAD
+        4. Stream AEAD records
       </text>
       <text
         x="773"
@@ -1838,7 +1852,7 @@ export function TlsHandshakeDiagram() {
         fontSize="10"
         fill="#e1f2f8"
       >
-        AES-GCM / ChaCha20
+        AES-GCM or ChaCha20-Poly1305
       </text>
       <text
         x="773"
@@ -1848,7 +1862,7 @@ export function TlsHandshakeDiagram() {
         fontSize="10"
         fill="#e1f2f8"
       >
-        Wire-speed records
+        Derived application keys
       </text>
     </svg>
   );

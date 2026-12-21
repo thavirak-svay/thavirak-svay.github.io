@@ -8,7 +8,7 @@ export const HANDBOOKS: HandbookMeta[] = [
     title: "Cryptography Handbook",
     shortTitle: "Cryptography",
     category: "Security",
-    readingTimeMinutes: 21,
+    readingTimeMinutes: 22,
     tags: [
       "Hashing",
       "AES-GCM",
@@ -27,7 +27,7 @@ export const HANDBOOKS: HandbookMeta[] = [
     title: "Identity & API Security Handbook",
     shortTitle: "Identity & API",
     category: "Security",
-    readingTimeMinutes: 19,
+    readingTimeMinutes: 20,
     tags: [
       "OAuth 2.0",
       "OIDC",
