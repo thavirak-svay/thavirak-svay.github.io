@@ -181,7 +181,7 @@ export function CiCdHandbook() {
                     title: "Flow & controls",
                     topics: [
                       ["Non-prod vs. release registry", "sec-3-1"],
-                      ["Parallel stage / stage2", "sec-3-1"],
+                      ["Parallel staging slots", "sec-3-1"],
                       ["Protected environments", "sec-3-2"],
                       ["CODEOWNERS", "sec-3-2"],
                       ["Separate stage and prod builds", "sec-3-1", "old"],
@@ -374,7 +374,7 @@ export function CiCdHandbook() {
                     <div className="mm-row-label">Plain talk</div>
                     <div className="mm-row-plain">
                       Throughout this handbook, the worked examples follow one
-                      Spring Boot service named <code>ledger-api</code> in
+                      Spring Boot service named <code>catalog-api</code> in
                       GitLab CI and Kubernetes. The same delivery rules apply to
                       Go, Node.js, or Python services on GitHub Actions or
                       Buildkite.
@@ -481,72 +481,71 @@ export function CiCdHandbook() {
                 <p>
                   When dozens of services copy the same pipeline YAML, every
                   security fix or chart upgrade requires dozens of pull
-                  requests. Put shared job definitions in one platform templates
+                  requests. Put shared job definitions in one central templates
                   repository, and have each service include them at a pinned
                   release tag. A service&apos;s own <code>.gitlab-ci.yml</code>{" "}
                   then declares only its inputs, variables, stages, and
                   includes.
                 </p>
-                <h4>Worked example: .gitlab-ci.yml in ledger-api</h4>
+                <h4>Worked example: .gitlab-ci.yml in catalog-api</h4>
                 <pre>
                   <code>{`spec:
 	inputs:
-		enable_sast:
+		run_sast:
 			type: boolean
 			default: false
-		enable_dependency_scanning:
+		run_dep_scan:
 			type: boolean
 			default: false
-		enable_secret_detection:
+		run_secret_scan:
 			type: boolean
 			default: false
-		enable_container_scanning:
+		run_container_scan:
 			type: boolean
 			default: false
-		enable_dast:
+		run_dast:
 			type: boolean
 			default: false
-		enable_api_publish:
+		sync_gateway:
 			type: boolean
 			default: false
 ---
 variables:
 	JDK_VERSION: "21"
-	SERVICE_TIER: core          # options: core, payments, connector, pci
-	AUTO_DEPLOY_DEV: "false"
-	DEPLOY_ENV:
+	APP_ZONE: app
+	TARGET_ENV:
 		value: dev
-		options: [dev, qa, stage, stage2, prod]
+		options: [dev, qa, staging, prod]
 		description: Target environment for a manual run
 
-stages: [build, package, test, deploy, quality_gate, dast]
+stages: [build, package, test, deploy, verify, dast]
 
 include:
-	- project: platform/ci-templates
+	- project: infra/ci-templates
 		ref: v4.2.0
 		file:
 			- rules/workflow.yml
 			- templates/build.yml
 			- templates/docker.yml
-	- project: platform/ci-templates
+	- project: infra/ci-templates
 		ref: v4.2.0
 		file: templates/security.yml
 		inputs:
-			enable_sast: $[[ inputs.enable_sast ]]
-			enable_dependency_scanning: $[[ inputs.enable_dependency_scanning ]]
-			enable_secret_detection: $[[ inputs.enable_secret_detection ]]
-			enable_container_scanning: $[[ inputs.enable_container_scanning ]]
-	- project: platform/ci-templates
+			run_sast: $[[ inputs.run_sast ]]
+			run_dep_scan: $[[ inputs.run_dep_scan ]]
+			run_secret_scan: $[[ inputs.run_secret_scan ]]
+			run_container_scan: $[[ inputs.run_container_scan ]]
+	- project: infra/ci-templates
 		ref: v4.2.0
 		file: templates/dast.yml
 		inputs:
-			enable_dast: $[[ inputs.enable_dast ]]
-	- project: platform/ci-templates
+			run_dast: $[[ inputs.run_dast ]]
+	- project: infra/ci-templates
 		ref: v4.2.0
 		file: templates/deploy.yml
 		inputs:
-			service_tier: "$SERVICE_TIER"
-			enable_api_publish: $[[ inputs.enable_api_publish ]]`}</code>
+			app_zone: "$APP_ZONE"
+			sync_gateway: $[[ inputs.sync_gateway ]]`}</code>
                 </pre>
 
                 <div className="scroll-hint" style={{ marginTop: 14 }}>
@@ -624,20 +623,18 @@ include:
                       and checks their types (<code>string</code>,{" "}
                       <code>boolean</code>, <code>number</code>, or{" "}
                       <code>array</code>). Use boolean inputs when a setting
-                      adds or removes whole jobs, such as{" "}
-                      <code>enable_sast</code> or{" "}
-                      <code>enable_api_publish</code>. Give every input a
-                      default, or automatic merge request pipelines fail to
-                      create.
+                      adds or removes whole jobs, such as <code>run_sast</code>{" "}
+                      or <code>sync_gateway</code>. Give every input a default,
+                      or automatic merge request pipelines fail to create.
                     </p>
                   </div>
                   <div className="callout callout--soft">
                     <h4>When to use CI/CD variables</h4>
                     <p>
                       Variables are plain strings read inside job scripts at run
-                      time, such as <code>SERVICE_TIER</code> or{" "}
+                      time, such as <code>APP_ZONE</code> or{" "}
                       <code>JDK_VERSION</code>. Top-level variables with{" "}
-                      <code>options</code> (such as <code>DEPLOY_ENV</code>)
+                      <code>options</code> (such as <code>TARGET_ENV</code>)
                       render as dropdown menus in the{" "}
                       <strong>Run pipeline</strong> form.
                     </p>
@@ -729,11 +726,11 @@ include:
                   2.1 Multi-stage builds, layer caching, and non-root containers
                 </h3>
                 <p>
-                  In a shared-template platform, service repos often contain no{" "}
+                  In a shared-template setup, service repos often contain no{" "}
                   <code>Dockerfile</code> at all: the shared build job compiles
                   the JAR and the shared Docker template packages it into a
                   standardized runtime image. Whether the Dockerfile lives in
-                  your repo or inside the platform template, apply the same
+                  your repo or inside the central template, apply the same
                   multi-stage rules: keep Gradle, the JDK, and source files out
                   of the runtime image to shrink pull times and reduce OS
                   package vulnerabilities.
@@ -746,7 +743,7 @@ include:
                   excluding <code>.git</code>, <code>build/</code>, and local
                   secrets so they never enter the build context.
                 </p>
-                <h4>Worked example: multi-stage Dockerfile for ledger-api</h4>
+                <h4>Worked example: multi-stage Dockerfile for catalog-api</h4>
                 <pre>
                   <code>{`# Pin base images by digest so builds stay repeatable
 FROM eclipse-temurin:21.0.6_7-jdk@sha256:9f2a... AS build
@@ -759,7 +756,7 @@ RUN ./gradlew bootJar --no-daemon
 
 FROM eclipse-temurin:21.0.6_7-jre@sha256:4c8e...
 WORKDIR /app
-COPY --from=build /src/build/libs/ledger-api.jar app.jar
+COPY --from=build /src/build/libs/catalog-api.jar app.jar
 USER 10001
 ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                 </pre>
@@ -866,11 +863,11 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                   <code>version=1.0.0</code> in <code>gradle.properties</code>.
                   Many teams split registries by trust level: a non-production
                   registry for <code>dev</code> and <code>qa</code>, and a
-                  release registry shared by <code>stage</code>,{" "}
-                  <code>stage2</code>, <code>prod</code>, and <code>dr</code>.
-                  Because staging already pulls from the release registry, a
-                  release branch builds once and promotes that image straight to
-                  production without copying between registries. If your staging
+                  release registry shared by <code>staging</code>,{" "}
+                  <code>prod</code>, and <code>dr</code>. Because staging
+                  already pulls from the release registry, a release branch
+                  builds once and promotes that image straight to production
+                  without copying between registries. If your staging
                   environment sits in the non-production registry instead,
                   promote the digest across registries with{" "}
                   <code>crane copy</code> rather than rebuilding.
@@ -924,9 +921,9 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                       </div>
                     </div>
                     <div className="mm-node">
-                      <div className="mm-node-term">Stage &amp; Stage2</div>
+                      <div className="mm-node-term">Staging</div>
                       <div className="mm-node-desc">
-                        verify release candidates directly from the release
+                        verifies release candidates directly from the release
                         registry
                       </div>
                     </div>
@@ -973,9 +970,8 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                   and <code>develop</code> branches build into the non-prod
                   registry for <code>dev</code> and <code>qa</code>. A{" "}
                   <code>release/*</code> branch builds once into the release
-                  registry and deploys that exact image to <code>stage</code>{" "}
-                  (or <code>stage2</code>), <code>prod</code>, and disaster
-                  recovery (<code>dr</code>).
+                  registry and deploys that exact image to <code>staging</code>,{" "}
+                  <code>prod</code>, and disaster recovery (<code>dr</code>).
                 </p>
                 <div className="scroll-hint" style={{ marginTop: 12 }}>
                   ← Swipe to scroll →
@@ -986,7 +982,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                 <div className="diagram-caption">
                   Figure 3.1. Development branches push to the non-prod registry
                   for dev and qa. Release branches build once into the release
-                  registry shared by stage, stage2, prod, and dr. Hotfixes skip
+                  registry shared by staging, prod, and dr. Hotfixes skip
                   staging.
                 </div>
 
@@ -1010,9 +1006,8 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                         <td>Non-prod registry · Non-prod Vault (dev)</td>
                         <td>
                           Developer checks on <code>feature/*</code>. Manual by
-                          default (
-                          <code>AUTO_DEPLOY_DEV: &quot;false&quot;</code>) so
-                          one push does not overwrite a teammate&apos;s test.
+                          default so one push does not overwrite a
+                          teammate&apos;s test.
                         </td>
                       </tr>
                       <tr>
@@ -1027,15 +1022,14 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                       </tr>
                       <tr>
                         <td>
-                          <strong>stage / stage2</strong>
+                          <strong>staging</strong>
                         </td>
-                        <td>
-                          Release registry · Non-prod Vault (staging / staging2)
-                        </td>
+                        <td>Release registry · Non-prod Vault (staging)</td>
                         <td>
                           Release candidate testing against production-like
-                          sizing. Two slots let overlapping releases test in
-                          parallel without blocking each other.
+                          sizing. Teams running overlapping releases often
+                          provision a second staging slot so neither release
+                          blocks the other.
                         </td>
                       </tr>
                       <tr>
@@ -1111,10 +1105,10 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
 			when: manual
 	script:
 		# Helm 4 uses --rollback-on-failure; Helm 3 uses --atomic
-		- helm upgrade --install "$CI_PROJECT_NAME" platform/service-chart --version 3.1.0
-				--namespace "prod-$SERVICE_TIER"
-				-f deployment/k8s/base/values.yaml
-				-f deployment/k8s/prod/values.yaml
+		- helm upgrade --install "$CI_PROJECT_NAME" infra/app-chart --version 3.1.0
+				--namespace "prod-$APP_ZONE"
+				-f k8s/base/values.yaml
+				-f k8s/prod/values.yaml
 				--set container.image.digest="$IMAGE_DIGEST"
 				--rollback-on-failure --timeout 10m`}</code>
                 </pre>
@@ -1126,9 +1120,9 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                   <code>dr</code> as <strong>Protected environments</strong>{" "}
                   with required deployment approvals. Add a{" "}
                   <code>CODEOWNERS</code> rule on <code>/.gitlab-ci.yml</code>{" "}
-                  and <code>/deploy/</code> with{" "}
+                  and <code>/k8s/</code> with{" "}
                   <strong>Required approval from code owners</strong> enabled so
-                  the platform team reviews every deployment change.
+                  the infrastructure team reviews every deployment change.
                 </p>
 
                 <div className="scroll-hint" style={{ marginTop: 14 }}>
@@ -1198,8 +1192,8 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                           <strong>Best fit</strong>
                         </td>
                         <td>
-                          Small platform teams wanting fewer moving parts to
-                          operate.
+                          Small infrastructure teams wanting fewer moving parts
+                          to operate.
                         </td>
                         <td>
                           Multi-cluster setups and strict audit or compliance
@@ -1354,11 +1348,11 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                     <h4>Naming and DNS inside namespaces</h4>
                     <p>
                       Group services with matching risk levels into namespaces
-                      named by environment and tier, such as{" "}
-                      <code>qa-core</code> or <code>prod-core</code>. Pods in
-                      the same namespace reach <code>ledger-api</code> by short
-                      name. Callers in other namespaces use{" "}
-                      <code>ledger-api.prod-core.svc.cluster.local</code>.
+                      named by environment and tier, such as <code>qa-app</code>{" "}
+                      or <code>prod-app</code>. Pods in the same namespace reach{" "}
+                      <code>catalog-api</code> by short name. Callers in other
+                      namespaces use{" "}
+                      <code>catalog-api.prod-app.svc.cluster.local</code>.
                     </p>
                   </div>
                   <div className="callout callout--warn">
@@ -1388,35 +1382,34 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                 <h3>4.2 Layered Helm values, release history, and Kustomize</h3>
                 <p>
                   Instead of maintaining a Helm chart inside every service repo,
-                  have the platform team publish one versioned chart (such as{" "}
-                  <code>platform/service-chart</code>). Each service stores a
-                  shared <code>base/values.yaml</code> and tiny overrides per
+                  have the infrastructure team publish one versioned chart (such
+                  as <code>infra/app-chart</code>). Each service stores a shared{" "}
+                  <code>base/values.yaml</code> and tiny overrides per
                   environment:
                 </p>
                 <h4>Service deployment folder layout</h4>
                 <pre>
-                  <code>{`deployment/
-	k8s/
-		base/values.yaml          # labels, probes, securityContext, port, rbac, otel, nodeSelector
-		dev/values.yaml           # non-prod registry, internal ingress on, dev profile
-		qa/values.yaml            # non-prod registry, internal ingress on, qa profile
-		stage/values.yaml         # release registry, ingress off, staging Vault NS
-		stage2/values.yaml        # release registry, ingress off, staging2 Vault NS
-		prod/values.yaml          # release registry, ingress off, HPA min 2+, prod Vault NS
-		dr/values.yaml            # release registry, prod profile, dr Vault NS
-	gateway/
-		dev/  qa/  stage/  stage2/  prod/    # api.yaml, api_meta.yaml, Definitions/swagger.yaml`}</code>
+                  <code>{`k8s/
+	base/values.yaml          # labels, probes, securityContext, port, rbac, otel, nodeSelector
+	dev/values.yaml           # non-prod registry, internal ingress on, dev profile
+	qa/values.yaml            # non-prod registry, internal ingress on, qa profile
+	staging/values.yaml       # release registry, ingress off, staging Vault namespace
+	prod/values.yaml          # release registry, ingress off, HPA min 2+, prod Vault namespace
+	dr/values.yaml            # release registry, prod profile, dr Vault namespace
+gateway/
+	dev/  qa/  staging/  prod/    # openapi.yaml, route metadata, environment overrides`}</code>
                 </pre>
 
                 <p style={{ marginTop: 12 }}>
-                  Pass <code>-f deployment/k8s/base/values.yaml</code> first and
-                  the environment file second. Helm gives precedence to the
+                  Pass <code>-f k8s/base/values.yaml</code> first and the
+                  environment file second. Helm gives precedence to the
                   rightmost file, merging maps key by key. Setting a key to{" "}
                   <code>null</code> removes a base default. Keep shared knobs in{" "}
-                  <code>base/values.yaml</code>: pod annotations for Fluent Bit
-                  and Prometheus, <code>nodeSelector</code> for the workload
-                  pool, <code>antiAffinity</code>, <code>minReadySeconds</code>,
-                  probes, restricted <code>securityContext</code>, and optional{" "}
+                  <code>base/values.yaml</code>: pod annotations for JSON log
+                  parsing and Prometheus scraping, <code>nodeSelector</code> for
+                  the workload pool, <code>antiAffinity</code>,{" "}
+                  <code>minReadySeconds</code>, probes, restricted{" "}
+                  <code>securityContext</code>, and optional{" "}
                   <code>statefulSet</code> plus a headless Service (
                   <code>clusterIP: None</code>) when pods require stable
                   identities.
@@ -1466,7 +1459,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                       </tr>
                       <tr>
                         <td>
-                          <code>helm history ledger-api -n prod-core</code>
+                          <code>helm history catalog-api -n prod-app</code>
                         </td>
                         <td>
                           Lists past release revisions, timestamps, and status.
@@ -1475,7 +1468,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                       <tr>
                         <td>
                           <code>
-                            helm get values ledger-api -n prod-core --revision 7
+                            helm get values catalog-api -n prod-app --revision 7
                           </code>
                         </td>
                         <td>
@@ -1484,7 +1477,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                       </tr>
                       <tr>
                         <td>
-                          <code>helm rollback ledger-api -n prod-core</code>
+                          <code>helm rollback catalog-api -n prod-app</code>
                         </td>
                         <td>
                           Creates a new revision restoring the previous release
@@ -1500,8 +1493,9 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                   alternative. You keep plain YAML in a <code>base/</code>{" "}
                   folder, apply strategic merge patches per environment overlay,
                   and deploy with <code>kubectl apply -k</code>. Kustomize
-                  avoids Go template syntax, while Helm excels when one platform
-                  team distributes a single packaged chart to many repos.
+                  avoids Go template syntax, while Helm excels when a central
+                  infrastructure team distributes one packaged chart to many
+                  repos.
                 </p>
               </div>
             </div>
@@ -1949,7 +1943,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                     <span>· where a service loads runtime values</span>
                   </div>
                   <div className="mm-root">
-                    <div className="mm-node-term">ledger-api pod</div>
+                    <div className="mm-node-term">catalog-api pod</div>
                     <div className="mm-node-desc">
                       loads settings and proves identity before passing
                       readiness
@@ -2023,7 +2017,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                     <p>
                       Spring teams often centralize YAML files in a Config
                       Server keyed by <code>SPRING_PROFILES_ACTIVE</code> (for
-                      example, <code>ledger-api-qa.yml</code>). Keep files in a
+                      example, <code>catalog-api-qa.yml</code>). Keep files in a
                       Git backend so updates need no image rebuild. If a team
                       packages configs inside the Config Server image using the{" "}
                       <code>native</code> profile, deploy the Config Server
@@ -2065,17 +2059,17 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
 
                 <p style={{ marginTop: 12 }}>
                   Bind each Vault role to one service account and one namespace
-                  (such as <code>ledger-api</code> in <code>prod-core</code>).
+                  (such as <code>catalog-api</code> in <code>prod-app</code>).
                   Split Vault by trust boundary: point <code>dev</code>,{" "}
-                  <code>qa</code>, <code>stage</code>, and <code>stage2</code>{" "}
-                  at a non-production Vault (each in its own Vault namespace),
-                  and point <code>prod</code> and <code>dr</code> at the
-                  production Vault (with separate <code>prod</code> and{" "}
-                  <code>dr</code> namespaces). The kubelet rotates the projected
-                  token at 80% of its lifetime, so the app or Vault client must
-                  re-read the file instead of caching it. For client libraries
-                  that require credentials on disk (such as Kafka), mount a
-                  read-only Kubernetes Secret volume at <code>/etc/creds</code>.
+                  <code>qa</code>, and <code>staging</code> at a non-production
+                  Vault (each in its own Vault namespace), and point{" "}
+                  <code>prod</code> and <code>dr</code> at the production Vault
+                  (with separate <code>prod</code> and <code>dr</code>{" "}
+                  namespaces). The kubelet rotates the projected token at 80% of
+                  its lifetime, so the app or Vault client must re-read the file
+                  instead of caching it. For client libraries that require
+                  credentials on disk (such as Kafka), mount a read-only
+                  Kubernetes Secret volume at <code>/etc/creds</code>.
                 </p>
 
                 <div className="scroll-hint" style={{ marginTop: 12 }}>
@@ -2196,51 +2190,49 @@ ENTRYPOINT ["java", "-jar", "app.jar"]`}</code>
                 <p style={{ marginTop: 12 }}>
                   In <code>dev</code> and <code>qa</code>, enable a direct
                   internal route (<code>ingress.enabled: true</code>) that
-                  strips the <code>/ledger-api</code> prefix so testers can call
-                  endpoints without configuring the API gateway. In{" "}
-                  <code>stage</code>, <code>stage2</code>, <code>prod</code>,
-                  and <code>dr</code>, set <code>ingress.enabled: false</code>{" "}
-                  so the API gateway is the only way in. For new clusters or
-                  migrations, prefer Kubernetes <strong>Gateway API</strong> (
+                  strips the <code>/catalog-api</code> prefix so testers can
+                  call endpoints without configuring the API gateway. In{" "}
+                  <code>staging</code>, <code>prod</code>, and <code>dr</code>,
+                  set <code>ingress.enabled: false</code> so the API gateway is
+                  the only way in. For new clusters or migrations, prefer
+                  Kubernetes <strong>Gateway API</strong> (
                   <code>HTTPRoute</code>) over Ingress NGINX, which retired in
                   March 2026 and receives no further security fixes.
                 </p>
-                <h4>Worked example: QA test route stripping /ledger-api</h4>
+                <h4>Worked example: QA test route stripping /catalog-api</h4>
                 <pre>
                   <code>{`apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-	name: ledger-api
+	name: catalog-api
 spec:
 	parentRefs:
 		- name: internal-gateway
 	hostnames: ["services.qa.example.internal"]
 	rules:
 		- matches:
-				- path: { type: PathPrefix, value: /ledger-api }
+				- path: { type: PathPrefix, value: /catalog-api }
 			filters:
 				- type: URLRewrite
 					urlRewrite:
 						path: { type: ReplacePrefixMatch, replacePrefixMatch: / }
 			backendRefs:
-				- name: ledger-api
+				- name: catalog-api
 					port: 8080`}</code>
                 </pre>
 
                 <p style={{ marginTop: 12 }}>
                   A route moves packets, but it does not enforce caller identity
-                  or quotas. An API gateway such as WSO2 API Manager, Kong, or
-                  Tyk verifies access tokens, enforces rate plans, and manages
-                  subscriptions. Version the API definition (
-                  <code>api.yaml</code>, <code>api_meta.yaml</code> with{" "}
-                  <code>update: true</code>,{" "}
-                  <code>deployment_environments.yaml</code>, and{" "}
-                  <code>Definitions/swagger.yaml</code>) in{" "}
-                  <code>deployment/gateway/&lt;env&gt;/</code>, and import it in
-                  the deploy pipeline when <code>enable_api_publish</code> is
-                  true. Point the gateway backend URL at the cluster Service DNS
-                  name (<code>http://ledger-api.prod-core.svc:8080</code>),
-                  never at a pod IP or a dev/QA route.
+                  or quotas. An API gateway such as Kong, Tyk, or Envoy Gateway
+                  verifies access tokens, enforces rate plans, and manages
+                  subscriptions. Version the OpenAPI spec (
+                  <code>openapi.yaml</code>), route metadata, and
+                  per-environment overrides in <code>gateway/&lt;env&gt;/</code>
+                  , and import them in the deploy pipeline when{" "}
+                  <code>sync_gateway</code> is true. Point the gateway backend
+                  URL at the cluster Service DNS name (
+                  <code>http://catalog-api.prod-app.svc:8080</code>), never at a
+                  pod IP or a dev/QA route.
                 </p>
               </div>
             </div>
@@ -2278,7 +2270,7 @@ spec:
                   </div>
                   <div className="mm-children">
                     <div className="mm-node">
-                      <div className="mm-node-term">1. Platform</div>
+                      <div className="mm-node-term">1. Infrastructure</div>
                       <div className="mm-node-desc">
                         Vault keys, Kafka topics, NetworkPolicies, expand DDL
                       </div>
@@ -2314,8 +2306,7 @@ spec:
                   <div className="mm-row">
                     <div className="mm-row-label">Memory hook</div>
                     <div className="mm-row-strong">
-                      &quot;Platform first, config next, apps after, DR
-                      last.&quot;
+                      &quot;Infra first, config next, apps after, DR last.&quot;
                     </div>
                   </div>
                   <div className="mm-row">
@@ -2348,8 +2339,8 @@ spec:
 
                 <ol style={{ marginTop: 12 }}>
                   <li>
-                    Create platform prerequisites: Vault secret entries, Kafka
-                    topics, NetworkPolicies, and backward-compatible DDL
+                    Create infrastructure prerequisites: Vault secret entries,
+                    Kafka topics, NetworkPolicies, and backward-compatible DDL
                     scripts.
                   </li>
                   <li>
@@ -2415,24 +2406,24 @@ spec:
                       </tr>
                       <tr>
                         <td>
-                          <code>deployment/k8s/*/values.yaml</code>,{" "}
-                          <code>deployment/gateway/*/</code>
+                          <code>k8s/*/values.yaml</code>,{" "}
+                          <code>gateway/*/</code>
                         </td>
                         <td>Service repo</td>
-                        <td>Service team (platform CODEOWNERS review)</td>
+                        <td>Service team (infrastructure CODEOWNERS review)</td>
                       </tr>
                       <tr>
                         <td>
                           <code>rules/workflow.yml</code>,{" "}
                           <code>templates/*.yml</code>,{" "}
-                          <code>platform/service-chart</code>
+                          <code>infra/app-chart</code>
                         </td>
-                        <td>Platform template &amp; chart repos</td>
-                        <td>Platform team</td>
+                        <td>Shared template &amp; chart repos</td>
+                        <td>Infrastructure team</td>
                       </tr>
                       <tr>
                         <td>
-                          <code>ledger-api-&lt;profile&gt;.yml</code>
+                          <code>catalog-api-&lt;profile&gt;.yml</code>
                         </td>
                         <td>Config repo</td>
                         <td>Service team</td>
@@ -2440,7 +2431,7 @@ spec:
                       <tr>
                         <td>Vault roles, policies, and secret values</td>
                         <td>Vault</td>
-                        <td>Platform team / Vault operators</td>
+                        <td>Infrastructure team / Vault operators</td>
                       </tr>
                     </tbody>
                   </table>
@@ -2567,11 +2558,11 @@ spec:
                   <a href="#sec-4-1">deploy chain</a> stalled:
                 </p>
                 <pre>
-                  <code>{`kubectl rollout status deployment/ledger-api -n prod-core
-kubectl get pods -n prod-core -l app.kubernetes.io/name=ledger-api
-kubectl describe pod <pod> -n prod-core          # read Events at the bottom
-kubectl logs <pod> -n prod-core --previous       # last logs before crash
-kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api`}</code>
+                  <code>{`kubectl rollout status deployment/catalog-api -n prod-app
+kubectl get pods -n prod-app -l app.kubernetes.io/name=catalog-api
+kubectl describe pod <pod> -n prod-app          # read Events at the bottom
+kubectl logs <pod> -n prod-app --previous       # last logs before crash
+kubectl get endpointslices -n prod-app -l kubernetes.io/service-name=catalog-api`}</code>
                 </pre>
 
                 <div className="scroll-hint" style={{ marginTop: 14 }}>
@@ -2676,16 +2667,16 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                 </p>
                 <h4>Worked example: symptom-based Prometheus alert</h4>
                 <pre>
-                  <code>{`- alert: LedgerApiHighErrorRate
+                  <code>{`- alert: CatalogApiHighErrorRate
 	expr: |
-		sum(rate(http_server_requests_seconds_count{job="ledger-api", status=~"5.."}[5m]))
-			/ sum(rate(http_server_requests_seconds_count{job="ledger-api"}[5m])) > 0.05
+		sum(rate(http_server_requests_seconds_count{job="catalog-api", status=~"5.."}[5m]))
+			/ sum(rate(http_server_requests_seconds_count{job="catalog-api"}[5m])) > 0.05
 	for: 10m
 	labels:
 		severity: page
 	annotations:
-		summary: More than 5% of ledger-api requests return 5xx
-		runbook_url: https://runbooks.example.internal/ledger-api`}</code>
+		summary: More than 5% of catalog-api requests return 5xx
+		runbook_url: https://runbooks.example.internal/catalog-api`}</code>
                 </pre>
 
                 <div
@@ -2783,7 +2774,7 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                     </td>
                     <td>
                       One release build in the release registry promoted from{" "}
-                      <code>stage</code> to <code>prod</code> and{" "}
+                      <code>staging</code> to <code>prod</code> and{" "}
                       <code>dr</code> (or digest-pinned)
                     </td>
                     <td>
@@ -2879,7 +2870,7 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                       <strong>Traffic &amp; routing</strong>
                     </td>
                     <td>
-                      <code>ingress.enabled: false</code> in stage, prod, and
+                      <code>ingress.enabled: false</code> in staging, prod, and
                       DR; API gateway only (Gateway API for new internal routes)
                     </td>
                     <td>
@@ -2932,7 +2923,7 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                   <strong>
                     1. One release image across staging, prod, and DR
                   </strong>
-                  Confirm <code>stage</code>, <code>prod</code>, and{" "}
+                  Confirm <code>staging</code>, <code>prod</code>, and{" "}
                   <code>dr</code> pull the exact image built once by the release
                   pipeline in the release registry, with no rebuild between
                   staging sign-off and production.
@@ -2941,9 +2932,9 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                   <strong>
                     2. Pipeline templates governed and protected by CODEOWNERS
                   </strong>
-                  Keep shared templates in one platform repository, require code
+                  Keep shared templates in one central repository, require code
                   owner review on <code>.gitlab-ci.yml</code> and{" "}
-                  <code>deployment/</code>, and protect <code>prod</code> and{" "}
+                  <code>k8s/</code>, and protect <code>prod</code> and{" "}
                   <code>dr</code> environments.
                 </li>
                 <li>
@@ -2977,12 +2968,12 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                 </li>
                 <li>
                   <strong>
-                    6. Stage, prod, and DR reachable only via the API gateway
+                    6. Staging, prod, and DR reachable only via the API gateway
                   </strong>
                   Confirm <code>ingress.enabled: false</code> in{" "}
-                  <code>stage</code>, <code>stage2</code>, <code>prod</code>,
-                  and <code>dr</code> values files, and verify the gateway
-                  backend points to the internal Service DNS name.
+                  <code>staging</code>, <code>prod</code>, and <code>dr</code>{" "}
+                  values files, and verify the gateway backend points to the
+                  internal Service DNS name.
                 </li>
                 <li>
                   <strong>
@@ -3051,7 +3042,7 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
               {
                 icon: "rollback",
                 name: "Reversible release",
-                text: "Order platform prerequisites first, expand schemas before contracting, and keep DR in sync.",
+                text: "Order infrastructure prerequisites first, expand schemas before contracting, and keep DR in sync.",
                 but: "teams still need symptom alerts and runbooks when dependencies fail at runtime.",
               },
             ],
@@ -3073,7 +3064,7 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                 "Package once with minimal runtime, non-root UID, and clear registry boundaries.",
               points: [
                 "Use shared multi-stage packaging, pin base digests, and run as numeric USER 10001.",
-                "Separate the non-prod registry (dev, qa) from the release registry (stage, stage2, prod, dr) so staging and prod run the exact same release build.",
+                "Separate the non-prod registry (dev, qa) from the release registry (staging, prod, dr) so staging and prod run the exact same release build.",
               ],
             },
             {
@@ -3109,7 +3100,7 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
                 "Authenticate with short-lived tokens, gate production traffic, and triage by control loop.",
               points: [
                 "Use projected ServiceAccount tokens for Vault and OIDC id_tokens for CI jobs.",
-                "Order releases platform -> config -> apps -> DR, and pair expand-and-contract with runbooks.",
+                "Order releases infra -> config -> apps -> DR, and pair expand-and-contract with runbooks.",
               ],
             },
           ]}
@@ -3117,7 +3108,7 @@ kubectl get endpointslices -n prod-core -l kubernetes.io/service-name=ledger-api
             {
               job: "Release artifact promotion",
               before: "Separate manual builds for staging, prod, and DR",
-              now: "One release build shared by stage, prod, and DR",
+              now: "One release build shared by staging, prod, and DR",
               why: "Staging and production run the exact same image from the release registry.",
             },
             {

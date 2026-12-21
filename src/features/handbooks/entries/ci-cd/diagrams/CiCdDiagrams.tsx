@@ -330,7 +330,7 @@ export function BranchFlow() {
     {
       branch: "release/1.0.0",
       envs: [
-        { c: 1, name: "stage / stage2", how: "on push" },
+        { c: 1, name: "staging", how: "on push" },
         { c: 2, name: "prod", how: "manual + approval" },
       ],
     },
@@ -348,7 +348,7 @@ export function BranchFlow() {
       viewBox="0 0 886 314"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Branch promotion flow. Feature branches build into the non-production registry and deploy manually to dev. The develop branch deploys to qa. A release branch builds once into the release registry and deploys the same image to stage or stage2, then prod after manual approval, and dr. A hotfix branch skips staging and deploys directly to prod, then dr."
+      aria-label="Branch promotion flow. Feature branches build into the non-production registry and deploy manually to dev. The develop branch deploys to qa. A release branch builds once into the release registry and deploys the same image to staging, then prod after manual approval, and dr. A hotfix branch skips staging and deploys directly to prod, then dr."
     >
       <defs>
         <Arrow id="flow-arr" />
@@ -381,7 +381,7 @@ export function BranchFlow() {
         fontSize="11"
         fill={INK}
       >
-        release registry (shared by stage, prod, and dr)
+        release registry (shared by staging, prod, and dr)
       </text>
       <line
         x1={col(1) - 16}
@@ -922,15 +922,15 @@ export function GracefulShutdown() {
 /** Figure 6.1: how a pod authenticates to Vault with a projected ServiceAccount token. */
 export function VaultLogin() {
   const lanes = [
-    { x: 110, name: "ledger-api pod" },
+    { x: 110, name: "catalog-api pod" },
     { x: 380, name: "Vault" },
     { x: 650, name: "Kubernetes API" },
   ];
   const msgs: [number, number, string][] = [
     [650, 110, "1. projected token (audience: Vault, 1h TTL)"],
-    [110, 380, "2. login with token and role ledger-api"],
+    [110, 380, "2. login with token and role catalog-api"],
     [380, 650, "3. TokenReview: is this token valid?"],
-    [650, 380, "4. yes: SA ledger-api in prod-core"],
+    [650, 380, "4. yes: SA catalog-api in prod-app"],
     [380, 110, "5. scoped Vault token for this app's paths"],
   ];
   return (
@@ -1009,20 +1009,20 @@ export function VaultLogin() {
 export function RequestPath() {
   const lanes = [
     {
-      label: "STAGE, PROD, AND DR: API gateway is the only external path",
+      label: "STAGING, PROD, AND DR: API gateway is the only external path",
       boxes: [
         ["Client app", "sends access token"],
         ["API gateway", "checks token and rate plan"],
-        ["Service", "ledger-api.prod-core"],
+        ["Service", "catalog-api.prod-app"],
         ["Ready pods", "readiness controls membership"],
       ],
     },
     {
       label: "DEV AND QA: direct internal route skips the API gateway",
       boxes: [
-        ["Tester", "calls /ledger-api/..."],
-        ["Internal route", "strips /ledger-api prefix"],
-        ["Service", "ledger-api.qa-core"],
+        ["Tester", "calls /catalog-api/..."],
+        ["Internal route", "strips /catalog-api prefix"],
+        ["Service", "catalog-api.qa-app"],
         ["Ready pods", "readiness controls membership"],
       ],
     },
@@ -1110,7 +1110,7 @@ export function ExpandContract() {
   const phases = [
     {
       step: "Phase 1 · Expand",
-      schema: "Add nullable entry_ref",
+      schema: "Add nullable sku_code",
       app: "v1.0.0 ignores new column",
       rollback: "Safe: schema only adds",
       dark: false,
@@ -1124,15 +1124,15 @@ export function ExpandContract() {
     },
     {
       step: "Phase 3 · Switch reads",
-      schema: "Data verified in entry_ref",
-      app: "v1.2.0 reads entry_ref",
+      schema: "Data verified in sku_code",
+      app: "v1.2.0 reads sku_code",
       rollback: "Safe: old column still filled",
       dark: false,
     },
     {
       step: "Phase 4 · Contract",
       schema: "Drop old column + add NOT NULL",
-      app: "v1.3.0 uses only entry_ref",
+      app: "v1.3.0 uses only sku_code",
       rollback: "Old version retired",
       dark: true,
     },
