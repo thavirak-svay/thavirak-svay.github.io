@@ -63,13 +63,13 @@ export const experiences: Job[] = [
           "Develop distributed Server-Sent Events services that consume Apache Kafka topics, stream live updates to the Wing mobile app, and scale horizontally with traffic.",
           "Implement device attestation so only requests from genuine devices reach the API gateway and microservices.",
           "Configure WSO2 API Manager for gateway routing and rate limiting, and WSO2 Identity Server for OAuth 2.0 and OpenID Connect authentication.",
+          "Built the bank's internal configuration management platform in Spring Boot and Next.js to sync server, application, database, and network inventory from monitoring tools.",
         ],
       },
       {
         title: "Full-Stack Developer, Wing Commerce",
         period: "October 2022 – February 2024",
         items: [
-          "Built the bank's internal CMDB in Spring Boot and Next.js to sync server, application, database, and network inventory from monitoring tools.",
           "Developed order and payment services in Java and Spring Boot for Wing Unified, a shared commerce platform supporting transaction processing and multi-provider payments.",
           "Delivered backends in NestJS and Firebase for WingShopping and WingTicketing, covering product catalogs, checkout, ticket booking, and third-party API integrations.",
           "Enhanced the web portal in React for WingMall, Wing's food delivery platform.",
@@ -154,10 +154,10 @@ export const projects: Project[] = [
     tags: ["Java", "Spring Boot", "WSO2 IS", "WSO2 APIM"],
   },
   {
-    title: "CMDB",
+    title: "Configuration management platform",
     company: "Wing Bank",
     summary:
-      "Internal configuration management database in Spring Boot and Next.js that syncs server, application, database, and network inventory from monitoring tools.",
+      "Internal platform in Spring Boot and Next.js that syncs server, application, database, and network inventory from monitoring tools.",
     tags: ["Java", "Spring Boot", "Next.js"],
   },
   {

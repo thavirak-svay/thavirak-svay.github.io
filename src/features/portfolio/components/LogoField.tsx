@@ -20,14 +20,7 @@ const wave = (p: number, at: number) => ease(clamp(p * 1.7 - at * 0.7));
 const crisp = (m: number) =>
   m <= 0.15 ? 0 : m >= 0.55 ? 1 : ease((m - 0.15) / 0.4);
 
-export const LogoField = ({
-  logos,
-  fine = false,
-}: {
-  logos: Logo[];
-  /** Smaller characters for a small canvas, so the logo has enough cells to keep its shape */
-  fine?: boolean;
-}) => {
+export const LogoField = ({ logos }: { logos: Logo[] }) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -60,7 +53,15 @@ export const LogoField = ({
     let raf = 0;
     let last = 0;
     let onScreen = true;
-    const t0 = performance.now();
+    // coming from another page here, the art is simply there, so skip the intro
+    const [nav] = performance.getEntriesByType(
+      "navigation"
+    ) as PerformanceNavigationTiming[];
+    const arrived =
+      "onpagereveal" in window &&
+      nav?.type !== "reload" &&
+      document.referrer.startsWith(location.origin);
+    const t0 = performance.now() - (arrived ? INTRO : 0);
 
     // random order on every load
     const order = logos.map((_, i) => i);
@@ -146,15 +147,19 @@ export const LogoField = ({
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width;
       h = r.height;
       if (!w || !h) return false;
       const narrow = w < 640;
-      cw = (narrow ? 5 : 6) - (fine ? 1 : 0);
-      ch = cw * 2;
-      const size = fine ? (narrow ? 7 : 8.5) : narrow ? 8.5 : 10;
-      glyphFont = `600 ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      // the screen, not the canvas: on desktop the canvas can sit in a narrow column
+      const phone = window.innerWidth < 640;
+      // tiny characters need every pixel a phone screen has
+      const dpr = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
+      cw = phone ? 3 : narrow ? 4 : 5;
+      // whole pixels keep the rows evenly spaced; any taller and the logo splits into stripes
+      ch = Math.round(cw * 1.7);
+      const size = phone ? 5 : narrow ? 7 : 8.5;
+      glyphFont = `500 ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       cols = Math.ceil(w / cw);
       rows = Math.ceil(h / ch);
       canvas.width = Math.round(w * dpr);
@@ -281,7 +286,7 @@ export const LogoField = ({
       window.removeEventListener("pointermove", onPointer);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [logos, fine]);
+  }, [logos]);
 
   return <canvas ref={ref} aria-hidden className="logo-field" />;
 };

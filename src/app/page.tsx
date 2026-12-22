@@ -14,27 +14,25 @@ import {
   stack,
 } from "@/features/portfolio";
 import {
-  siOpenjdk,
-  siSpringboot,
-  siNestjs,
-  siFirebase,
-  siReact,
-  siNextdotjs,
+  siApachekafka,
   siGo,
+  siNestjs,
+  siSpringboot,
+  siTypescript,
 } from "simple-icons";
 
+// Java's own marks are too fine to read as ASCII, so a bold 24x24 coffee cup stands in
+const JAVA = {
+  title: "Java",
+  path: "M2 8.5h14v1.4h1.6a4.7 4.7 0 0 1 0 9.4h-2.4a5 5 0 0 1-4.2 2.2H7a5 5 0 0 1-5-5zM16 12.4v4.4h1.5a2.2 2.2 0 0 0 0-4.4zM5 6.8c-1.8-2.4 1.4-3.2 0-5.8h2.5c1.7 2.8-1.6 3.6 0 5.8zM10.2 6.8c-1.8-2.4 1.4-3.2 0-5.8h2.5c1.7 2.8-1.6 3.6 0 5.8z",
+};
+
 const logos = [
-  siOpenjdk,
-  siSpringboot,
-  siNestjs,
-  siFirebase,
-  siReact,
-  siNextdotjs,
-  siGo,
-].map(({ title, path }) => ({
-  title: title === "OpenJDK" ? "Java" : title,
-  path,
-}));
+  JAVA,
+  ...[siSpringboot, siNestjs, siGo, siTypescript, siApachekafka].map(
+    ({ title, path }) => ({ title, path })
+  ),
+];
 
 const sections = [
   { id: "experience", label: "Experience" },
