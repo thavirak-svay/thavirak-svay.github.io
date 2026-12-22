@@ -56,9 +56,10 @@
     0 10px 22px -14px rgba(0, 107, 153, 0.55);
 
   /* Motion, shared by portfolio & handbooks: micro = colour and press feedback, move = anything that travels or opens */
-  --dur-micro: 160ms;
-  --dur-move: 320ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 150ms;
+  --dur-move: 280ms;
+  --dur-page: 460ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @supports (color: oklch(0.5 0.1 230)) {
@@ -146,27 +147,48 @@ section[id] {
     scroll-behavior: smooth;
   }
 
-  /* crossfade between portfolio and handbooks; the glyph field glides to its new place */
-  @view-transition {
-    navigation: auto;
-  }
-  .logo-field {
-    view-transition-name: glyphs;
+  /* between handbooks the background stays: hero text swaps out and in, the logo fades, the active tab's pill
+     slides. To and from the portfolio, or from further down a page, the old page clears first. The opt-in and both classes are in layout.tsx */
+  ::view-transition {
+    background: var(--bg);
+    pointer-events: none; /* clicks during the change reach the new page */
   }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
-    animation-duration: var(--dur-move);
+    animation-duration: var(--dur-page);
     animation-timing-function: var(--ease-out);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  html:not(.between-handbooks)::view-transition-old(root) {
+    animation: page-out 140ms ease-out both;
+  }
+  html:not(.between-handbooks)::view-transition-new(root) {
+    animation: page-in 400ms var(--ease-out) 60ms both;
+  }
+  ::view-transition-group(hero-text),
+  ::view-transition-group(hero-card) {
+    animation: none;
+  }
+  ::view-transition-old(hero-text),
+  ::view-transition-old(hero-card) {
+    animation: page-out 130ms ease-out both;
+  }
+  ::view-transition-new(hero-text) {
+    animation: page-in 380ms var(--ease-out) 80ms both;
+  }
+  ::view-transition-new(hero-card) {
+    animation: page-in 380ms var(--ease-out) 130ms both;
+  }
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
 }
 
@@ -245,7 +267,7 @@ section[id] {
 }
 
 .key:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .key-primary {
@@ -284,6 +306,7 @@ section[id] {
     inset 0 1px 0 rgba(251, 254, 254, 0.08),
     0 8px 18px -14px rgba(15, 33, 51, 0.48);
   transition:
+    transform var(--dur-micro) var(--ease-out),
     border-color var(--dur-move) ease,
     box-shadow var(--dur-move) var(--ease-out);
 }

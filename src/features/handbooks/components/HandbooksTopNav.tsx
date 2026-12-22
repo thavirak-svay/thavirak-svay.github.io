@@ -5,6 +5,7 @@ import { BookOpenIcon, ChevronIcon, DownloadIcon, SearchIcon } from "./Icons";
 import { HANDBOOKS } from "../registry";
 import type { HandbookMeta } from "../types";
 import { HandbooksSearchPalette } from "./HandbooksSearchPalette";
+import { NavGlyphs } from "./NavGlyphs";
 
 interface HandbooksTopNavProps {
   activeHandbook: HandbookMeta;
@@ -12,11 +13,17 @@ interface HandbooksTopNavProps {
   onSelectHeading: (id: string) => void;
 }
 
+// px of scrolling over which the bar's edge, then its moving background, build up
+const EDGE_IN = 320;
+const LIVE_IN = 480;
+
 const subscribeNoop = () => () => {};
 const getIsMacSnapshot = () => {
   const platform =
     (navigator as Navigator & { userAgentData?: { platform?: string } })
-      .userAgentData?.platform ?? navigator.platform ?? "";
+      .userAgentData?.platform ??
+    navigator.platform ??
+    "";
   return /mac|iphone|ipad|ipod/i.test(platform);
 };
 const getIsMacServerSnapshot = () => true;
@@ -28,7 +35,7 @@ export function HandbooksTopNav({
 }: HandbooksTopNavProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [pastArt, setPastArt] = useState(false);
   const isMac = useSyncExternalStore(
     subscribeNoop,
     getIsMacSnapshot,
@@ -38,7 +45,16 @@ export function HandbooksTopNav({
   const searchBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const nav = navRef.current;
+    const art = document.querySelector(".hero__glyphs");
+    if (!nav || !art) return;
+    // set on the element, not in state: these change on every scroll frame
+    const onScroll = () => {
+      const past = nav.offsetHeight - art.getBoundingClientRect().bottom;
+      nav.style.setProperty("--scrolled", String(window.scrollY / EDGE_IN));
+      nav.style.setProperty("--past-art", String(past / LIVE_IN));
+      setPastArt(past > 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,7 +62,8 @@ export function HandbooksTopNav({
 
   const bookIndex = HANDBOOKS.findIndex((b) => b.slug === activeHandbook.slug);
   const prevBook = HANDBOOKS.at(bookIndex - 1) ?? activeHandbook;
-  const nextBook = HANDBOOKS[(bookIndex + 1) % HANDBOOKS.length] ?? activeHandbook;
+  const nextBook =
+    HANDBOOKS[(bookIndex + 1) % HANDBOOKS.length] ?? activeHandbook;
 
   const majorSections = activeHandbook.toc.filter(
     (item) => item.level === 2 && item.number
@@ -134,10 +151,11 @@ export function HandbooksTopNav({
   return (
     <>
       <nav
-        className={`nav${scrolled || drawerOpen ? " is-scrolled" : ""}`}
+        className={`nav${drawerOpen ? " is-open" : ""}`}
         ref={navRef}
         aria-label="Handbooks navigation"
       >
+        <NavGlyphs active={pastArt} />
         <div className="nav__inner">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/handbooks/" className="wordmark">
@@ -160,6 +178,7 @@ export function HandbooksTopNav({
                   className={isActive ? "is-active" : undefined}
                   aria-current={isActive ? "page" : undefined}
                 >
+                  {isActive && <span className="nav__pill" />}
                   {book.shortTitle}
                 </a>
               );

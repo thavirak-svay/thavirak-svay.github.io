@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import {
-  DEFAULT_HANDBOOK_SLUG,
-  HandbookContent,
-  HandbookShell,
-  getHandbookBySlug,
-} from "@/features/handbooks";
-
-const defaultHandbook = getHandbookBySlug(DEFAULT_HANDBOOK_SLUG);
+import { HANDBOOKS } from "@/features/handbooks/registry";
 
 export const metadata: Metadata = {
-  title: defaultHandbook?.title ?? "Handbooks",
-  description: defaultHandbook?.description,
+  title: "Handbooks",
+  robots: { index: false, follow: true },
 };
 
+const paths = HANDBOOKS.map((book) => `/handbooks/${book.slug}/`);
+const openRandom = `(p=>location.replace(p[Math.floor(Math.random()*p.length)]))(${JSON.stringify(paths)})`;
+
+// Opens a random handbook. Links on the site skip this page; it serves typed and shared addresses.
 export default function HandbooksIndexPage() {
-  const handbook = getHandbookBySlug(DEFAULT_HANDBOOK_SLUG);
-
-  if (!handbook) {
-    notFound();
-  }
-
   return (
-    <HandbookShell handbook={handbook}>
-      <HandbookContent slug={handbook.slug} />
-    </HandbookShell>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: openRandom }} />
+      <noscript>
+        <main className="container">
+          <h1>Handbooks</h1>
+          <ul>
+            {HANDBOOKS.map((book) => (
+              <li key={book.slug}>
+                <a href={`/handbooks/${book.slug}/`}>{book.title}</a>
+              </li>
+            ))}
+          </ul>
+        </main>
+      </noscript>
+    </>
   );
 }

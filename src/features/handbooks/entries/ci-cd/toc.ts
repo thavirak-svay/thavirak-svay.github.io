@@ -41,7 +41,7 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-1-1",
-    label: "1.1 Triggers, duplicate prevention, and fast feedback",
+    label: "1.1 Triggers, duplicate prevention & fast feedback",
     level: 3,
     keywords: [
       "workflow rules",
@@ -53,11 +53,16 @@ export const CI_CD_TOC: TocItem[] = [
       "artifacts",
       "junit",
       "test pyramid",
+      "workflow:rules",
+      "tag pipeline",
+      "CI_COMMIT_TAG",
+      "flaky tests",
+      "dotenv",
     ],
   },
   {
     id: "sec-1-2",
-    label: "1.2 Shared pipeline templates, pinned versions, and inputs",
+    label: "1.2 Shared pipeline templates, pinned versions & inputs",
     level: 3,
     keywords: [
       "include",
@@ -68,6 +73,9 @@ export const CI_CD_TOC: TocItem[] = [
       "variables",
       "options",
       "dropdown",
+      "include:project",
+      "ref",
+      "templates",
     ],
   },
   {
@@ -89,7 +97,7 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-2-1",
-    label: "2.1 Multi-stage builds, layer caching, and non-root containers",
+    label: "2.1 Multi-stage builds, layer caching & non-root containers",
     level: 3,
     keywords: [
       "multi-stage",
@@ -99,11 +107,18 @@ export const CI_CD_TOC: TocItem[] = [
       "jre",
       "non-root",
       "user 10001",
+      "USER 10001",
     ],
   },
   {
     id: "sec-2-2",
-    label: "2.2 Digests, security scans, and supply-chain hygiene",
+    label: "2.2 Tags, digests & build once",
+    level: 3,
+    keywords: ["digest", "sha256", "registry", "latest", "immutable"],
+  },
+  {
+    id: "sec-2-3",
+    label: "2.3 Security scans & supply-chain hygiene",
     level: 3,
     keywords: [
       "tag",
@@ -138,7 +153,7 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-3-1",
-    label: "3.1 Branching, environments, and artifact promotion",
+    label: "3.1 Branching, environments & artifact promotion",
     level: 3,
     keywords: [
       "branches",
@@ -151,11 +166,12 @@ export const CI_CD_TOC: TocItem[] = [
       "prod",
       "dr",
       "trunk-based",
+      "branching",
     ],
   },
   {
     id: "sec-3-2",
-    label: "3.2 Tracked deploys, approvals, and push CI vs. pull GitOps",
+    label: "3.2 Tracked deploys & approvals",
     level: 3,
     keywords: [
       "environment",
@@ -166,7 +182,16 @@ export const CI_CD_TOC: TocItem[] = [
       "gitops",
       "argo cd",
       "flux",
+      "protected environment",
+      "approval",
+      "helm upgrade",
     ],
+  },
+  {
+    id: "sec-3-3",
+    label: "3.3 Push CI vs. pull GitOps",
+    level: 3,
+    keywords: ["push", "pull", "gitops", "argo cd", "flux", "drift"],
   },
   {
     id: "sec-4",
@@ -187,7 +212,7 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-4-1",
-    label: "4.1 From helm upgrade to a ready pod and namespace boundaries",
+    label: "4.1 From helm upgrade to a ready pod",
     level: 3,
     keywords: [
       "deployment",
@@ -200,11 +225,12 @@ export const CI_CD_TOC: TocItem[] = [
       "namespace",
       "networkpolicy",
       "rbac",
+      "control loop",
     ],
   },
   {
     id: "sec-4-2",
-    label: "4.2 Layered Helm values, release history, and Kustomize",
+    label: "4.2 Layered Helm values, release history & Kustomize",
     level: 3,
     keywords: [
       "values.yaml",
@@ -221,7 +247,7 @@ export const CI_CD_TOC: TocItem[] = [
     id: "sec-5",
     number: "05",
     label: "Pod reliability, rollouts & zero-downtime shutdown",
-    shortLabel: "Pods & rollouts",
+    shortLabel: "Reliability & rollouts",
     level: 2,
     keywords: [
       "resources",
@@ -237,7 +263,7 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-5-1",
-    label: "5.1 Resources, JVM sizing, probes, and Pod Security Standards",
+    label: "5.1 Requests, limits, JVM sizing & HPA",
     level: 3,
     keywords: [
       "requests",
@@ -255,11 +281,20 @@ export const CI_CD_TOC: TocItem[] = [
       "pod security standards",
       "restricted",
       "seccomp",
+      "heap",
+      "MaxRAMPercentage",
+      "cpu throttling",
     ],
   },
   {
     id: "sec-5-2",
-    label: "5.2 Rolling updates, graceful shutdown, and rollback strategies",
+    label: "5.2 Startup, liveness & readiness probes",
+    level: 3,
+    keywords: ["startup probe", "liveness", "readiness", "actuator"],
+  },
+  {
+    id: "sec-5-3",
+    label: "5.3 Rolling updates & graceful shutdown",
     level: 3,
     keywords: [
       "maxsurge",
@@ -273,13 +308,41 @@ export const CI_CD_TOC: TocItem[] = [
       "canary",
       "blue-green",
       "feature flag",
+      "graceful shutdown",
+      "terminationGracePeriodSeconds",
+      "502",
+      "poddisruptionbudget",
+    ],
+  },
+  {
+    id: "sec-5-4",
+    label: "5.4 Canary, blue-green & feature flags",
+    level: 3,
+    keywords: [
+      "canary",
+      "blue-green",
+      "feature flag",
+      "deployment strategy",
+      "rollback",
+    ],
+  },
+  {
+    id: "sec-5-5",
+    label: "5.5 Pod Security Standards",
+    level: 3,
+    keywords: [
+      "pod security standards",
+      "restricted",
+      "runAsNonRoot",
+      "seccomp",
+      "readOnlyRootFilesystem",
     ],
   },
   {
     id: "sec-6",
     number: "06",
     label: "Configuration, secrets & traffic routing",
-    shortLabel: "Config, secrets & traffic",
+    shortLabel: "Config & traffic",
     level: 2,
     keywords: [
       "configmap",
@@ -295,7 +358,20 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-6-1",
-    label: "6.1 External configuration, Vault auth, and CI OIDC",
+    label: "6.1 External configuration",
+    level: 3,
+    keywords: [
+      "configmap",
+      "config server",
+      "spring cloud config",
+      "spring profiles",
+      "environment variables",
+      "twelve-factor",
+    ],
+  },
+  {
+    id: "sec-6-2",
+    label: "6.2 Vault authentication & CI OIDC",
     level: 3,
     keywords: [
       "configmap",
@@ -307,11 +383,13 @@ export const CI_CD_TOC: TocItem[] = [
       "external secrets",
       "id_tokens",
       "oidc",
+      "projected token",
+      "sealed secrets",
     ],
   },
   {
-    id: "sec-6-2",
-    label: "6.2 Services, Gateway API test routes, and API gateway publishing",
+    id: "sec-6-3",
+    label: "6.3 Services, Gateway API & API gateway publishing",
     level: 3,
     keywords: [
       "clusterip",
@@ -329,7 +407,7 @@ export const CI_CD_TOC: TocItem[] = [
     id: "sec-7",
     number: "07",
     label: "Release coordination & database safety",
-    shortLabel: "Releases & schemas",
+    shortLabel: "Releases & database",
     level: 2,
     keywords: [
       "release",
@@ -344,7 +422,7 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-7-1",
-    label: "7.1 Coordinated releases, deploy order, and disaster recovery",
+    label: "7.1 Coordinated releases, deploy order & disaster recovery",
     level: 3,
     keywords: [
       "release plan",
@@ -357,11 +435,14 @@ export const CI_CD_TOC: TocItem[] = [
       "rpo",
       "file map",
       "ownership",
+      "release order",
+      "kafka topics",
+      "config",
     ],
   },
   {
     id: "sec-7-2",
-    label: "7.2 Zero-downtime database migrations with expand and contract",
+    label: "7.2 Zero-downtime migrations with expand and contract",
     level: 3,
     keywords: [
       "expand and contract",
@@ -370,6 +451,8 @@ export const CI_CD_TOC: TocItem[] = [
       "backfill",
       "rollback",
       "nullable",
+      "migration",
+      "not null",
     ],
   },
   {
@@ -391,7 +474,7 @@ export const CI_CD_TOC: TocItem[] = [
   },
   {
     id: "sec-8-1",
-    label: "8.1 Five kubectl commands and symptom triage",
+    label: "8.1 Five kubectl commands & symptom triage",
     level: 3,
     keywords: [
       "kubectl get",
@@ -403,11 +486,15 @@ export const CI_CD_TOC: TocItem[] = [
       "pending",
       "oomkilled",
       "503",
+      "kubectl",
+      "debugging",
+      "crashloopbackoff",
+      "imagepullbackoff",
     ],
   },
   {
     id: "sec-8-2",
-    label: "8.2 Telemetry, symptom-based alerts, and runbooks",
+    label: "8.2 Golden signals, alerts & runbooks",
     level: 3,
     keywords: [
       "runbook",
@@ -422,7 +509,7 @@ export const CI_CD_TOC: TocItem[] = [
     id: "sec-9",
     number: "09",
     label: "Production defaults",
-    shortLabel: "Production defaults",
+    shortLabel: "Defaults",
     level: 2,
     keywords: [
       "defaults",
@@ -433,13 +520,15 @@ export const CI_CD_TOC: TocItem[] = [
       "pdb",
       "vault",
       "oidc",
+      "checklist",
+      "go-live",
     ],
   },
   {
     id: "sec-10",
     number: "10",
     label: "Production delivery checklist",
-    shortLabel: "Delivery checklist",
+    shortLabel: "Checklist",
     level: 2,
     keywords: [
       "checklist",
@@ -449,21 +538,6 @@ export const CI_CD_TOC: TocItem[] = [
       "rollback",
       "probes",
       "security",
-    ],
-  },
-  {
-    id: "sec-summary",
-    label: "Summary",
-    shortLabel: "Summary",
-    level: 2,
-    keywords: [
-      "summary",
-      "recap",
-      "takeaways",
-      "mental model",
-      "ci/cd",
-      "kubernetes",
-      "gitops",
     ],
   },
 ];

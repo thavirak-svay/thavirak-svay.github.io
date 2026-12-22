@@ -26,7 +26,6 @@ function Arrow({ id, fill = ACCENT }: { id: string; fill?: string }) {
   );
 }
 
-/** Figure 1.1: how cluster telemetry flows into Grafana, Elasticsearch, Coroot, and Headlamp. */
 export function TelemetryPipeline() {
   return (
     <svg
@@ -39,7 +38,6 @@ export function TelemetryPipeline() {
         <Arrow id="obs-arr" />
       </defs>
 
-      {/* Column headers */}
       <text
         x="110"
         y="20"
@@ -71,7 +69,6 @@ export function TelemetryPipeline() {
         OPERATOR UI
       </text>
 
-      {/* Sources */}
       {[
         { y: 36, name: "App pods (metrics & traces)", sub: "/metrics + OTLP" },
         { y: 100, name: "Container stdout (JSON)", sub: "structured app logs" },
@@ -115,7 +112,6 @@ export function TelemetryPipeline() {
         </g>
       ))}
 
-      {/* Storage / Collectors */}
       {[
         { y: 36, name: "Prometheus", sub: "time-series metrics + alerts" },
         {
@@ -167,7 +163,6 @@ export function TelemetryPipeline() {
         </g>
       ))}
 
-      {/* Operator UIs */}
       {[
         { y: 36, name: "Grafana", sub: "dashboards, SLOs, alerts" },
         { y: 100, name: "Kibana / Discover", sub: "KQL search & log context" },
@@ -207,7 +202,6 @@ export function TelemetryPipeline() {
         </g>
       ))}
 
-      {/* Horizontal arrows */}
       {[60, 124, 188, 252].map((y) => (
         <g key={y}>
           <line
@@ -231,7 +225,6 @@ export function TelemetryPipeline() {
         </g>
       ))}
 
-      {/* Cross-link: Elasticsearch also queried in Grafana */}
       <path
         d="M554 114 C594 114 594 70 634 70"
         fill="none"
@@ -240,7 +233,6 @@ export function TelemetryPipeline() {
         strokeDasharray="4 3"
         markerEnd="url(#obs-arr)"
       />
-      {/* Cross-link: Prometheus also feeds Coroot */}
       <path
         d="M554 70 C594 70 594 178 634 178"
         fill="none"
@@ -253,12 +245,11 @@ export function TelemetryPipeline() {
   );
 }
 
-/** Figure 2.1: correlating a latency spike across metrics, traces, profiles, and logs via trace_id. */
 export function SignalCorrelation() {
   const steps = [
     {
       tag: "1. METRIC (Grafana)",
-      title: "p99 latency spikes",
+      title: "p99 latency rises",
       detail: "catalog-api 1.8s at 14:12",
       link: "exemplar -> trace_id",
       dark: false,
@@ -272,8 +263,8 @@ export function SignalCorrelation() {
     },
     {
       tag: "3. PROFILE (Coroot eBPF)",
-      title: "Hot stack or lock",
-      detail: "JSON parser or DB pool wait",
+      title: "Hot function",
+      detail: "if the time went to CPU",
       link: "pod -> trace_id filter",
       dark: false,
     },
@@ -381,7 +372,6 @@ export function SignalCorrelation() {
   );
 }
 
-/** Figure 3.1: Elasticsearch log pipeline and ILM tier progression. */
 export function LogLifecycle() {
   const tiers = [
     {
@@ -401,7 +391,7 @@ export function LogLifecycle() {
       ink: INK,
     },
     {
-      name: "Cold / Frozen",
+      name: "Cold tier (optional)",
       sub: "object storage snapshots",
       window: "30 to 90+ days",
       fill: WHITE,
@@ -428,7 +418,6 @@ export function LogLifecycle() {
         <Arrow id="ilm-arr" />
       </defs>
 
-      {/* Top ingestion strip */}
       <rect
         x="10"
         y="12"
@@ -539,7 +528,6 @@ export function LogLifecycle() {
         logs-catalog-api-prod
       </text>
 
-      {/* Connector down to ILM */}
       <path
         d="M749 60 V84 H110 V102"
         fill="none"
@@ -548,7 +536,6 @@ export function LogLifecycle() {
         markerEnd="url(#ilm-arr)"
       />
 
-      {/* Bottom ILM tier strip */}
       <text
         x="126"
         y="98"
@@ -619,20 +606,18 @@ export function LogLifecycle() {
   );
 }
 
-/** Figure 4.1: multi-window SLO burn-rate alerting versus noisy cause-based thresholds. */
 export function BurnRateAlert() {
   return (
     <svg
       viewBox="0 0 880 218"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Alerting comparison. A 99.9 percent 30-day SLO allows 43 minutes of downtime per month. Fast-burn alerts page immediately when 2 percent of the monthly error budget burns in one hour. Slow-burn alerts open a ticket when 5 percent burns in six hours. Static CPU thresholds fire false alarms even when users see zero errors."
+      aria-label="Alerting comparison. A 99.9 percent 30-day SLO allows 43 minutes of downtime per month. Fast-burn alerts page immediately when 2 percent of the monthly error budget burns in one hour. A second alert also pages when 5 percent burns in six hours. A slow leak that burns 10 percent in three days opens a ticket."
     >
       <defs>
         <Arrow id="burn-arr" />
       </defs>
 
-      {/* Left box: SLO budget */}
       <rect
         x="10"
         y="52"
@@ -673,7 +658,6 @@ export function BurnRateAlert() {
         error budget = 0.1% (~43m/mo)
       </text>
 
-      {/* Three alert routes */}
       <path
         d="M220 82 H260 V42 H296"
         fill="none"
@@ -696,7 +680,6 @@ export function BurnRateAlert() {
         strokeDasharray="4 4"
       />
 
-      {/* Row 1: Fast burn */}
       <rect
         x="304"
         y="16"
@@ -713,7 +696,7 @@ export function BurnRateAlert() {
         fontSize="13.5"
         fill={WARN_INK}
       >
-        Fast burn: 14.4x rate (5m &amp; 1h windows)
+        14.4x burn rate (5m and 1h windows)
       </text>
       <text
         x="320"
@@ -733,10 +716,9 @@ export function BurnRateAlert() {
         fontSize="11"
         fill={PAPER}
       >
-        PAGE ON-CALL NOW
+        PAGE
       </text>
 
-      {/* Row 2: Slow burn */}
       <rect
         x="304"
         y="82"
@@ -753,7 +735,7 @@ export function BurnRateAlert() {
         fontSize="13.5"
         fill={ACCENT}
       >
-        Slow burn: 6x rate (30m &amp; 6h windows)
+        6x burn rate (30m and 6h windows)
       </text>
       <text
         x="320"
@@ -773,10 +755,9 @@ export function BurnRateAlert() {
         fontSize="11"
         fill={PAPER}
       >
-        CREATE TICKET / SLACK
+        PAGE
       </text>
 
-      {/* Row 3: Anti-pattern */}
       <rect
         x="304"
         y="148"
@@ -794,7 +775,7 @@ export function BurnRateAlert() {
         fontSize="13.5"
         fill={MUTED}
       >
-        Cause-only rule: CPU &gt; 80% for 5m
+        1x burn rate (6h and 3d windows)
       </text>
       <text
         x="320"
@@ -803,7 +784,7 @@ export function BurnRateAlert() {
         fontSize="10.2"
         fill={MUTED}
       >
-        ignores whether users see any error or delay
+        burns 10% of monthly budget in 3 days
       </text>
       <rect
         x="690"
@@ -822,13 +803,12 @@ export function BurnRateAlert() {
         fontSize="11"
         fill={MUTED}
       >
-        AVOID PAGING
+        TICKET
       </text>
     </svg>
   );
 }
 
-/** Figure 5.1: how Coroot's eBPF node agent observes containers from the Linux kernel. */
 export function EbpfObservation() {
   return (
     <svg
@@ -841,7 +821,6 @@ export function EbpfObservation() {
         <Arrow id="ebpf-arr" />
       </defs>
 
-      {/* Node frame */}
       <rect
         x="10"
         y="10"
@@ -861,7 +840,6 @@ export function EbpfObservation() {
         KUBERNETES WORKER NODE (zero app code changes)
       </text>
 
-      {/* User space containers */}
       {[
         { x: 26, name: "catalog-api", sub: "Java / Go / Node" },
         { x: 204, name: "postgres", sub: "database pod" },
@@ -900,7 +878,6 @@ export function EbpfObservation() {
         </g>
       ))}
 
-      {/* Kernel boundary */}
       <line
         x1="26"
         y1="118"
@@ -920,7 +897,6 @@ export function EbpfObservation() {
         user space / Linux kernel boundary
       </text>
 
-      {/* Kernel eBPF agent */}
       <rect
         x="26"
         y="130"
@@ -959,10 +935,9 @@ export function EbpfObservation() {
         fontSize="10"
         fill="#cfdbe3"
       >
-        continuous CPU &amp; memory stack profiling (~1% overhead)
+        continuous CPU and disk I/O profiling
       </text>
 
-      {/* Arrow to Coroot UI */}
       <line
         x1="560"
         y1="168"
@@ -973,7 +948,6 @@ export function EbpfObservation() {
         markerEnd="url(#ebpf-arr)"
       />
 
-      {/* Right panel: Coroot outputs */}
       <rect
         x="620"
         y="10"
@@ -1034,7 +1008,6 @@ export function EbpfObservation() {
   );
 }
 
-/** Figure 6.1: which tool answers which question during a live incident. */
 export function ToolTriageFlow() {
   const stops = [
     {

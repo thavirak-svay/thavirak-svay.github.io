@@ -19,7 +19,6 @@ export function TransformationsDiagram() {
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#006b99" />
         </marker>
       </defs>
-      {/* Encoding */}
       <text
         x="10"
         y="34"
@@ -107,7 +106,6 @@ export function TransformationsDiagram() {
         &quot;aGVsbG8=&quot; · Publicly reversible, zero secrecy
       </text>
 
-      {/* Hashing */}
       <text
         x="10"
         y="96"
@@ -195,7 +193,6 @@ export function TransformationsDiagram() {
         2cf24dba... · Fixed 256-bit digest, one-way
       </text>
 
-      {/* Encryption */}
       <text
         x="10"
         y="158"

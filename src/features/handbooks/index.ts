@@ -1,7 +1,6 @@
 export { HandbookShell } from "./components/HandbookShell";
 export { HandbookContent } from "./renderHandbook";
 export {
-  DEFAULT_HANDBOOK_SLUG,
   HANDBOOKS,
   getHandbookBySlug,
   getHandbookCategories,

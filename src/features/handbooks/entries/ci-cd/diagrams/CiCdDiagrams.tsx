@@ -26,7 +26,6 @@ function Arrow({ id, fill = ACCENT }: { id: string; fill?: string }) {
   );
 }
 
-/** Figure 1.1: sequential stage waiting versus DAG execution with needs. */
 export function PipelineDag() {
   return (
     <svg
@@ -40,7 +39,6 @@ export function PipelineDag() {
         <Arrow id="dag-arr-muted" fill={MUTED} />
       </defs>
 
-      {/* Top lane: stage barrier */}
       <text
         x="10"
         y="22"
@@ -173,10 +171,8 @@ export function PipelineDag() {
         total ~4m 50s
       </text>
 
-      {/* Divider */}
       <line x1="10" y1="126" x2="870" y2="126" stroke={LINE} />
 
-      {/* Bottom lane: DAG with needs */}
       <text
         x="10"
         y="148"
@@ -316,7 +312,6 @@ export function PipelineDag() {
   );
 }
 
-/** Figure 3.1: branch-to-environment promotion across non-prod and release registries. */
 export function BranchFlow() {
   const col = (i: number) => 200 + i * 176;
   const row = (r: number) => 56 + r * 62;
@@ -485,7 +480,6 @@ export function BranchFlow() {
   );
 }
 
-/** Figure 4.1: the chain of components that turns a deploy into a pod taking traffic. */
 export function DeployChain() {
   const rows = [
     [
@@ -574,7 +568,6 @@ export function DeployChain() {
   );
 }
 
-/** Figure 5.1: a rolling update of 2 replicas with maxSurge 1 and maxUnavailable 0. */
 export function RollingUpdate() {
   type Pill = "old" | "new" | "starting";
   const steps: [string, Pill[]][] = [
@@ -640,7 +633,6 @@ export function RollingUpdate() {
   );
 }
 
-/** Figure 5.2: why preStop prevents dropped requests during pod termination. */
 export function GracefulShutdown() {
   return (
     <svg
@@ -653,7 +645,6 @@ export function GracefulShutdown() {
         <Arrow id="shut-arr" />
       </defs>
 
-      {/* Start event */}
       <rect
         x="10"
         y="76"
@@ -684,7 +675,6 @@ export function GracefulShutdown() {
         t = 0s
       </text>
 
-      {/* Branch paths */}
       <path
         d="M142 94 H174 V48 H198"
         fill="none"
@@ -700,7 +690,6 @@ export function GracefulShutdown() {
         markerEnd="url(#shut-arr)"
       />
 
-      {/* Top track: Network */}
       <text
         x="206"
         y="20"
@@ -779,7 +768,6 @@ export function GracefulShutdown() {
         stops sending new traffic (~2-5s)
       </text>
 
-      {/* Bottom track: Pod lifecycle */}
       <text
         x="206"
         y="128"
@@ -897,7 +885,6 @@ export function GracefulShutdown() {
         before SIGKILL at 45s
       </text>
 
-      {/* Safe overlap callout line */}
       <line
         x1="412"
         y1="78"
@@ -919,7 +906,6 @@ export function GracefulShutdown() {
   );
 }
 
-/** Figure 6.1: how a pod authenticates to Vault with a projected ServiceAccount token. */
 export function VaultLogin() {
   const lanes = [
     { x: 110, name: "catalog-api pod" },
@@ -1005,7 +991,6 @@ export function VaultLogin() {
   );
 }
 
-/** Figure 6.2: the two ways a request reaches a pod. */
 export function RequestPath() {
   const lanes = [
     {
@@ -1105,7 +1090,6 @@ export function RequestPath() {
   );
 }
 
-/** Figure 7.1: expand-and-contract schema migration keeps rollback safe across releases. */
 export function ExpandContract() {
   const phases = [
     {
@@ -1131,7 +1115,7 @@ export function ExpandContract() {
     },
     {
       step: "Phase 4 · Contract",
-      schema: "Drop old column + add NOT NULL",
+      schema: "Drop old, add NOT NULL",
       app: "v1.3.0 uses only sku_code",
       rollback: "Old version retired",
       dark: true,

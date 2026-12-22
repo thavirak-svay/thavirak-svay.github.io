@@ -3,7 +3,6 @@ import {
   siElasticsearch,
   siGitlab,
   siGrafana,
-  siHelm,
   siJsonwebtokens,
   siKubernetes,
   siOpenid,
@@ -48,14 +47,8 @@ const GLYPHS = {
     icon(siJsonwebtokens),
     SHIELD,
   ],
-  "ci-cd": [
-    icon(siGitlab),
-    icon(siKubernetes),
-    icon(siHelm),
-    icon(siDocker),
-    icon(siVault),
-  ],
-  "monitoring-observability": [
+  "ci-cd": [icon(siGitlab), icon(siKubernetes), icon(siDocker), icon(siVault)],
+  observability: [
     icon(siGrafana),
     icon(siElasticsearch),
     icon(siPrometheus),
@@ -67,7 +60,7 @@ const GLYPHS = {
 export function HeroGlyphs({ handbook }: { handbook: keyof typeof GLYPHS }) {
   return (
     <div className="glyph-band hero__glyphs">
-      <LogoField logos={GLYPHS[handbook]} fine />
+      <LogoField logos={GLYPHS[handbook]} />
     </div>
   );
 }

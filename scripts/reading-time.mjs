@@ -12,8 +12,12 @@ if (!pages.length)
   throw new Error("No handbooks in out/. Run the build first.");
 
 for (const page of pages) {
-  const main = readFileSync(page, "utf8").match(/<main[\s\S]*<\/main>/)?.[0];
-  if (!main) throw new Error(`No <main> in ${page}`);
+  const html = readFileSync(page, "utf8");
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0];
+  if (!main) {
+    if (html.includes('http-equiv="refresh"')) continue; // old address that redirects
+    throw new Error(`No <main> in ${page}`);
+  }
   const diagrams =
     main.match(/<svg[^>]*>(?:(?!<\/svg>)[\s\S])*<text[\s\S]*?<\/svg>/g) ?? [];
   const words = main

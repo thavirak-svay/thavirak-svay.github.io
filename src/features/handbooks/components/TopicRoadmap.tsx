@@ -28,9 +28,9 @@ export interface TopicRoadmapProps {
 }
 
 const KINDS: [RoadmapKind, string][] = [
-  ["core", "Learn first"],
-  ["later", "Learn when you need it"],
-  ["old", "Recognize it, don't use it"],
+  ["core", "Start here"],
+  ["later", "Learn as needed"],
+  ["old", "Good to recognize"],
 ];
 
 function Topic({ topic: [label, at, kind = "core"] }: { topic: RoadmapTopic }) {

@@ -12,10 +12,7 @@ import {
 } from "./Icons";
 import { HANDBOOKS, getHandbookCategories } from "../registry";
 import type { HandbookMeta } from "../types";
-import {
-  searchHandbooks,
-  type SearchHit,
-} from "../utils/searchHandbooks";
+import { searchHandbooks, type SearchHit } from "../utils/searchHandbooks";
 
 interface HandbooksSearchPaletteProps {
   isOpen: boolean;
@@ -145,7 +142,9 @@ export function HandbooksSearchPalette({
       setSelectedIndex((prev) => (prev + 1) % flatHits.length);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + flatHits.length) % flatHits.length);
+      setSelectedIndex(
+        (prev) => (prev - 1 + flatHits.length) % flatHits.length
+      );
     } else if (event.key === "Enter") {
       event.preventDefault();
       const targetHit = flatHits[activeIndex];
@@ -153,12 +152,11 @@ export function HandbooksSearchPalette({
     }
   };
 
-  if (!isOpen) return null;
-
   return (
     <div
       className="hb-palette-backdrop"
       role="presentation"
+      inert={!isOpen}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

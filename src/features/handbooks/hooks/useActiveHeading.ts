@@ -21,7 +21,13 @@ export function useActiveHeading(toc: TocItem[]) {
 
     const computeActive = () => {
       rafId = null;
-      if (performance.now() < manualLockUntilRef.current) return;
+      const now = performance.now();
+      if (now < manualLockUntilRef.current) {
+        // still gliding to the chosen heading: hold it until the scroll settles
+        manualLockUntilRef.current =
+          "onscrollend" in window ? Infinity : now + 650;
+        return;
+      }
 
       const scrollY = window.scrollY;
       if (scrollY < 48) {
@@ -56,11 +62,22 @@ export function useActiveHeading(toc: TocItem[]) {
       rafId = window.requestAnimationFrame(computeActive);
     };
 
+    // the glide ended, or the reader took over the scroll
+    const unlock = () => {
+      manualLockUntilRef.current = 0;
+    };
+
     computeActive();
+    window.addEventListener("scrollend", unlock);
+    window.addEventListener("wheel", unlock, { passive: true });
+    window.addEventListener("touchmove", unlock, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
+      window.removeEventListener("scrollend", unlock);
+      window.removeEventListener("wheel", unlock);
+      window.removeEventListener("touchmove", unlock);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);

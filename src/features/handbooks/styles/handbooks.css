@@ -62,9 +62,13 @@ body:has(.handbook-root) {
   --warn-bg: #fdf2ef;
   --warn-border: #dfa294;
   --warn-ink: #8f2d1b;
-  --bad-bg: #fcebeb;
-  --bad-border: #e09b9b;
-  --bad-ink: #991b1b;
+
+  /* the one spacing scale: cards use --pad outside and inside, boxes inside a card use --pad-inner */
+  --pad: 24px;
+  --pad-inner: 16px;
+  --gap-head: 24px;
+  --gap: 16px;
+  --gap-tight: 8px;
 
   --radius-card: 18px;
   --radius-inner: 12px;
@@ -109,6 +113,17 @@ body:has(.handbook-root) {
   }
 }
 
+/* wide screens: everything grows by one step; the page stays clear of the contents rail */
+@media screen and (min-width: 1280px) {
+  html:has(.handbook-root) {
+    font-size: 18px !important;
+  }
+  .handbook-root {
+    --container-max: 1200px;
+    font-size: 18px;
+  }
+}
+
 .handbook-root ::selection {
   background: var(--accent);
   color: var(--accent-ink);
@@ -131,18 +146,13 @@ body:has(.handbook-root) {
 .handbook-root .hero__text,
 .handbook-root .hero__card,
 .handbook-root .stack,
-.handbook-root .grid-2,
-.handbook-root .grid-3,
 .handbook-root .card,
 .handbook-root .mental-card,
 .handbook-root .mm-tree,
-.handbook-root .mm-box,
 .handbook-root .mm-node,
 .handbook-root .callout,
 .handbook-root .math-box,
-.handbook-root .checklist-panel,
-.handbook-root .step-list,
-.handbook-root .step-item {
+.handbook-root .checklist-panel {
   min-width: 0;
   max-width: 100%;
 }
@@ -200,18 +210,14 @@ body:has(.handbook-root) {
 }
 
 .handbook-root p {
-  margin: 0 0 12px 0;
+  margin: 0;
   line-height: 1.68;
   text-wrap: pretty;
 }
 
-.handbook-root p:last-child {
-  margin-bottom: 0;
-}
-
 .handbook-root ul,
 .handbook-root ol {
-  margin: 0 0 14px 0;
+  margin: 0;
   padding-left: 20px;
 }
 
@@ -223,13 +229,8 @@ body:has(.handbook-root) {
   list-style: decimal;
 }
 
-.handbook-root ul:last-child,
-.handbook-root ol:last-child {
-  margin-bottom: 0;
-}
-
 .handbook-root li {
-  margin-bottom: 8px;
+  margin-bottom: var(--gap-tight);
   line-height: 1.68;
 }
 
@@ -254,8 +255,8 @@ body:has(.handbook-root) {
 
 .handbook-root pre,
 .handbook-root .math-box {
-  margin: 10px 0 0;
-  padding: 12px 14px;
+  margin: 0;
+  padding: var(--pad-inner);
   border-radius: 10px;
   background: var(--paper-2);
   border: 1px solid var(--rule);
@@ -309,25 +310,84 @@ body:has(.handbook-root) {
   left: 0;
   right: 0;
   z-index: 300;
-  background: rgba(255, 254, 252, 0);
   border-bottom: 1px solid transparent;
-  box-shadow: none;
-  backdrop-filter: blur(0);
-  -webkit-backdrop-filter: blur(0);
   view-transition-name: handbook-nav;
-  transition:
-    background-color var(--dur-move) ease,
-    backdrop-filter var(--dur-move) ease,
-    border-color var(--dur-move) ease,
-    box-shadow var(--dur-move) ease;
 }
 
-.handbook-root .nav.is-scrolled {
-  background: rgba(255, 254, 252, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--rule);
+/* --scrolled and --past-art come from HandbooksTopNav and grow with the scroll; opacity stops at 1 */
+/* the top slice of the hero's .wash gradient on solid paper, sized like the hero so the colour does not jump on scroll */
+.handbook-root .nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 25%, var(--sweep-blue) 80%) 0
+    0 / 100% 760px var(--paper);
+  /* solid before the hero's title reaches the bar */
+  opacity: calc(var(--scrolled, 0) * 10);
+  transition: opacity var(--dur-move) ease;
+}
+
+.handbook-root .nav::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  z-index: -1;
+  pointer-events: none;
+  border-bottom: 1px solid var(--rule);
   box-shadow: 0 8px 20px -14px rgba(15, 33, 51, 0.24);
+  opacity: var(--scrolled, 0);
+  transition: opacity 0.5s ease-out;
+}
+
+.handbook-root .nav.is-open::before,
+.handbook-root .nav.is-open::after {
+  opacity: 1;
+}
+
+/* once the hero's art has scrolled away: a slow blue drift with faint characters over it */
+.handbook-root .nav__live {
+  --glyph-1: rgba(0, 107, 153, 0.16);
+  --glyph-2: rgba(0, 107, 153, 0.24);
+  --fade-x: transparent, #000 8%, #000 92%, transparent;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--nav-h);
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--paper);
+  opacity: var(--past-art, 0);
+  /* evens out wheel steps and jumps to a chapter */
+  transition: opacity 0.9s ease-out;
+}
+
+/* two identical halves, so moving by one half loops without a seam */
+.handbook-root .nav__live::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -100%;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      var(--sweep-blue) 55%,
+      transparent
+    )
+    0 0 / 50% 100%;
+  animation: nav-drift 24s linear infinite paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .handbook-root .nav__live.is-on::before {
+    animation-play-state: running;
+  }
+}
+
+@keyframes nav-drift {
+  to {
+    transform: translateX(50%);
+  }
 }
 
 .handbook-root .nav__inner {
@@ -379,6 +439,7 @@ body:has(.handbook-root) {
   overflow-x: auto;
   scrollbar-width: none;
   padding: 1px 4px;
+  view-transition-name: nav-labels;
 }
 
 .handbook-root .nav__links::-webkit-scrollbar {
@@ -386,20 +447,23 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .nav__links a {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
   min-height: 26px;
   color: var(--ink-2);
+  font-family: var(--font-display);
   font-size: 0.76rem;
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  /* Extra bottom padding lifts the text 1.5px so y/p/g tails don't make it look low */
-  padding: 0 10px 3px;
+  /* Farro sits high in its line box, so top padding centres it */
+  padding: 2px 10px 0;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   transition:
@@ -418,8 +482,33 @@ body:has(.handbook-root) {
 
 .handbook-root .nav__links a.is-active {
   color: var(--accent);
+}
+
+/* its own element, so it can slide to the next tab when the page changes */
+.handbook-root .nav__pill {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid rgba(0, 107, 153, 0.22);
+  border-radius: inherit;
   background: var(--accent-soft);
-  border-color: rgba(0, 107, 153, 0.22);
+  view-transition-name: nav-pill;
+}
+
+/* bar, then pill, then labels: the pill passes behind the text */
+::view-transition-group(handbook-nav) {
+  z-index: 1;
+}
+::view-transition-group(nav-pill) {
+  z-index: 2;
+}
+::view-transition-group(nav-labels) {
+  z-index: 3;
+}
+/* tabs differ in width; without this the pill grows taller as it grows wider */
+::view-transition-old(nav-pill),
+::view-transition-new(nav-pill) {
+  height: 100%;
 }
 
 .handbook-root .nav__links a:active {
@@ -471,6 +560,7 @@ body:has(.handbook-root) {
 .handbook-root .nav__search-icon {
   flex-shrink: 0;
   color: var(--muted);
+  transition: color var(--dur-micro) ease;
 }
 
 @media (hover: hover) {
@@ -550,10 +640,21 @@ body:has(.handbook-root) {
   align-items: flex-start;
   justify-content: center;
   padding: clamp(56px, 10vh, 104px) 14px 20px;
-  background: rgba(15, 33, 51, 0.36);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: hb-fade var(--dur-micro) ease;
+  background: rgba(15, 33, 51, 0.44);
+  transition:
+    opacity var(--dur-micro) ease,
+    display var(--dur-micro) allow-discrete;
+}
+
+.handbook-root .hb-palette-backdrop[inert] {
+  display: none;
+  opacity: 0;
+}
+
+@starting-style {
+  .handbook-root .hb-palette-backdrop:not([inert]) {
+    opacity: 0;
+  }
 }
 
 .handbook-root .hb-palette {
@@ -569,7 +670,17 @@ body:has(.handbook-root) {
     0 28px 64px -20px rgba(15, 33, 51, 0.42),
     0 6px 18px -6px rgba(15, 33, 51, 0.14);
   overflow: hidden;
-  animation: hb-open var(--dur-move) var(--ease-out);
+  transition: transform var(--dur-move) var(--ease-out);
+}
+
+.handbook-root .hb-palette-backdrop[inert] .hb-palette {
+  transform: translateY(-8px) scale(0.985);
+}
+
+@starting-style {
+  .handbook-root .hb-palette-backdrop:not([inert]) .hb-palette {
+    transform: translateY(-8px) scale(0.985);
+  }
 }
 
 .handbook-root .hb-palette__head {
@@ -660,6 +771,7 @@ body:has(.handbook-root) {
 
 .handbook-root .hb-palette__cats {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
@@ -769,6 +881,9 @@ body:has(.handbook-root) {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
+  transition:
+    background-color var(--dur-micro) ease,
+    border-color var(--dur-micro) ease;
 }
 
 .handbook-root .hb-palette__item.is-selected .hb-palette__item-icon {
@@ -796,6 +911,7 @@ body:has(.handbook-root) {
   font-weight: 600;
   color: var(--ink);
   line-height: 1.3;
+  transition: color var(--dur-micro) ease;
 }
 
 .handbook-root .hb-palette__item.is-selected .hb-palette__item-title {
@@ -1031,12 +1147,6 @@ body:has(.handbook-root) {
   }
 }
 
-@keyframes hb-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .handbook-root .nav__drawer-group + .nav__drawer-group {
   margin-top: 12px;
   padding-top: 12px;
@@ -1191,15 +1301,13 @@ body:has(.handbook-root) {
   position: absolute;
   right: 0;
   top: 50%;
-  width: 268px;
+  width: 16.75rem;
   max-height: min(74vh, 580px);
   display: flex;
   flex-direction: column;
   padding: 8px;
   border-radius: 16px;
-  background: rgba(255, 254, 252, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 254, 252, 0.985);
   border: 1px solid var(--rule);
   box-shadow:
     var(--edge-light),
@@ -1306,6 +1414,7 @@ body:has(.handbook-root) {
   color: var(--muted);
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+  transition: color var(--dur-micro) ease;
 }
 
 @media (hover: hover) {
@@ -1318,7 +1427,6 @@ body:has(.handbook-root) {
 .handbook-root .hb-toc__link.is-active {
   color: var(--accent);
   background: var(--accent-soft);
-  font-weight: 600;
 }
 
 .handbook-root .hb-toc__link.is-active .hb-toc__num {
@@ -1352,8 +1460,21 @@ body:has(.handbook-root) {
 .handbook-root .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 28px 40px;
+  gap: 32px 40px;
   align-items: center;
+}
+
+html:not(.scrolled-away) .handbook-root .hero__text {
+  view-transition-name: hero-text;
+}
+
+html:not(.scrolled-away) .handbook-root .hero__card {
+  view-transition-name: hero-card;
+}
+
+/* heroes differ in height, so the card below slides to its new place */
+html:not(.scrolled-away) .handbook-root .roadmap {
+  view-transition-name: roadmap;
 }
 
 /* spills past its column so the glyphs thin out into the wash */
@@ -1369,7 +1490,7 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .hero__lead {
-  margin-top: 14px;
+  margin-top: 16px;
   max-width: 50ch;
   font-size: clamp(0.96rem, 1.45vw, 1.06rem);
   line-height: 1.68;
@@ -1411,7 +1532,7 @@ body:has(.handbook-root) {
 
 .handbook-root .hero__card h3 {
   font-size: 1rem;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .handbook-root .hero__toc {
@@ -1423,7 +1544,7 @@ body:has(.handbook-root) {
   grid-template-rows: repeat(5, auto);
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 6px 28px;
+  gap: 8px 24px;
   font-size: 0.85rem;
 }
 
@@ -1463,17 +1584,23 @@ body:has(.handbook-root) {
    6. SECTIONS, CARDS & CALLOUTS
    ========================================================================== */
 .handbook-root .section {
-  padding: clamp(28px, 4.2vw, 44px) 0 12px;
+  padding-top: clamp(32px, 4.5vw, 48px);
   scroll-margin-top: 64px;
+}
+
+/* set by the arrival script in layout.tsx while a page fades in; the size is a typical section's height */
+.arriving-lazy .handbook-root :is(.roadmap, .section) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2400px;
 }
 
 .handbook-root .section__head {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 14px;
+  gap: 16px;
   align-items: start;
-  padding-top: 18px;
-  margin-bottom: 20px;
+  padding-top: var(--pad);
+  margin-bottom: var(--pad);
   border-top: 1px solid var(--rule);
 }
 
@@ -1488,7 +1615,7 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .section__sub {
-  margin-top: 5px;
+  margin-top: var(--gap-tight);
   font-size: 0.94rem;
   color: var(--muted);
   line-height: 1.55;
@@ -1497,28 +1624,11 @@ body:has(.handbook-root) {
 .handbook-root .stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-
-.handbook-root .grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-/* Chapter sections stack full width, one after another; grids inside a card stay */
-.handbook-root .stack > .grid-2 {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.handbook-root .grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--pad);
 }
 
 .handbook-root .card {
-  padding: 20px 24px;
+  padding: var(--pad);
   background: rgba(255, 254, 252, 0.94);
   border: 1px solid var(--rule);
   border-radius: var(--radius-card);
@@ -1526,18 +1636,31 @@ body:has(.handbook-root) {
   overflow: hidden;
 }
 
-.handbook-root .card h3 {
-  margin-bottom: 10px;
+/* every gap inside a card comes from these three rules */
+.handbook-root .card > * + * {
+  margin-top: var(--gap);
 }
 
-.handbook-root .card h4 {
-  margin: 14px 0 6px;
-  color: var(--ink);
+.handbook-root .card > h4 {
+  margin-top: var(--gap-head);
 }
 
+.handbook-root .card > :is(h3, h4) + :is(p, ul, ol, h4) {
+  margin-top: var(--gap-tight);
+}
+
+.handbook-root .card a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* a pin on the left, level with the title; the text starts after it */
 .handbook-root .callout {
+  --pin: 26px;
   position: relative;
-  padding: 20px 42px 20px 24px;
+  padding: var(--pad-inner);
+  padding-left: calc(var(--pad-inner) * 2 + var(--pin));
   border-radius: var(--radius-card);
   background: #f0f8fb;
   background: color-mix(in oklch, var(--accent-soft) 45%, var(--white));
@@ -1547,7 +1670,6 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .card .callout {
-  padding: 16px 40px 16px 20px;
   border-radius: var(--radius-inner);
   box-shadow: none;
 }
@@ -1560,48 +1682,22 @@ body:has(.handbook-root) {
   border-color: color-mix(in oklch, var(--accent) 16%, var(--rule));
 }
 
-.handbook-root .callout::after {
+/* drawn in --warn-ink, filled with a tint of --warn-border */
+.handbook-root .callout::before {
   content: "";
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 15px;
-  height: 15px;
+  top: calc(var(--pad-inner) - 3px);
+  left: var(--pad-inner);
+  width: var(--pin);
+  height: var(--pin);
   pointer-events: none;
-  background-color: var(--accent);
-  opacity: 0.78;
-  transform: rotate(30deg);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23dfa294' fill-opacity='.45' stroke='%238f2d1b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(30 12 12)'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/%3E%3C/g%3E%3C/svg%3E")
     center / contain no-repeat;
 }
 
-.handbook-root .card .callout::after {
-  top: 14px;
-  right: 14px;
-}
-
-.handbook-root .callout__label {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-
-.handbook-root .callout h3 {
-  margin-bottom: 8px;
+.handbook-root .callout h4 {
+  margin-bottom: var(--gap-tight);
   font-size: 1.05rem;
-}
-
-.handbook-root .callout--soft {
-  background: var(--accent-soft);
-  background: color-mix(in oklch, var(--accent-soft) 72%, var(--white));
-  border-color: rgba(0, 107, 153, 0.25);
-  color: var(--ink);
 }
 
 .handbook-root .callout--warn {
@@ -1618,10 +1714,6 @@ body:has(.handbook-root) {
   border-color: color-mix(in oklch, var(--warn-border) 60%, var(--rule));
 }
 
-.handbook-root .callout--warn::after {
-  background-color: var(--warn-ink);
-}
-
 /* ==========================================================================
    7. DARK-SLATE MENTAL MODE COMPONENT
    ========================================================================== */
@@ -1629,7 +1721,7 @@ body:has(.handbook-root) {
   background: #101b24;
   color: var(--paper);
   border-radius: var(--radius-card);
-  padding: 20px 22px;
+  padding: var(--pad);
   box-shadow: 0 18px 38px -24px rgba(15, 33, 51, 0.45);
 }
 
@@ -1644,23 +1736,23 @@ body:has(.handbook-root) {
   font-size: 1.04rem;
   font-weight: 500;
   color: var(--paper);
-  margin-bottom: 14px;
+  margin-bottom: var(--gap);
   letter-spacing: -0.01em;
 }
 
 .handbook-root .mm-tree {
   border: 1px dashed rgba(255, 255, 255, 0.22);
   border-radius: 10px;
-  padding: 14px 16px;
+  padding: var(--pad-inner);
   background: rgba(255, 255, 255, 0.03);
-  margin-bottom: 16px;
+  margin-bottom: var(--gap);
 }
 
 .handbook-root .mm-tree-head {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--paper);
-  margin-bottom: 12px;
+  margin-bottom: var(--gap-tight);
 }
 
 .handbook-root .mm-tree-head span {
@@ -1671,7 +1763,7 @@ body:has(.handbook-root) {
 .handbook-root .mm-root {
   display: inline-block;
   max-width: 100%;
-  padding: 8px 13px;
+  padding: 8px 12px;
   border-radius: 9px;
   background: rgba(0, 107, 153, 0.28);
   border: 1px solid rgba(114, 195, 238, 0.48);
@@ -1702,19 +1794,19 @@ body:has(.handbook-root) {
 
 .handbook-root .mm-children {
   border-left: 1px solid rgba(255, 255, 255, 0.22);
-  margin-left: 14px;
-  padding-left: 14px;
-  margin-top: 8px;
+  margin-left: var(--pad-inner);
+  padding-left: var(--pad-inner);
+  margin-top: var(--gap-tight);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--gap-tight);
 }
 
 .handbook-root .mm-node {
   display: inline-block;
   align-self: flex-start;
   max-width: 100%;
-  padding: 7px 12px;
+  padding: 8px 12px;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1725,7 +1817,7 @@ body:has(.handbook-root) {
 .handbook-root .mm-rows {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--gap-tight);
 }
 
 .handbook-root .mm-row {
@@ -1756,13 +1848,11 @@ body:has(.handbook-root) {
 }
 
 /* ==========================================================================
-   7B. TOPIC OVERVIEW
-   One sheet that still makes sense as a screenshot on its own.
+   7B. TOPIC ROADMAP
+   A line to follow down, with branches of topics on both sides.
    ========================================================================== */
 .handbook-root .overview {
-  --yes: #0b7265;
-  --partly: #95530a;
-  padding-block: clamp(28px, 4vw, 44px) 12px;
+  padding-top: clamp(32px, 4.5vw, 48px);
   scroll-margin-top: 48px;
 }
 
@@ -1777,14 +1867,12 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .sheet h3 {
-  margin-bottom: 8px;
+  margin-bottom: var(--gap-tight);
   font-size: 1.05rem;
   color: var(--accent);
 }
 
 .handbook-root .sheet p,
-.handbook-root .sheet dl,
-.handbook-root .sheet dd,
 .handbook-root .sheet ul,
 .handbook-root .sheet ol,
 .handbook-root .sheet li {
@@ -1795,7 +1883,7 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .sheet__head {
-  padding: 24px 28px 0;
+  padding: var(--pad);
 }
 
 .handbook-root .sheet__head mark {
@@ -1810,358 +1898,15 @@ body:has(.handbook-root) {
 
 .handbook-root .sheet__head p {
   max-width: 74ch;
-  margin-top: 10px;
+  margin-top: var(--gap-tight);
   font-size: 1rem;
 }
 
-.handbook-root .overview-icon {
-  display: block;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  margin: 0 0 8px;
-  fill: none;
-  stroke: var(--tone);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.handbook-root .overview-icon .fill {
-  fill: var(--tint);
-}
-
-/* --- sections --- */
-.handbook-root .sheet__section {
-  padding: 22px 28px;
-}
-
-.handbook-root .sheet__section + .sheet__section {
-  border-top: 1px solid var(--rule);
-}
-
-.handbook-root .sheet__section > h3 {
-  margin: 0 0 12px;
-  font-size: 1.28rem;
-  color: var(--ink);
-}
-
-.handbook-root .sheet__section > h4 {
-  margin: 14px 0 8px;
-  font-size: 0.96rem;
-  color: var(--accent);
-}
-
-.handbook-root .sheet__section > h3 + h4 {
-  margin-top: 0;
-}
-
-/* --- the fundamentals --- */
-.handbook-root .goals,
-.handbook-root .sheet .ideas {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.handbook-root .goals > div {
-  padding: 9px 14px 11px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-}
-
-.handbook-root .goals dt {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.handbook-root .sheet .ideas li {
-  --tone: var(--accent);
-  --tint: var(--accent-soft);
-  display: flex;
-  flex-direction: column;
-  padding: 14px 14px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-}
-
-.handbook-root .ideas b {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.handbook-root .ideas > li > b {
-  font-size: 0.98rem;
-}
-
-.handbook-root .ideas p {
-  color: var(--ink-2);
-}
-
-.handbook-root .sheet .ideas__but {
-  margin-top: auto;
-  padding-top: 8px;
-}
-
-.handbook-root .ideas__but b {
-  color: var(--partly);
-}
-
-/* --- topic summary cards --- */
-.handbook-root .sheet .topic-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.handbook-root .sheet .topic-grid > li {
-  padding: 14px 16px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  break-inside: avoid;
-}
-
-.handbook-root .topic-grid h4 {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.handbook-root .sheet .topic-grid__summary {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
-.handbook-root .sheet .topic-grid ul {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  color: var(--ink-2);
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-.handbook-root .sheet .topic-grid ul li + li {
-  margin-top: 4px;
-}
-
-.handbook-root .sheet .topic-grid ul li {
-  list-style: disc;
-}
-
-.handbook-root .sheet .topic-grid ul li::marker {
-  color: var(--accent);
-}
-
-/* --- look-up part --- */
-.handbook-root .sheet__more {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 28px;
-  padding: 22px 28px 24px;
-  border-top: 1px solid var(--rule);
-}
-
-.handbook-root .sheet table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.handbook-root .sheet th,
-.handbook-root .sheet td {
-  padding: 5px 16px 5px 0;
-  border: 0;
-  border-top: 1px solid var(--rule);
-  background: none;
-  font-size: inherit;
-  line-height: inherit;
-  vertical-align: baseline;
-  color: var(--ink-2);
-}
-
-.handbook-root .sheet th:first-child {
-  padding-left: 0;
-}
-
-.handbook-root .sheet thead th {
-  border-top: 0;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.handbook-root .sheet tbody th {
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.handbook-root .sheet .changes td:nth-child(2) {
-  color: var(--muted);
-}
-
-.handbook-root .sheet .changes td:nth-child(3) {
-  font-weight: 600;
-  color: var(--yes);
-}
-
-.handbook-root .sheet td[data-answer] {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.handbook-root .sheet td[data-answer="yes"] {
-  color: var(--yes);
-}
-
-.handbook-root .sheet td[data-answer="yes"]::before {
-  content: "✓ ";
-}
-
-.handbook-root .sheet td[data-answer="partly"] {
-  color: var(--partly);
-}
-
-.handbook-root .sheet td[data-answer="no"] {
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.handbook-root .sheet__rows li {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 12px;
-}
-
-.handbook-root .sheet__rows li + li {
-  margin-top: 6px;
-}
-
-.handbook-root .sheet__rows b,
-.handbook-root .sheet__takeaway p {
-  color: var(--ink);
-}
-
-.handbook-root ol.sheet__rows {
-  counter-reset: check;
-}
-
-.handbook-root ol.sheet__rows b::before {
-  counter-increment: check;
-  content: counter(check) "  ";
-  white-space: pre;
-  color: var(--accent);
-}
-
-.handbook-root .sheet__never h3,
-.handbook-root .sheet__never li::before {
-  color: var(--warn-ink);
-}
-
-.handbook-root .sheet .sheet__never li {
-  position: relative;
-  padding-left: 18px;
-}
-
-.handbook-root .sheet__never li::before {
-  content: "×";
-  position: absolute;
-  left: 0;
-  font-weight: 600;
-}
-
-.handbook-root .sheet__takeaway {
-  grid-column: span 2;
-}
-
-.handbook-root .sheet__takeaway p {
-  font-size: 1rem;
-}
-
-@media (max-width: 860px) {
-  .handbook-root .sheet__head {
-    padding: 20px 18px 0;
-  }
-  .handbook-root .sheet__section {
-    padding: 18px;
-  }
-  .handbook-root .goals {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .handbook-root .sheet .ideas,
-  .handbook-root .sheet .topic-grid,
-  .handbook-root .sheet__more {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .handbook-root .sheet__more {
-    padding: 18px;
-  }
-  .handbook-root .sheet__takeaway {
-    grid-column: auto;
-  }
-  .handbook-root .sheet__scroll {
-    overflow-x: auto;
-  }
-  .handbook-root .sheet table {
-    min-width: 720px;
-  }
-}
-
-/* legacy and modern side by side on a phone, not scrolled out of sight */
-@media screen and (max-width: 860px) {
-  .handbook-root .sheet .changes {
-    min-width: 0;
-  }
-  .handbook-root .changes thead {
-    display: none;
-  }
-  .handbook-root .changes tr {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 14px;
-    padding: 10px 0;
-    border-top: 1px solid var(--rule);
-  }
-  .handbook-root .sheet .changes :is(th, td) {
-    padding: 0;
-    border: 0;
-  }
-  .handbook-root .changes :is(th, td:last-child) {
-    grid-column: 1 / -1;
-  }
-  .handbook-root .changes td:nth-child(2)::before,
-  .handbook-root .changes td:nth-child(3)::before {
-    content: "Legacy";
-    display: block;
-    font-size: 0.78rem;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .handbook-root .changes td:nth-child(3)::before {
-    content: "Modern";
-  }
-}
-
-/* ==========================================================================
-   7C. TOPIC ROADMAP
-   A line to follow down, with branches of topics on both sides.
-   ========================================================================== */
-.handbook-root .roadmap {
-  --old: var(--muted);
-  --later: #5a4bb0;
-}
-
-.handbook-root .roadmap__legend {
+.handbook-root .roadmap .roadmap__legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
-  margin-top: 14px;
+  gap: 8px 24px;
+  margin-top: var(--gap);
   font-size: 0.84rem;
   color: var(--ink-2);
 }
@@ -2169,7 +1914,7 @@ body:has(.handbook-root) {
 .handbook-root .roadmap__legend li {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 /* legend swatch: a tiny copy of each kind of box */
@@ -2194,8 +1939,7 @@ body:has(.handbook-root) {
 
 .handbook-root .roadmap .roadmap__map {
   position: relative;
-  margin-top: 22px;
-  padding: 18px 28px 30px;
+  padding: 16px 24px 24px;
 }
 
 /* the line to follow */
@@ -2213,13 +1957,13 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .roadmap__stage + .roadmap__stage {
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .handbook-root .roadmap .roadmap__stage > h3 {
   width: fit-content;
-  margin: 0 auto 18px;
-  padding: 4px 14px;
+  margin: 0 auto 16px;
+  padding: 4px 16px;
   background: var(--light);
   font-size: 1.2rem;
   color: var(--ink);
@@ -2227,7 +1971,7 @@ body:has(.handbook-root) {
 
 .handbook-root .roadmap__stage > ol {
   display: grid;
-  gap: 22px;
+  gap: 24px;
 }
 
 .handbook-root .roadmap__stop {
@@ -2245,7 +1989,7 @@ body:has(.handbook-root) {
   position: relative;
   grid-row: 1;
   grid-column: 2;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border: 2px solid var(--ink);
   border-radius: 8px;
   background: var(--accent);
@@ -2293,14 +2037,14 @@ body:has(.handbook-root) {
 .handbook-root .roadmap .roadmap__fan {
   display: grid;
   grid-auto-rows: 1fr;
-  gap: 6px;
+  gap: 8px;
   min-width: 190px;
 }
 
 .handbook-root .roadmap__group {
   flex: 1;
   max-width: 330px;
-  padding: 8px 10px 10px;
+  padding: 8px 12px 12px;
   border: 1.5px solid var(--ink);
   border-radius: 10px;
   background: var(--light);
@@ -2311,7 +2055,7 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .roadmap__group h4 {
-  margin: 0 0 7px;
+  margin: 0 0 8px;
   font-size: 0.86rem;
   font-weight: 600;
   text-align: center;
@@ -2322,27 +2066,22 @@ body:has(.handbook-root) {
 .handbook-root .roadmap .roadmap__group ol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
 }
 
 .handbook-root .roadmap .roadmap__group ol {
   counter-reset: roadmap-step;
 }
 
-.handbook-root .roadmap .roadmap__group ol .roadmap__topic {
-  justify-content: flex-start;
-  gap: 6px;
-  padding-inline: 10px;
-  text-align: left;
-}
+/* numbers line up on the left; labels stay centred like every other topic */
 
 .handbook-root .roadmap .roadmap__group ol .roadmap__topic::before {
   counter-increment: roadmap-step;
   content: counter(roadmap-step);
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  position: absolute;
+  left: 9px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
@@ -2352,7 +2091,7 @@ body:has(.handbook-root) {
   align-items: center;
   justify-content: center;
   height: 100%;
-  padding: 5px 14px;
+  padding: 5px 12px;
   text-align: center;
   border: 1.5px solid var(--ink);
   border-radius: 7px;
@@ -2360,7 +2099,7 @@ body:has(.handbook-root) {
   font-size: 0.84rem;
   line-height: 1.25;
   color: var(--ink) !important;
-  transition: background-color 0.15s;
+  transition: background-color var(--dur-micro) ease;
 }
 
 .handbook-root a.roadmap__topic--later {
@@ -2380,11 +2119,30 @@ body:has(.handbook-root) {
   }
 }
 
+@media screen and (min-width: 1280px) {
+  .handbook-root .roadmap__stop {
+    grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr);
+  }
+  .handbook-root .roadmap__branch svg {
+    width: 52px;
+  }
+  .handbook-root .roadmap .roadmap__fan {
+    min-width: 224px;
+  }
+  .handbook-root .roadmap__group {
+    max-width: none;
+  }
+}
+
 /* small screens keep the whole map, shrunk like roadmap.sh: zoom = (narrowest screen in the range - side gaps) / 860 */
 @media screen and (max-width: 900px) {
   .handbook-root .roadmap .roadmap__map {
     width: 860px;
     margin-inline: auto;
+  }
+  /* small screens enlarge tiny text, so a numbered topic needs the full row to clear its number */
+  .handbook-root .roadmap .roadmap__group ol {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media screen and (max-width: 900px) {
@@ -2431,7 +2189,7 @@ body:has(.handbook-root) {
   font-size: 0.74rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  margin-bottom: 6px;
+  margin-bottom: var(--gap-tight);
   text-align: right;
 }
 
@@ -2459,14 +2217,14 @@ body:has(.handbook-root) {
   background: var(--accent-soft);
   color: var(--ink);
   font-weight: 600;
-  padding: 11px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--rule);
   white-space: nowrap;
   line-height: 1.4;
 }
 
 .handbook-root tbody td {
-  padding: 11px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
   color: var(--ink-2);
@@ -2475,12 +2233,12 @@ body:has(.handbook-root) {
 
 .handbook-root thead th:first-child,
 .handbook-root tbody td:first-child {
-  padding-left: 20px;
+  padding-left: var(--pad);
 }
 
 .handbook-root thead th:last-child,
 .handbook-root tbody td:last-child {
-  padding-right: 20px;
+  padding-right: var(--pad);
 }
 
 .handbook-root tbody tr:last-child td {
@@ -2492,16 +2250,15 @@ body:has(.handbook-root) {
 }
 
 @media (hover: hover) {
-  /* the Summary is a read-only sheet, so its rows stay still */
-  .handbook-root tbody tr:not(.overview tr):hover td {
+  .handbook-root tbody tr:hover td {
     background: var(--paper-2);
   }
 }
 
 /* Flush edge-to-edge table when nested inside a prose .card (zero double border) */
 .handbook-root .card .table-wrap {
-  margin-inline: -24px;
-  width: calc(100% + 48px);
+  margin-inline: calc(var(--pad) * -1);
+  width: calc(100% + var(--pad) * 2);
   max-width: none;
   border: 0;
   border-top: 1px solid var(--rule);
@@ -2512,18 +2269,17 @@ body:has(.handbook-root) {
 }
 
 .handbook-root .card > .table-wrap:last-child {
-  margin-bottom: -20px;
+  margin-bottom: calc(var(--pad) * -1);
   border-bottom: 0;
 }
 
-.handbook-root .card .table-wrap thead th:first-child,
-.handbook-root .card .table-wrap tbody td:first-child {
-  padding-left: 24px;
-}
-
-.handbook-root .card .table-wrap thead th:last-child,
-.handbook-root .card .table-wrap tbody td:last-child {
-  padding-right: 24px;
+/* a small screen keeps the table; one that does not fit scrolls sideways inside its card */
+@media screen and (max-width: 640px) {
+  .handbook-root .table-wrap table {
+    width: max-content;
+    min-width: 100%;
+    max-width: 680px;
+  }
 }
 
 .handbook-root .diagram-wrap {
@@ -2541,11 +2297,17 @@ body:has(.handbook-root) {
   height: auto;
 }
 
+@media screen and (max-width: 640px) {
+  .handbook-root .diagram-wrap svg {
+    min-width: 880px;
+  }
+}
+
 .handbook-root .diagram-caption {
   font-size: 0.82rem;
   color: var(--muted);
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--rule);
   line-height: 1.5;
 }
@@ -2569,29 +2331,8 @@ body:has(.handbook-root) {
   vertical-align: middle;
 }
 
-.handbook-root .tag--good {
-  background: var(--accent-soft);
-  border-color: rgba(0, 107, 153, 0.35);
-  color: var(--accent);
-}
-
-.handbook-root .tag--warn {
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
-  color: var(--warn-ink);
-}
-
-.handbook-root .tag--bad {
-  background: var(--bad-bg);
-  border-color: var(--bad-border);
-  color: var(--bad-ink);
-}
-
-/* ==========================================================================
-   9. SECURITY CHECKLIST PANEL & FOOTER
-   ========================================================================== */
 .handbook-root .checklist-panel {
-  padding: 24px 26px;
+  padding: var(--pad);
   border-radius: var(--radius-card);
   background: #101b24;
   color: var(--paper);
@@ -2601,20 +2342,20 @@ body:has(.handbook-root) {
 .handbook-root .checklist-panel h3 {
   color: var(--paper);
   font-size: 1.26rem;
-  margin-bottom: 16px;
+  margin-bottom: var(--gap);
 }
 
 .handbook-root .checklist-panel__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 24px;
+  gap: 16px 24px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .handbook-root .checklist-panel__grid li {
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid rgba(251, 250, 246, 0.16);
   font-size: 0.9rem;
   line-height: 1.66;
@@ -2625,7 +2366,7 @@ body:has(.handbook-root) {
 .handbook-root .checklist-panel__grid li > strong:first-child {
   color: var(--paper);
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .handbook-root .checklist-panel__grid strong {
@@ -2637,6 +2378,10 @@ body:has(.handbook-root) {
   border-color: rgba(255, 255, 255, 0.2);
   color: #a6ddfa;
 }
+
+/* ==========================================================================
+   9. HANDBOOK SWITCH
+   ========================================================================== */
 
 /* Handbook switch: phones only, replaces the handbook tabs */
 .handbook-root .nav__book-switch {
@@ -2650,11 +2395,12 @@ body:has(.handbook-root) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  /* 2px bottom padding lifts the word 1px to sit level with the chevrons */
-  padding: 0 4px 2px;
+  /* Farro sits high in its line box, so top padding centres it */
+  padding: 2px 4px 0;
   color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
 }
 .handbook-root .nav__book-switch a {
   display: inline-grid;
@@ -2664,6 +2410,9 @@ body:has(.handbook-root) {
   height: 28px;
   color: var(--ink);
   text-decoration: none;
+  transition:
+    color var(--dur-micro) ease,
+    transform var(--dur-micro) var(--ease-out);
 }
 .handbook-root .nav__book-switch a:active {
   transform: scale(0.94);
@@ -2722,9 +2471,7 @@ body:has(.handbook-root) {
     height: 44px;
     padding: 0;
     border-radius: 50%;
-    background: rgba(255, 254, 252, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255, 254, 252, 0.97);
     border: 1px solid var(--rule);
     color: var(--ink);
     font-family: var(--font-body);
@@ -2769,14 +2516,18 @@ body:has(.handbook-root) {
 }
 
 @media (max-width: 768px) {
+  .handbook-root {
+    --pad: 16px;
+    --pad-inner: 12px;
+  }
   .handbook-root .nav__inner {
-    padding-inline: 14px;
+    padding-inline: 16px;
   }
   .handbook-root .nav__drawer {
-    padding-inline: 14px;
+    padding-inline: 16px;
   }
   .handbook-root .container {
-    padding-inline: 14px;
+    padding-inline: 16px;
     width: 100%;
     max-width: 100%;
   }
@@ -2785,74 +2536,41 @@ body:has(.handbook-root) {
   }
   .handbook-root .hero__glyphs {
     min-height: 200px;
-    margin: 0 -14px;
+    margin: 0 -16px;
   }
-  .handbook-root .grid-2,
-  .handbook-root .grid-3,
-  .handbook-root .hero__grid,
   .handbook-root .checklist-panel__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .handbook-root .hero__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .handbook-root .section__head {
     grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
+    gap: var(--gap-tight);
   }
   .handbook-root .card {
-    padding: 18px 15px;
     border-radius: 16px;
   }
   .handbook-root .mental-card {
-    padding: 18px 15px;
     border-radius: 16px;
-  }
-  .handbook-root .mental-card .mm-tree {
-    padding: 12px;
-  }
-  .handbook-root .mental-card .mm-children {
-    margin-left: 10px;
-    padding-left: 10px;
   }
   .handbook-root .callout {
-    padding: 18px 36px 18px 15px;
+    --pin: 24px;
+    padding-left: var(--pad-inner);
     border-radius: 16px;
   }
-  .handbook-root .card .callout {
-    padding: 16px 36px 16px 15px;
-    border-radius: var(--radius-inner);
-  }
-  .handbook-root .checklist-panel {
-    padding: 16px 15px;
+  /* narrow: the pin sits beside the title only, so the text keeps the full width */
+  .handbook-root .callout h4 {
+    padding-left: calc(var(--pin) + 8px);
   }
   .handbook-root .scroll-hint {
     display: block;
   }
   .handbook-root thead th,
   .handbook-root tbody td {
-    padding: 10px 11px;
-  }
-  .handbook-root thead th:first-child,
-  .handbook-root tbody td:first-child {
-    padding-left: 15px;
-  }
-  .handbook-root thead th:last-child,
-  .handbook-root tbody td:last-child {
-    padding-right: 15px;
-  }
-  .handbook-root .card .table-wrap {
-    margin-inline: -15px;
-    width: calc(100% + 30px);
-  }
-  .handbook-root .card > .table-wrap:last-child {
-    margin-bottom: -18px;
-  }
-  .handbook-root .card .table-wrap thead th:first-child,
-  .handbook-root .card .table-wrap tbody td:first-child {
-    padding-left: 15px;
-  }
-  .handbook-root .card .table-wrap thead th:last-child,
-  .handbook-root .card .table-wrap tbody td:last-child {
-    padding-right: 15px;
+    padding-block: 10px;
   }
 }
 
@@ -2960,6 +2678,9 @@ body:has(.handbook-root) {
 
   .handbook-root {
     page: handbook-page;
+    --gap-head: 12px;
+    --gap: 9px;
+    --gap-tight: 4px;
   }
 
   .handbook-root .nav,
@@ -2982,16 +2703,9 @@ body:has(.handbook-root) {
     padding-bottom: 0 !important;
   }
 
-  .handbook-root .overview {
-    padding: 8px 0 4px !important;
-  }
-
   /* Hero: compact 2-column print header so Hero + Contents share Page 1 */
   .handbook-root .hero {
-    padding: 0 0 14px !important;
     margin-bottom: 4px;
-    border-bottom: 1px solid var(--rule);
-    overflow: visible !important;
   }
 
   .handbook-root .hero__grid {
@@ -3023,10 +2737,6 @@ body:has(.handbook-root) {
 
   .handbook-root .hero__card {
     grid-column: auto;
-    padding: 12px 14px !important;
-    border: 1px solid var(--rule);
-    border-radius: 10px !important;
-    background: var(--light) !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -3040,6 +2750,7 @@ body:has(.handbook-root) {
     grid-template-rows: none;
     grid-auto-flow: row;
     gap: 3px !important;
+    padding: 0 !important;
     font-size: 8pt !important;
   }
 
@@ -3075,33 +2786,24 @@ body:has(.handbook-root) {
 
   .handbook-root h3 {
     font-size: 10.4pt !important;
-    margin-bottom: 6px !important;
   }
 
   .handbook-root h4 {
     font-size: 9.2pt !important;
-    margin: 10px 0 4px !important;
   }
 
   .handbook-root p {
-    margin: 0 0 8px 0 !important;
     line-height: 1.5 !important;
     orphans: 3;
     widows: 3;
   }
 
-  .handbook-root p:last-child {
-    margin-bottom: 0 !important;
-  }
-
   .handbook-root ul,
   .handbook-root ol {
-    margin: 0 0 8px 0 !important;
     padding-left: 16px !important;
   }
 
   .handbook-root li {
-    margin-bottom: 4px !important;
     line-height: 1.48 !important;
     orphans: 2;
     widows: 2;
@@ -3109,13 +2811,14 @@ body:has(.handbook-root) {
 
   .handbook-root code {
     font-size: 0.82em !important;
-    padding: 0.5px 4px !important;
+    padding: 0.5px 3px !important;
+    border: 0 !important;
   }
 
   .handbook-root pre,
   .handbook-root .math-box {
-    margin-top: 6px !important;
     padding: 8px 10px !important;
+    border: 0 !important;
     font-size: 7.8pt !important;
     line-height: 1.46 !important;
     break-inside: avoid !important;
@@ -3160,155 +2863,270 @@ body:has(.handbook-root) {
   }
 
   .handbook-root .stack > * + * {
-    margin-top: 10px !important;
+    margin-top: 18px !important;
   }
 
-  /* Restore 2-column pairs in print (overrides mobile max-width: 768px) */
-  .handbook-root .grid-2 {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
-    gap: 12px !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .handbook-root .grid-2 > * {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-  }
-
-  .handbook-root .grid-3 {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
-    gap: 10px !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .handbook-root .grid-3 > * {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-  }
-
-  /* Remove all shadows so nothing bleeds across page boundaries */
+  /* Flat on paper: no boxes, so there is no edge for a page to crop or split.
+     Headings, thin rules and white space do the grouping. */
   .handbook-root .card,
+  .handbook-root .hero,
   .handbook-root .hero__card,
   .handbook-root .mental-card,
+  .handbook-root .mm-tree,
+  .handbook-root .mm-root,
+  .handbook-root .mm-node,
   .handbook-root .callout,
+  .handbook-root .table-wrap,
   .handbook-root .checklist-panel,
-  .handbook-root .table-wrap {
+  .handbook-root .sheet,
+  .handbook-root .roadmap__group {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
     box-shadow: none !important;
+    overflow: visible !important;
   }
 
   /* Cards flow cleanly across pages; atomic inner blocks stay intact */
   .handbook-root .card {
-    padding: 13px 16px !important;
-    border-radius: 10px !important;
-    background: var(--light) !important;
-    overflow: visible !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
   }
 
   .handbook-root .callout {
-    padding: 11px 32px 11px 14px !important;
-    border-radius: 10px !important;
+    --pin: 18px !important;
+    --pad-inner: 3px !important;
+    padding-left: 27px !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
-  .handbook-root .callout::after {
-    top: 10px !important;
-    right: 10px !important;
-    width: 13px !important;
-    height: 13px !important;
+  .handbook-root .callout h4 {
+    padding: 0 !important;
+    color: var(--warn-ink) !important;
   }
 
-  .handbook-root .callout__label {
-    font-size: 7pt !important;
-    margin-bottom: 4px !important;
-  }
-
-  /* Dark-slate mental mode cards */
+  /* Mental model: ink on paper, marked by one accent line */
   .handbook-root .mental-card {
-    padding: 13px 15px !important;
-    border-radius: 10px !important;
-    overflow: visible !important;
+    padding-left: 13px !important;
+    border-left: 2px solid var(--accent) !important;
+    color: var(--ink) !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .handbook-root .mm-title {
-    font-size: 9.8pt !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 5px !important;
+    font-size: 10.4pt !important;
+    color: var(--ink) !important;
   }
 
   .handbook-root .mm-tree {
-    padding: 9px 11px !important;
-    margin-bottom: 10px !important;
+    margin-bottom: 8px !important;
   }
 
   .handbook-root .mm-tree-head {
+    margin-bottom: 4px !important;
     font-size: 8.3pt !important;
-    margin-bottom: 7px !important;
+    color: var(--ink-2) !important;
   }
 
   .handbook-root .mm-root,
   .handbook-root .mm-node {
-    padding: 5px 9px !important;
-    border-radius: 7px !important;
+    display: block !important;
+    line-height: 1.45 !important;
   }
 
   .handbook-root .mm-node-term {
+    display: inline;
+    margin-right: 6px;
     font-size: 7.9pt !important;
-    line-height: 1.32 !important;
+    color: var(--accent) !important;
   }
 
   .handbook-root .mm-node-desc {
-    font-size: 7.7pt !important;
-    line-height: 1.36 !important;
+    display: inline;
+    font-size: 8.2pt !important;
+    color: var(--ink-2) !important;
   }
 
   .handbook-root .mm-children {
-    margin-left: 10px !important;
-    padding-left: 10px !important;
-    margin-top: 6px !important;
-    gap: 5px !important;
+    margin: 3px 0 0 !important;
+    padding-left: 12px !important;
+    border-color: var(--rule) !important;
+    gap: 2px !important;
   }
 
   .handbook-root .mm-rows {
-    gap: 6px !important;
+    gap: 4px !important;
+  }
+
+  .handbook-root .mm-row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .handbook-root .mm-tree-head span {
+    color: var(--muted) !important;
+  }
+
+  .handbook-root .mental-card code {
+    background: var(--paper-2) !important;
+    color: var(--ink) !important;
   }
 
   .handbook-root .mm-row-label {
+    margin: 0 !important;
     font-size: 6.8pt !important;
+    color: var(--muted) !important;
   }
 
   .handbook-root .mm-row-strong {
-    font-size: 8.8pt !important;
+    font-size: 8.6pt !important;
     line-height: 1.42 !important;
+    color: var(--ink) !important;
   }
 
   .handbook-root .mm-row-plain {
     font-size: 8.3pt !important;
     line-height: 1.46 !important;
+    color: var(--ink-2) !important;
   }
 
-  /* Overview: the desktop sheet, scaled down to paper */
+  /* Tables: wrap headers cleanly, keep a table on one page, repeat thead if it must break */
+  .handbook-root .table-wrap {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .handbook-root .card .table-wrap {
+    width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .handbook-root .card > .table-wrap:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .handbook-root .table-wrap table {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 8.2pt !important;
+  }
+
+  .handbook-root thead {
+    display: table-header-group;
+  }
+
+  .handbook-root tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .handbook-root thead th {
+    padding: 5px 12px 5px 0 !important;
+    border-bottom: 1px solid var(--ink) !important;
+    background: none !important;
+    font-size: 8pt !important;
+    line-height: 1.32 !important;
+    white-space: normal !important;
+  }
+
+  .handbook-root tbody td {
+    padding: 5.5px 12px 5.5px 0 !important;
+    line-height: 1.42 !important;
+  }
+
+  .handbook-root thead th:first-child,
+  .handbook-root tbody td:first-child {
+    padding-left: 0 !important;
+  }
+
+  .handbook-root thead th:last-child,
+  .handbook-root tbody td:last-child {
+    padding-right: 0 !important;
+  }
+
+  .handbook-root .tag {
+    min-height: 19px !important;
+    padding: 2.5px 7px !important;
+    font-size: 7.3pt !important;
+  }
+
+  /* Diagrams */
+  .handbook-root .figure {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .handbook-root .diagram-wrap {
+    overflow: visible !important;
+  }
+
+  .handbook-root .diagram-wrap svg {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .handbook-root .diagram-caption {
+    font-size: 7.6pt !important;
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+  }
+  .handbook-root .checklist-panel {
+    color: var(--ink) !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .handbook-root .checklist-panel h3 {
+    margin-bottom: 8px !important;
+    font-size: 10.4pt !important;
+    color: var(--ink) !important;
+  }
+
+  .handbook-root .checklist-panel__grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 18px !important;
+    padding: 0 !important;
+  }
+
+  .handbook-root .checklist-panel__grid :is(strong, code) {
+    color: var(--ink) !important;
+  }
+
+  .handbook-root .checklist-panel__grid code {
+    background: var(--paper-2) !important;
+  }
+
+  .handbook-root .checklist-panel__grid li {
+    padding-top: 6px !important;
+    border-top-color: var(--rule) !important;
+    font-size: 8.2pt !important;
+    line-height: 1.44 !important;
+    color: var(--ink-2) !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* Roadmap on paper: follows the header on page 1 */
+@media print {
+  .handbook-root .overview {
+    padding: 8px 0 4px !important;
+  }
   .handbook-root .sheet {
-    border-radius: 10px;
-    box-shadow: none;
     font-size: 7.3pt !important;
     line-height: 1.28 !important;
   }
 
   .handbook-root .sheet p,
-  .handbook-root .sheet li,
-  .handbook-root .sheet dd {
+  .handbook-root .sheet li {
     margin: 0 !important;
     font-size: inherit !important;
     line-height: inherit !important;
@@ -3328,306 +3146,67 @@ body:has(.handbook-root) {
   }
 
   .handbook-root .sheet__head {
-    padding: 10px 14px 0;
+    padding: 0;
+  }
+
+  .handbook-root .sheet__head mark {
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--ink);
   }
 
   .handbook-root .sheet .sheet__head p {
+    max-width: none;
     margin-top: 5px !important;
     font-size: 8.4pt !important;
   }
-  .handbook-root .sheet__section {
-    padding: 8px 14px;
-  }
-  .handbook-root .sheet__section > h3 {
-    margin: 0 0 5px !important;
-    font-size: 10.5pt !important;
-  }
-
-  .handbook-root .sheet__section > h4 {
-    margin: 6px 0 3px !important;
-    font-size: 8pt !important;
-  }
-
-  .handbook-root .sheet__section > h3 + h4 {
-    margin-top: 0 !important;
-  }
-
-  .handbook-root .goals,
-  .handbook-root .sheet .ideas {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .handbook-root .goals > div {
-    padding: 4px 9px 5px;
-    border-radius: 6px;
-  }
-
-  .handbook-root .sheet .ideas li {
-    padding: 7px 9px !important;
-    border-radius: 7px;
-    break-inside: avoid;
-  }
-
-  .handbook-root .overview-icon {
-    width: 22px;
-    height: 22px;
-    margin: 0 0 3px;
-  }
-
-  .handbook-root .ideas > li > b {
-    font-size: 8pt;
-  }
-
-  .handbook-root .sheet .ideas__but {
-    margin-top: auto !important;
-    padding-top: 4px;
-  }
-
-  .handbook-root .sheet .topic-grid {
-    gap: 6px 8px;
-    margin: 0;
-  }
-
-  .handbook-root .sheet .topic-grid > li {
-    padding: 6px 9px !important;
-    border-radius: 7px;
-  }
-
-  .handbook-root .topic-grid h4 {
-    margin: 0 !important;
-    font-size: 8.4pt !important;
-  }
-
-  .handbook-root .sheet .topic-grid__summary {
-    margin-top: 2px !important;
-    font-size: 7.4pt !important;
-    line-height: 1.35 !important;
-  }
-
-  .handbook-root .sheet .topic-grid ul {
-    margin-top: 3px !important;
-    padding-left: 12px;
-    font-size: 7.5pt;
-    line-height: 1.38;
-  }
-
-  .handbook-root .sheet .topic-grid ul li + li {
-    margin-top: 1px !important;
-  }
-
-  .handbook-root .sheet__more {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px 18px;
-    padding: 8px 14px;
-  }
-
-  .handbook-root .sheet__more > * {
-    break-inside: avoid;
-  }
-
-  .handbook-root .sheet__takeaway {
-    grid-column: span 2;
-  }
-
-  .handbook-root .sheet__scroll {
-    overflow: visible !important;
-  }
-
-  .handbook-root .sheet table {
-    min-width: 0 !important;
-  }
-
-  .handbook-root .sheet th,
-  .handbook-root .sheet td {
-    padding: 1px 8px 1px 0 !important;
-    font-size: inherit !important;
-    line-height: inherit !important;
-  }
-
-  .handbook-root .sheet th:first-child {
-    padding-left: 0 !important;
-  }
-
-  .handbook-root .sheet__rows li {
-    grid-template-columns: 20mm minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .handbook-root .sheet__rows li + li {
-    margin-top: 2px !important;
-  }
-
-  /* Tables: flush inside cards, wrap headers cleanly, repeat thead across breaks */
-  .handbook-root .table-wrap {
-    overflow: visible !important;
-    border-radius: 10px !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-
-  .handbook-root .card .table-wrap {
-    margin-inline: -16px !important;
-    width: calc(100% + 32px) !important;
-    max-width: none !important;
-    border-radius: 0 !important;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .handbook-root .card > .table-wrap:last-child {
-    margin-bottom: -13px !important;
-    border-bottom: 0 !important;
-  }
-
-  .handbook-root .table-wrap table {
-    min-width: 0 !important;
-    width: 100% !important;
-    font-size: 8.2pt !important;
-  }
-
-  .handbook-root thead {
-    display: table-header-group;
-  }
-
-  .handbook-root tr {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .handbook-root thead th {
-    white-space: normal !important;
-    padding: 7px 9px !important;
-    font-size: 8pt !important;
-    line-height: 1.32 !important;
-  }
-
-  .handbook-root tbody td {
-    padding: 6.5px 9px !important;
-    line-height: 1.42 !important;
-  }
-
-  .handbook-root thead th:first-child,
-  .handbook-root tbody td:first-child {
-    padding-left: 12px !important;
-  }
-
-  .handbook-root thead th:last-child,
-  .handbook-root tbody td:last-child {
-    padding-right: 12px !important;
-  }
-
-  .handbook-root .card .table-wrap thead th:first-child,
-  .handbook-root .card .table-wrap tbody td:first-child {
-    padding-left: 16px !important;
-  }
-
-  .handbook-root .card .table-wrap thead th:last-child,
-  .handbook-root .card .table-wrap tbody td:last-child {
-    padding-right: 16px !important;
-  }
-
-  .handbook-root .tag {
-    min-height: 19px !important;
-    padding: 2.5px 7px !important;
-    font-size: 7.3pt !important;
-  }
-
-  /* Diagrams */
-  .handbook-root .diagram-wrap {
-    overflow: visible !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .handbook-root .diagram-wrap svg {
-    min-width: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-  }
-
-  .handbook-root .diagram-caption {
-    font-size: 7.6pt !important;
-    margin-top: 6px !important;
-    padding-top: 6px !important;
-    break-before: avoid !important;
-    page-break-before: avoid !important;
-  }
-
-  /* Security checklist panel: 2-column grid restored */
-  .handbook-root .checklist-panel {
-    padding: 15px 18px !important;
-    border-radius: 10px !important;
-    overflow: visible !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-
-  .handbook-root .checklist-panel h3 {
-    font-size: 11pt !important;
-    margin-bottom: 10px !important;
-  }
-
-  .handbook-root .checklist-panel__grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px 18px !important;
-  }
-
-  .handbook-root .checklist-panel__grid li {
-    padding-top: 7px !important;
-    font-size: 8.2pt !important;
-    line-height: 1.44 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-}
-
-/* Roadmap on paper: follows the header on page 1; Summary starts a new page */
-@media print {
   .handbook-root #sec-roadmap {
     padding-top: 8px;
   }
-  .handbook-root #sec-summary {
-    break-before: page;
-    page-break-before: always;
-    padding-top: 0;
-  }
   .handbook-root .roadmap .sheet__head,
   .handbook-root .roadmap .roadmap__stage > h3 {
-    break-after: avoid;
-    page-break-after: avoid;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
   .handbook-root .roadmap .roadmap__map {
-    margin-top: 10px;
-    padding: 6px 14px 16px;
+    margin-top: 10px !important;
+    padding: 6px 0 0 !important;
   }
-  .handbook-root .roadmap__legend {
-    margin-top: 6px !important;
+  .handbook-root .roadmap .roadmap__legend {
+    margin-top: 7px !important;
     font-size: 7pt !important;
   }
   .handbook-root .roadmap__stage + .roadmap__stage {
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .handbook-root .roadmap .roadmap__stage > h3 {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-size: 10pt !important;
   }
+  /* block, not grid: only then does a stage heading stay with its first stop across pages */
   .handbook-root .roadmap__stage > ol {
-    gap: 10px;
+    display: block;
+  }
+  .handbook-root .roadmap__stop + .roadmap__stop {
+    margin-top: 8px !important;
   }
   .handbook-root .roadmap__stop {
     grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
     break-inside: avoid;
   }
   .handbook-root .roadmap__name {
-    padding: 5px 8px;
+    padding: 6px 8px;
+    border: 0;
     font-size: 7.6pt;
   }
   .handbook-root .roadmap__topic {
     padding: 2px 9px;
     font-size: 6.8pt;
+  }
+  .handbook-root .roadmap__topic:not(.roadmap__topic--old),
+  .handbook-root .roadmap__legend li:not(.roadmap__topic--old) i {
+    border-color: transparent;
   }
   .handbook-root .roadmap i {
     width: 13px;
@@ -3643,21 +3222,16 @@ body:has(.handbook-root) {
   }
   .handbook-root .roadmap__group {
     max-width: none;
-    padding: 4px 6px 6px;
   }
   .handbook-root .roadmap__group h4 {
-    margin-bottom: 4px;
-    font-size: 7pt;
+    margin-bottom: 4px !important;
+    font-size: 7pt !important;
   }
   .handbook-root .roadmap .roadmap__group ul,
   .handbook-root .roadmap .roadmap__group ol {
     gap: 3px;
   }
-  .handbook-root .roadmap .roadmap__group ol .roadmap__topic {
-    gap: 4px;
-    padding-inline: 6px;
-  }
   .handbook-root .roadmap .roadmap__group ol .roadmap__topic::before {
-    font-size: 6.2pt;
+    left: 6px;
   }
 }
