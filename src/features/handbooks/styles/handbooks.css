@@ -501,6 +501,8 @@ body:has(.handbook-root) {
 }
 ::view-transition-group(nav-pill) {
   z-index: 2;
+  animation-duration: var(--dur-move);
+  animation-timing-function: var(--ease-out);
 }
 ::view-transition-group(nav-labels) {
   z-index: 3;
@@ -1457,19 +1459,12 @@ body:has(.handbook-root) {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 32px 40px;
   align-items: center;
+  view-transition-name: page-hero;
 }
 
-html:not(.scrolled-away) .handbook-root .hero__text {
-  view-transition-name: hero-text;
-}
-
-html:not(.scrolled-away) .handbook-root .hero__card {
-  view-transition-name: hero-card;
-}
-
-/* heroes differ in height, so the card below slides to its new place */
-html:not(.scrolled-away) .handbook-root .roadmap {
-  view-transition-name: roadmap;
+/* not all of main: it is too tall to capture, so a link to a chapter would fade in blank */
+.handbook-root .roadmap {
+  view-transition-name: page-roadmap;
 }
 
 /* spills past its column so the glyphs thin out into the wash */
@@ -2182,7 +2177,7 @@ html:not(.scrolled-away) .handbook-root .roadmap {
 .handbook-root .scroll-hint {
   display: none;
   justify-content: flex-end;
-  color: var(--accent);
+  color: var(--glyph-3);
   transition: opacity var(--dur-move) ease;
 }
 
@@ -2208,12 +2203,57 @@ html:not(.scrolled-away) .handbook-root .roadmap {
   }
 }
 
+.handbook-root .scroll-box {
+  overflow-x: auto;
+}
+
+.handbook-root .scroll-box:focus-visible {
+  outline-offset: -2px;
+}
+
+.handbook-root .scroll-bar {
+  display: none;
+}
+
+/* Scroller sets the size and place of the moving part. The box is taller than the line, so a finger can grab it */
+@media screen and (max-width: 640px) {
+  .handbook-root .scroll-box {
+    scrollbar-width: none;
+  }
+  .handbook-root .scroll-box::-webkit-scrollbar {
+    display: none;
+  }
+  .handbook-root .scroll-bar:not([hidden]) {
+    position: relative;
+    display: block;
+    width: 72px;
+    height: 23px;
+    margin-inline: auto;
+    touch-action: pan-y;
+  }
+  .handbook-root .scroll-bar::before,
+  .handbook-root .scroll-bar::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    height: 3px;
+    border-radius: 2px;
+  }
+  .handbook-root .scroll-bar::before {
+    inset-inline: 0;
+    background: var(--rule);
+  }
+  .handbook-root .scroll-bar::after {
+    left: clamp(0%, var(--bar-at, 0%), 100% - var(--bar-size, 40%));
+    width: var(--bar-size, 40%);
+    background: var(--glyph-3);
+  }
+}
+
 .handbook-root .table-wrap {
-  display: block;
   width: 100%;
   max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
   border: 1px solid var(--rule);
   border-radius: var(--radius-card);
   background: rgba(255, 254, 252, 0.96);
@@ -2298,11 +2338,9 @@ html:not(.scrolled-away) .handbook-root .roadmap {
 }
 
 .handbook-root .diagram-wrap {
-  display: block;
   width: 100%;
   max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
 }
 
 .handbook-root .diagram-wrap svg {
@@ -2315,6 +2353,17 @@ html:not(.scrolled-away) .handbook-root .roadmap {
 @media screen and (max-width: 640px) {
   .handbook-root .diagram-wrap svg {
     min-width: 880px;
+  }
+  /* runs to the card's edge like the tables, so what is cut off slides under it; the padding scrolls along */
+  .handbook-root .card .diagram-wrap {
+    width: auto;
+    max-width: none;
+    margin-inline: calc(var(--pad) * -1);
+  }
+  .handbook-root .card .diagram-wrap svg {
+    box-sizing: content-box;
+    width: 880px;
+    padding-inline: var(--pad);
   }
 }
 
@@ -2580,14 +2629,14 @@ html:not(.scrolled-away) .handbook-root .roadmap {
   .handbook-root .callout h4 {
     padding-left: calc(var(--pin) + 8px);
   }
-  .handbook-root .scroll-hint:not([hidden]) {
+  .handbook-root .scroll-hint {
     display: flex;
   }
-  .handbook-root .scroll-hint:not([hidden]) + * {
+  .handbook-root .scroll-hint + * {
     margin-top: var(--gap-tight);
   }
   /* a stack already puts its own gap between the two */
-  .handbook-root .stack > .scroll-hint:not([hidden]) + * {
+  .handbook-root .stack > .scroll-hint + * {
     margin-top: calc(var(--gap-tight) - var(--pad));
   }
   .handbook-root thead th,
@@ -3083,6 +3132,7 @@ html:not(.scrolled-away) .handbook-root .roadmap {
     page-break-inside: avoid !important;
   }
 
+  .handbook-root .scroll-box,
   .handbook-root .diagram-wrap {
     overflow: visible !important;
   }

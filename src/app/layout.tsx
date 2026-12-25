@@ -60,34 +60,15 @@ const speculationRules = JSON.stringify({
 const pageTransitionOptIn =
   "@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}";
 
-// Scrolled past the hero, its parts must not fly in from off screen, so .scrolled-away takes them out of the transition.
 // While a page fades in, only what is on screen gets laid out.
 // The rest follows one section per frame once the transition ends, so no single frame carries a whole handbook.
 const arrival = `const root = document.documentElement.classList;
-const markScroll = () => root.toggle("scrolled-away", scrollY > 120);
-addEventListener("pageswap", () => {
-  markScroll();
-  try {
-    sessionStorage.leftFromTop = root.contains("scrolled-away") ? "" : "yes";
-  } catch {}
-});
 addEventListener("pagereveal", (event) => {
   const transition = event.viewTransition;
   if (!transition) return;
   const [nav] = performance.getEntriesByType("navigation");
-  // a new page starts at the top; asking for scrollY would lay out all of it
   if (document.readyState !== "complete" && nav.type === "navigate" && !location.hash)
     root.add("arriving-lazy");
-  else markScroll();
-  let leftFromTop = false;
-  try {
-    leftFromTop = sessionStorage.leftFromTop === "yes";
-  } catch {}
-  const urls = [location.href, window.navigation?.activation?.from?.url];
-  root.toggle(
-    "between-handbooks",
-    leftFromTop && urls.every((url) => url?.includes("/handbooks/"))
-  );
   transition.finished.finally(() => {
     if (!root.contains("arriving-lazy")) return;
     const parts = [...document.querySelectorAll(".roadmap, .section")];

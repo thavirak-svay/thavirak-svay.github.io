@@ -58,7 +58,7 @@
   /* Motion, shared by portfolio & handbooks: micro = colour and press feedback, move = anything that travels or opens */
   --dur-micro: 150ms;
   --dur-move: 280ms;
-  --dur-page: 460ms;
+  --dur-page: 180ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -147,47 +147,29 @@ section[id] {
     scroll-behavior: smooth;
   }
 
-  /* between handbooks the background stays: hero text swaps out and in, the logo fades, the active tab's pill
-     slides. To and from the portfolio, or from further down a page, the old page clears first. The opt-in and both classes are in layout.tsx */
+  /* the old page goes at once and the new text fades in, so the two never overlap. Between handbooks the
+     background and bar hold still and only the active tab's pill slides. The opt-in is in layout.tsx */
   ::view-transition {
     background: var(--bg);
     pointer-events: none; /* clicks during the change reach the new page */
   }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
+  ::view-transition-old(*) {
+    display: none;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
   ::view-transition-new(*) {
-    animation-duration: var(--dur-page);
-    animation-timing-function: var(--ease-out);
-  }
-  html:not(.between-handbooks)::view-transition-old(root) {
-    animation: page-out 140ms ease-out both;
-  }
-  html:not(.between-handbooks)::view-transition-new(root) {
-    animation: page-in 400ms var(--ease-out) 60ms both;
-  }
-  ::view-transition-group(hero-text),
-  ::view-transition-group(hero-card) {
     animation: none;
   }
-  ::view-transition-old(hero-text),
-  ::view-transition-old(hero-card) {
-    animation: page-out 130ms ease-out both;
-  }
-  ::view-transition-new(hero-text) {
-    animation: page-in 380ms var(--ease-out) 80ms both;
-  }
-  ::view-transition-new(hero-card) {
-    animation: page-in 380ms var(--ease-out) 130ms both;
-  }
-  @keyframes page-out {
-    to {
-      opacity: 0;
-    }
+  ::view-transition-new(page-hero),
+  ::view-transition-new(page-roadmap),
+  html:not(:has(.handbook-root))::view-transition-new(root) {
+    animation: page-in var(--dur-page) ease-out both;
   }
   @keyframes page-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
     }
   }
 }
