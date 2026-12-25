@@ -155,10 +155,10 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       const phone = window.innerWidth < 640;
       // tiny characters need every pixel a phone screen has
       const dpr = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
-      cw = phone ? 3 : narrow ? 4 : 5;
+      cw = narrow ? 4 : 5;
       // whole pixels keep the rows evenly spaced; any taller and the logo splits into stripes
       ch = Math.round(cw * 1.7);
-      const size = phone ? 5 : narrow ? 7 : 8.5;
+      const size = narrow ? 7 : 8.5;
       glyphFont = `500 ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       cols = Math.ceil(w / cw);
       rows = Math.ceil(h / ch);
