@@ -85,7 +85,7 @@ export default function Home() {
               </div>
 
               {/* full-width band: the logo animation, beside the nav on desktop */}
-              <div className="glyph-band relative -mx-5 sm:-mx-8 px-5 sm:px-8 my-5 short:my-3.5 h-56 lg:h-auto lg:flex-1 lg:flex lg:items-center lg:py-4 short:py-2">
+              <div className="glyph-band relative -mx-5 sm:-mx-8 px-5 sm:px-8 my-5 short:my-3.5 h-72 sm:h-56 lg:h-auto lg:flex-1 lg:flex lg:items-center lg:py-4 short:py-2">
                 <LogoField logos={logos} />
                 <SectionNav sections={sections} />
               </div>

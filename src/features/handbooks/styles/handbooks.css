@@ -2535,7 +2535,7 @@ html:not(.scrolled-away) .handbook-root .roadmap {
     padding: calc(var(--nav-h) + 24px) 0 32px;
   }
   .handbook-root .hero__glyphs {
-    min-height: 200px;
+    min-height: 264px;
     margin: 0 -16px;
   }
   .handbook-root .checklist-panel__grid {

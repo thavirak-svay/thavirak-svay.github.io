@@ -36,9 +36,11 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
 
     let w = 0;
     let h = 0;
-    // character cell; smaller on phones so the logo keeps its shape
+    // character cell
     let cw = 6;
     let ch = 12;
+    // the screen, not the canvas: on desktop the canvas can sit in a narrow column
+    let phone = false;
     let glyphFont = "";
     let cols = 0;
     let rows = 0;
@@ -117,7 +119,11 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       const left = nav?.width ? nav.right - c.left + 20 : 0;
       const room = w - left;
       const maxH = Math.max(80, h - 24);
-      const size = Math.min(maxH, room * (left ? 0.85 : 0.6), 340);
+      const size = Math.min(
+        maxH,
+        room * (left ? 0.85 : phone ? 0.75 : 0.6),
+        340
+      );
       const cx = left + room / 2;
       const cy = h / 2;
       const maxW = room * 0.95;
@@ -150,9 +156,9 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       w = r.width;
       h = r.height;
       if (!w || !h) return false;
-      const narrow = w < 640;
-      // the screen, not the canvas: on desktop the canvas can sit in a narrow column
-      const phone = window.innerWidth < 640;
+      phone = window.innerWidth < 640;
+      // phones keep full-size characters: their pixels are physically smaller
+      const narrow = w < 640 && !phone;
       // tiny characters need every pixel a phone screen has
       const dpr = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
       cw = narrow ? 4 : 5;
