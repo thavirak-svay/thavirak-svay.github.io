@@ -11,14 +11,22 @@ const HOLD = 4200; // ms
 const MORPH = 1600; // ms
 const INTRO = 1400; // ms
 const LENS = 110; // px
-const TONES = ["--glyph-1", "--glyph-2", "--glyph-3", "--glyph-4", "--accent"];
+// the darkness each color sits at; the shades between them are blended
+const TONES: [string, number][] = [
+  ["--glyph-1", 0.14],
+  ["--glyph-2", 0.38],
+  ["--glyph-3", 0.6],
+  ["--glyph-4", 0.83],
+  ["--accent", 0.95],
+];
+const SHADES = 32;
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => x * x * (3 - 2 * x);
 // 0-1 progress as a wave crossing the field along the wash's diagonal; `at` is the cell's place on it
 const wave = (p: number, at: number) => ease(clamp(p * 1.7 - at * 0.7));
-const crisp = (m: number) =>
-  m <= 0.15 ? 0 : m >= 0.55 ? 1 : ease((m - 0.15) / 0.4);
+// a cell is part of the logo once the logo covers about half of it
+const crisp = (m: number) => ease(clamp((m - 0.2) / 0.5));
 
 export const LogoField = ({ logos }: { logos: Logo[] }) => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -30,7 +38,6 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
 
     // read from the canvas so the panel it sits in can re-tone the glyphs
     const css = getComputedStyle(canvas);
-    const tones = TONES.map((v) => css.getPropertyValue(v).trim());
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -42,6 +49,8 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
     // the screen, not the canvas: on desktop the canvas can sit in a narrow column
     let phone = false;
     let glyphFont = "";
+    // width of one character as the font sets it
+    let advance = 1;
     let cols = 0;
     let rows = 0;
     let masks: Float32Array[] = [];
@@ -104,6 +113,24 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
           };
     });
 
+    p.setTransform(1, 0, 0, 1, 0, 0);
+    const stops = TONES.map(([name, at]) => {
+      p.fillStyle = css.getPropertyValue(name).trim();
+      p.fillRect(0, 0, 1, 1);
+      return { at, rgb: [...p.getImageData(0, 0, 1, 1).data.slice(0, 3)] };
+    });
+    const shades = Array.from({ length: SHADES + 1 }, (_, i) => {
+      const d = i / SHADES;
+      const next = Math.max(
+        1,
+        stops.findIndex((stop) => stop.at >= d)
+      );
+      const to = stops[d > 0.95 ? stops.length - 1 : next];
+      const from = stops[stops.indexOf(to) - 1];
+      const mix = clamp((d - from.at) / (to.at - from.at));
+      return `rgb(${from.rgb.map((v, c) => Math.round(v + (to.rgb[c] - v) * mix)).join()})`;
+    });
+
     // 1 mask pixel = 1 character cell
     const buildMasks = () => {
       const off = document.createElement("canvas");
@@ -139,11 +166,7 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
         o.setTransform(1, 0, 0, 1, 0, 0);
         o.clearRect(0, 0, cols, rows);
         o.setTransform(s / cw, 0, 0, s / ch, ox / cw, oy / ch);
-        const path = new Path2D(logo.path);
-        o.fill(path);
-        // thicken thin strokes so they don't break up at character resolution
-        o.lineWidth = (cw / s) * 0.6;
-        o.stroke(path);
+        o.fill(new Path2D(logo.path));
         const data = o.getImageData(0, 0, cols, rows).data;
         const m = new Float32Array(cols * rows);
         for (let i = 0; i < m.length; i++) m[i] = crisp(data[i * 4 + 3] / 255);
@@ -162,15 +185,18 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       // tiny characters need every pixel a phone screen has
       const dpr = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
       cw = narrow ? 4 : 5;
-      // whole pixels keep the rows evenly spaced; any taller and the logo splits into stripes
-      ch = Math.round(cw * 1.7);
+      // rows this tight read as one shape; any taller and the logo splits into stripes
+      ch = narrow ? 6 : 8;
       const size = narrow ? 7 : 8.5;
       glyphFont = `500 ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       cols = Math.ceil(w / cw);
       rows = Math.ceil(h / ch);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = glyphFont;
+      advance = ctx.measureText("0".repeat(100)).width / 100;
+      // squeeze characters to exactly one cell each, so a run can be drawn as one string
+      ctx.setTransform((dpr * cw) / advance, 0, 0, dpr, 0, 0);
       buildMasks();
       return true;
     };
@@ -192,9 +218,12 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       const b = masks[order[(k + 1) % order.length]];
       const morph = phase < HOLD ? 0 : (phase - HOLD) / MORPH;
       const intro = still ? 1 : ms / INTRO;
-      const buckets: number[][] = TONES.map(() => []);
+      const runs = shades.map(
+        (): { text: string; x: number; y: number }[] => []
+      );
 
       for (let y = 0; y < rows; y++) {
+        let lastShade = -1;
         for (let x = 0; x < cols; x++) {
           const i = y * cols + x;
           const noise =
@@ -216,20 +245,21 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
           }
           if (intro < 1) d *= wave(intro, at);
           const c = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
-          if (c <= 0) continue;
-          const tone =
-            d > 0.94 ? 4 : d > 0.72 ? 3 : d > 0.48 ? 2 : d > 0.28 ? 1 : 0;
-          buckets[tone].push(x, y, c);
+          const shade = c > 0 ? Math.min(SHADES, Math.round(d * SHADES)) : -1;
+          if (shade !== lastShade && shade >= 0)
+            runs[shade].push({ text: "", x, y });
+          lastShade = shade;
+          if (shade >= 0) runs[shade][runs[shade].length - 1].text += RAMP[c];
         }
       }
 
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, cols * advance, rows * ch);
       ctx.font = glyphFont;
       ctx.textBaseline = "top";
-      buckets.forEach((cells, tone) => {
-        ctx.fillStyle = tones[tone];
-        for (let j = 0; j < cells.length; j += 3)
-          ctx.fillText(RAMP[cells[j + 2]], cells[j] * cw, cells[j + 1] * ch);
+      runs.forEach((list, shade) => {
+        ctx.fillStyle = shades[shade];
+        for (const { text, x, y } of list)
+          ctx.fillText(text, x * advance, y * ch);
       });
     };
 
