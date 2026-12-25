@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getHandbookBySlug } from "../registry";
 import { ClockIcon } from "./Icons";
 import { HeroGlyphs } from "./HeroGlyphs";
+import { Scroller } from "./Scroller";
 
 type HandbookSlug = Parameters<typeof HeroGlyphs>[0]["handbook"];
 
@@ -92,7 +93,7 @@ export function handbookParts(slug: HandbookSlug) {
 
 export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="table-wrap">
+    <Scroller className="table-wrap">
       <table>
         <thead>
           <tr>
@@ -114,7 +115,7 @@ export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </Scroller>
   );
 }
 
@@ -127,8 +128,7 @@ export function Figure({
 }) {
   return (
     <figure className="figure">
-      <div className="scroll-hint">← Swipe to scroll →</div>
-      <div className="diagram-wrap">{children}</div>
+      <Scroller className="diagram-wrap">{children}</Scroller>
       <figcaption className="diagram-caption">{caption}</figcaption>
     </figure>
   );

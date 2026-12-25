@@ -49,6 +49,18 @@ export function ChevronIcon({
   );
 }
 
+/** The hand is its own group so CSS can move it under the arrow */
+export function SwipeIcon({ size = 16, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <path d="M4 3.5h16M6.5 1 4 3.5 6.5 6M17.5 1 20 3.5 17.5 6" />
+      <g className="swipe-hand">
+        <path d="M9 17v-6.5a1.5 1.5 0 0 1 3 0V15l4 .8a2 2 0 0 1 1.6 2.3l-.6 3.4a1.8 1.8 0 0 1-1.8 1.5h-3.4a2.5 2.5 0 0 1-2-1l-3-4a1.4 1.4 0 0 1 2.2-1.7z" />
+      </g>
+    </svg>
+  );
+}
+
 export function BookOpenIcon({ size = 16, ...props }: IconProps) {
   return (
     <svg {...baseProps(size, props)}>

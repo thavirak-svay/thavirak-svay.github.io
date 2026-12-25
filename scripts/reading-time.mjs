@@ -22,7 +22,6 @@ for (const page of pages) {
     main.match(/<svg[^>]*>(?:(?!<\/svg>)[\s\S])*<text[\s\S]*?<\/svg>/g) ?? [];
   const words = main
     .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, " ")
-    .replace(/<div class="scroll-hint">.*?<\/div>/g, " ")
     .replace(/<!--.*?-->/g, "")
     .replace(/<\/?(?:b|strong|em|i|code|sup|sub|a|span)\b[^>]*>/g, "")
     .replace(/<[^>]+>/g, " ")

@@ -772,17 +772,12 @@ body:has(.handbook-root) {
 .handbook-root .hb-palette__cats {
   display: flex;
   flex-shrink: 0;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.handbook-root .hb-palette__cats::-webkit-scrollbar {
-  display: none;
 }
 
 .handbook-root .hb-palette__cat {
@@ -2186,11 +2181,31 @@ html:not(.scrolled-away) .handbook-root .roadmap {
    ========================================================================== */
 .handbook-root .scroll-hint {
   display: none;
-  font-size: 0.74rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  margin-bottom: var(--gap-tight);
-  text-align: right;
+  justify-content: flex-end;
+  color: var(--accent);
+  transition: opacity var(--dur-move) ease;
+}
+
+/* keeps its space, so the page does not jump */
+.handbook-root .scroll-hint.is-swiped {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .handbook-root .scroll-hint:not(.is-swiped) .swipe-hand {
+    animation: swipe-nudge 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes swipe-nudge {
+  0%,
+  70%,
+  100% {
+    transform: translateX(2px);
+  }
+  35% {
+    transform: translateX(-4px);
+  }
 }
 
 .handbook-root .table-wrap {
@@ -2565,8 +2580,15 @@ html:not(.scrolled-away) .handbook-root .roadmap {
   .handbook-root .callout h4 {
     padding-left: calc(var(--pin) + 8px);
   }
-  .handbook-root .scroll-hint {
-    display: block;
+  .handbook-root .scroll-hint:not([hidden]) {
+    display: flex;
+  }
+  .handbook-root .scroll-hint:not([hidden]) + * {
+    margin-top: var(--gap-tight);
+  }
+  /* a stack already puts its own gap between the two */
+  .handbook-root .stack > .scroll-hint:not([hidden]) + * {
+    margin-top: calc(var(--gap-tight) - var(--pad));
   }
   .handbook-root thead th,
   .handbook-root tbody td {
