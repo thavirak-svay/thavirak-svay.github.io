@@ -25,8 +25,12 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => x * x * (3 - 2 * x);
 // 0-1 progress as a wave crossing the field along the wash's diagonal; `at` is the cell's place on it
 const wave = (p: number, at: number) => ease(clamp(p * 1.7 - at * 0.7));
-// a cell is part of the logo once the logo covers about half of it
-const crisp = (m: number) => ease(clamp((m - 0.2) / 0.5));
+// a cell this full gets a logo character, which the outline trims to the true edge.
+// lower leaves slivers of characters on flat edges, higher roughens the curves
+const COVERED = 0.25;
+
+type Mask = { cells: Float32Array; outline: Path2D };
+type Run = { text: string; x: number; y: number };
 
 export const LogoField = ({ logos }: { logos: Logo[] }) => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -53,7 +57,7 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
     let advance = 1;
     let cols = 0;
     let rows = 0;
-    let masks: Float32Array[] = [];
+    let masks: Mask[] = [];
     // the lens trails the pointer and fades in and out instead of snapping
     let px = 0;
     let py = 0;
@@ -161,16 +165,29 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
         // 0.8: leave breathing room around the logo
         const s =
           0.8 * Math.min(size / Math.sqrt(b.w * b.h), maxW / b.w, maxH / b.h);
-        const ox = cx - (b.x + b.w / 2) * s;
-        const oy = cy - (b.y + b.h / 2) * s;
+        // whole cells on every side, so flat edges end on full characters instead of slivers
+        const lw = Math.max(1, Math.round((b.w * s) / cw));
+        const lh = Math.max(1, Math.round((b.h * s) / ch));
+        const sx = lw / b.w;
+        const sy = lh / b.h;
+        const ox = Math.round(cx / cw - lw / 2) - b.x * sx;
+        const oy = Math.round(cy / ch - lh / 2) - b.y * sy;
         o.setTransform(1, 0, 0, 1, 0, 0);
         o.clearRect(0, 0, cols, rows);
-        o.setTransform(s / cw, 0, 0, s / ch, ox / cw, oy / ch);
-        o.fill(new Path2D(logo.path));
+        o.setTransform(sx, 0, 0, sy, ox, oy);
+        const shape = new Path2D(logo.path);
+        o.fill(shape);
         const data = o.getImageData(0, 0, cols, rows).data;
-        const m = new Float32Array(cols * rows);
-        for (let i = 0; i < m.length; i++) m[i] = crisp(data[i * 4 + 3] / 255);
-        return m;
+        const cells = new Float32Array(cols * rows);
+        for (let i = 0; i < cells.length; i++)
+          cells[i] = data[i * 4 + 3] / 255 > COVERED ? 1 : 0;
+        // same placement, from cells to the units characters are drawn in
+        const outline = new Path2D();
+        outline.addPath(
+          shape,
+          new DOMMatrix([sx * advance, 0, 0, sy * ch, ox * advance, oy * ch])
+        );
+        return { cells, outline };
       });
     };
 
@@ -218,12 +235,14 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
       const b = masks[order[(k + 1) % order.length]];
       const morph = phase < HOLD ? 0 : (phase - HOLD) / MORPH;
       const intro = still ? 1 : ms / INTRO;
-      const runs = shades.map(
-        (): { text: string; x: number; y: number }[] => []
-      );
+      // background, outgoing logo, incoming logo: each logo is trimmed to its own outline
+      const layers = [null, a.outline, b.outline].map((outline) => ({
+        outline,
+        runs: shades.map((): Run[] => []),
+      }));
 
       for (let y = 0; y < rows; y++) {
-        let lastShade = -1;
+        let lastRuns: Run[] | null = null;
         for (let x = 0; x < cols; x++) {
           const i = y * cols + x;
           const noise =
@@ -234,9 +253,12 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
           let d = 0.15 + noise * 0.13;
           const at = (x / cols) * 0.7 + (y / rows) * 0.3;
           const mix = morph && wave(morph, at);
-          const m = a[i] * (1 - mix) + b[i] * mix;
-          if (m > 0)
+          const m = a.cells[i] * (1 - mix) + b.cells[i] * mix;
+          let layer = 0;
+          if (m > 0) {
             d += m * (0.8 + 0.07 * Math.sin(t * 2 + x * 0.3 + y * 0.2));
+            layer = a.cells[i] && (mix < 0.5 || !b.cells[i]) ? 1 : 2;
+          }
           if (lens > 0.01) {
             const dx = x * cw + cw / 2 - px;
             const dy = y * ch + ch / 2 - py;
@@ -245,22 +267,29 @@ export const LogoField = ({ logos }: { logos: Logo[] }) => {
           }
           if (intro < 1) d *= wave(intro, at);
           const c = Math.min(RAMP.length - 1, Math.floor(d * RAMP.length));
-          const shade = c > 0 ? Math.min(SHADES, Math.round(d * SHADES)) : -1;
-          if (shade !== lastShade && shade >= 0)
-            runs[shade].push({ text: "", x, y });
-          lastShade = shade;
-          if (shade >= 0) runs[shade][runs[shade].length - 1].text += RAMP[c];
+          const runs =
+            c > 0
+              ? layers[layer].runs[Math.min(SHADES, Math.round(d * SHADES))]
+              : null;
+          if (runs && runs !== lastRuns) runs.push({ text: "", x, y });
+          lastRuns = runs;
+          if (runs) runs[runs.length - 1].text += RAMP[c];
         }
       }
 
       ctx.clearRect(0, 0, cols * advance, rows * ch);
       ctx.font = glyphFont;
       ctx.textBaseline = "top";
-      runs.forEach((list, shade) => {
-        ctx.fillStyle = shades[shade];
-        for (const { text, x, y } of list)
-          ctx.fillText(text, x * advance, y * ch);
-      });
+      for (const { outline, runs } of layers) {
+        ctx.save();
+        if (outline) ctx.clip(outline);
+        runs.forEach((list, shade) => {
+          ctx.fillStyle = shades[shade];
+          for (const { text, x, y } of list)
+            ctx.fillText(text, x * advance, y * ch);
+        });
+        ctx.restore();
+      }
     };
 
     const loop = (now: number) => {
