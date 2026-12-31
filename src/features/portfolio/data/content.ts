@@ -135,7 +135,6 @@ export interface Project {
   company: string;
   summary: string;
   tags: string[];
-  href?: string;
 }
 
 export const projects: Project[] = [
@@ -167,14 +166,6 @@ export const projects: Project[] = [
       "Commerce backends and web apps across WingMall for food delivery, WingShopping for online retail, WingTicketing for bookings, and Wing Unified for shared orders and payments.",
     tags: ["React", "NestJS", "Firebase", "Java", "Spring Boot"],
   },
-  {
-    title: "Engineering handbooks",
-    company: "Personal",
-    summary:
-      "Standalone engineering guides covering cryptography, identity, and API security, with worked examples, sequence diagrams, and production defaults.",
-    tags: ["Cryptography", "OAuth 2.0", "OIDC", "WSO2"],
-    href: "/handbooks/",
-  },
 ];
 export const stack = [
   { category: "Languages", items: ["Java", "Go", "TypeScript", "JavaScript"] },
@@ -183,26 +174,21 @@ export const stack = [
     items: ["Spring Boot", "NestJS", "Node.js", "Express", "Firebase"],
   },
   {
-    category: "Data and messaging",
+    category: "Databases",
     items: [
       "PostgreSQL",
       "Oracle Database",
-      "Apache Kafka",
       "Cloud Firestore",
       "Elasticsearch",
-      "Dgraph",
     ],
   },
   {
-    category: "APIs and security",
-    items: [
-      "REST",
-      "Server-Sent Events",
-      "OAuth 2.0",
-      "OpenID Connect",
-      "WSO2 API Manager",
-      "WSO2 Identity Server",
-    ],
+    category: "API Gateway & IdP",
+    items: ["WSO2 API Manager", "WSO2 Identity Server"],
+  },
+  {
+    category: "Observability",
+    items: ["OpenTelemetry", "Prometheus", "Grafana", "Coroot"],
   },
   { category: "Frontend", items: ["React", "Next.js", "Nuxt"] },
 ];

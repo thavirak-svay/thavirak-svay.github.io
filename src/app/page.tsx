@@ -252,16 +252,7 @@ export default function Home() {
                     </p>
                     <div>
                       <h3 className="font-display text-[1.08rem] font-medium tracking-[-0.015em] text-(--text)">
-                        {p.href ? (
-                          <a
-                            href={p.href}
-                            className="underline decoration-(--border-dark) underline-offset-4 hover:text-(--accent) hover:decoration-(--accent) transition-colors duration-(--dur-micro)"
-                          >
-                            {p.title} ↗
-                          </a>
-                        ) : (
-                          p.title
-                        )}
+                        {p.title}
                       </h3>
                       <p className="text-[0.9rem] text-(--text-body) leading-[1.66] mt-1.5">
                         {p.summary}
