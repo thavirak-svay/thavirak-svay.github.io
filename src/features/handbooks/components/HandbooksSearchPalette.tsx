@@ -10,6 +10,7 @@ import {
   SearchIcon,
   XIcon,
 } from "./Icons";
+import { glide } from "@/lib/glide";
 import { HANDBOOKS, getHandbookCategories } from "../registry";
 import type { HandbookMeta } from "../types";
 import { searchHandbooks, type SearchHit } from "../utils/searchHandbooks";
@@ -78,7 +79,7 @@ export function HandbooksSearchPalette({
 
       if (hit.type === "handbook") {
         if (hit.handbook.slug === activeHandbook.slug) {
-          window.scrollTo({ top: 0 });
+          glide(() => window.scrollTo({ top: 0 }));
           window.history.replaceState(null, "", `#top`);
           onSelectLocalHeading("top");
         } else {
@@ -89,10 +90,7 @@ export function HandbooksSearchPalette({
 
       if (hit.handbook.slug === activeHandbook.slug) {
         onSelectLocalHeading(hit.section.id);
-        const target = document.getElementById(hit.section.id);
-        if (target) {
-          target.scrollIntoView({ block: "start" });
-        }
+        glide(() => document.getElementById(hit.section.id)?.scrollIntoView());
         window.history.replaceState(null, "", `#${hit.section.id}`);
       } else {
         window.location.assign(

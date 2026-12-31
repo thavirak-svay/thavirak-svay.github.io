@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { glide } from "@/lib/glide";
 import type { TocItem } from "../types";
 
 interface SmartFloatingTocProps {
@@ -103,14 +104,10 @@ export function SmartFloatingToc({
     event.preventDefault();
     onSelect(id);
 
-    if (id === "top") {
-      window.scrollTo({ top: 0 });
-    } else {
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ block: "start" });
-      }
-    }
+    glide(() => {
+      if (id === "top") window.scrollTo({ top: 0 });
+      else document.getElementById(id)?.scrollIntoView();
+    });
 
     window.history.replaceState(null, "", `#${id}`);
 

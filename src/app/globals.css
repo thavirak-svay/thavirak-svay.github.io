@@ -143,12 +143,8 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* the old page goes at once and the new text fades in, so the two never overlap. Between handbooks the
-     background and bar hold still and only the active tab's pill slides. The opt-in is in layout.tsx */
+  /* the old text fades out on top as the new text fades in under it, a beat later so they barely meet. Between
+     handbooks the background and bar hold still and only the active tab's pill slides. The opt-in is in layout.tsx */
   ::view-transition {
     background: var(--bg);
     pointer-events: none; /* clicks during the change reach the new page */
@@ -162,13 +158,26 @@ section[id] {
   ::view-transition-new(*) {
     animation: none;
   }
+  ::view-transition-old(root),
+  ::view-transition-old(page-hero),
+  ::view-transition-old(page-roadmap) {
+    display: block;
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: page-out 90ms ease-in both;
+  }
   ::view-transition-new(page-hero),
   ::view-transition-new(page-roadmap),
   html:not(:has(.handbook-root))::view-transition-new(root) {
-    animation: page-in var(--dur-page) ease-out both;
+    animation: page-in var(--dur-page) ease-out 40ms both;
   }
   @keyframes page-in {
     from {
+      opacity: 0;
+    }
+  }
+  @keyframes page-out {
+    to {
       opacity: 0;
     }
   }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isGliding } from "@/lib/glide";
 
 export const SectionNav = ({
   sections,
@@ -8,6 +9,8 @@ export const SectionNav = ({
   sections: { id: string; label: string }[];
 }) => {
   const [active, setActive] = useState(sections[0].id);
+  // a clicked section stays lit until the reader scrolls on from it
+  const chosen = useRef(false);
 
   useEffect(() => {
     // Short sections at the end never reach the 30% line, so the bottom of the page counts as the last one.
@@ -27,6 +30,8 @@ export const SectionNav = ({
       setActive(current);
     };
     const onScroll = () => {
+      if (chosen.current && isGliding()) return;
+      chosen.current = false;
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
@@ -48,6 +53,10 @@ export const SectionNav = ({
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
+                onClick={() => {
+                  chosen.current = true;
+                  setActive(s.id);
+                }}
                 aria-current={on ? "true" : undefined}
                 className={`group flex items-center gap-3 py-1 font-body text-[0.84rem] font-medium transition-colors duration-(--dur-micro) ${
                   on ? "text-(--accent)" : "text-(--muted) hover:text-(--text)"

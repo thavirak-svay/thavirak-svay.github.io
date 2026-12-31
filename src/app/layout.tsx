@@ -4,6 +4,7 @@ import "./globals.css";
 import { RandomHandbookLinks } from "@/features/handbooks/components/RandomHandbookLinks";
 import { HANDBOOKS } from "@/features/handbooks/registry";
 import { experienceYears, profile } from "@/features/portfolio";
+import { GlideLinks } from "@/lib/glide";
 
 const farro = Farro({
   subsets: ["latin"],
@@ -101,6 +102,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        <GlideLinks />
         <RandomHandbookLinks slugs={HANDBOOKS.map((book) => book.slug)} />
         <script
           type="speculationrules"
